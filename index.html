@@ -213,7 +213,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 #spread.uv .pno,#spread.uv .pno .ser{color:#7CFFB2}
 .uros{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #ff3fc8);opacity:.8}
 .uros.small{left:auto;right:4%;top:auto;bottom:6%;transform:none}
-.umic{position:absolute;inset:0;font:9px/13px 'Courier New',monospace;color:#5eead4;opacity:.16;word-break:break-all;letter-spacing:.12em;text-shadow:0 0 4px #5eead4}
+.umic{position:absolute;inset:0;font:9px/13px 'Courier New',monospace;color:#5eead4;opacity:.07;word-break:break-all;letter-spacing:.12em;text-shadow:0 0 4px #5eead4}
 .uph{position:absolute;left:-10%;right:-10%;top:58%;text-align:center;transform:rotate(-13deg);font:700 clamp(26px,4vw,44px) 'Cormorant SC',serif;color:#7CFFB2;text-shadow:0 0 6px #3dff9a,0 0 20px #00ff88;letter-spacing:.06em}
 .uhint{position:absolute;left:8%;right:8%;bottom:10%;display:flex;flex-direction:column;gap:3px;font:13px 'Special Elite',monospace;color:#7CFFB2;text-shadow:0 0 6px #00ff88}
 .uhint b{font:700 15px 'Cormorant SC',serif;letter-spacing:.2em;color:#ff7ad9;text-shadow:0 0 8px #ff3fc8}
@@ -245,6 +245,8 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .bar{display:inline-block;width:40px;height:6px;background:#3d342a;vertical-align:middle}.bar i{display:block;height:100%}
 .ok{color:#4ade80}.go{color:#fbbf24}.bd{color:#93c5fd}
 .bigros svg{width:70%;height:auto}
+.myno{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--green);padding:8px 12px;margin:4px 0 10px;background:rgba(255,255,255,.35)}.myno b{font:700 22px 'Courier New',monospace;letter-spacing:.14em;color:var(--red)}
+.bigno{font:700 34px 'Courier New',monospace;letter-spacing:.16em;color:var(--red)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -778,13 +780,15 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     if (o.special) core = 'SP-' + o.special;
     else if (o.poly) core = 'PG-' + o.poly;
     else core = `${o.lang}-${o.level || 'A'}${o.kind === 'done' ? 'F' : o.stop}-${o.score >= 10 ? 'X' : o.score}`;
-    return core + '-' + h3(core);
+    return core + '-' + h3(core + (o.no ? '|' + normNo(o.no) : ''));
   }
-  function readCode(code) {
+  // personal codes: the checksum includes the member's passport number, so a code only works in that passport
+  function normNo(n) { return String(n || '').replace(/[^0-9]/g, ''); }
+  function readCode(code, no) {
     const c = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, '');
     const i = c.lastIndexOf('-'); if (i < 0) return null;
     const core = c.slice(0, i), sum = c.slice(i + 1);
-    if (h3(core) !== sum) return null;
+    if (h3(core + (no ? '|' + normNo(no) : '')) !== sum) return null;
     let m;
     if ((m = core.match(/^SP-([A-Z]+)$/)) && SPECIALS.some(s => s.id === m[1])) return { special: m[1], code: c };
     if ((m = core.match(/^PG-([2-6])$/))) return { poly: +m[1], code: c };
@@ -950,7 +954,7 @@ const SEED=[...me.no].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 
 // ---------- data ----------
 function earned(){const st={},sp={},done={};
- for(const c of me.codes){const o=S.readCode(c);if(!o)continue;
+ for(const c of me.codes){const o=S.readCode(c,me.no);if(!o)continue;
   if(o.special)sp[o.special]=o;else if(o.poly)continue;else if(o.kind==='done')done[o.lang+'-'+o.level]=o;else if(o.lang)(st[o.lang+'-'+o.level]=st[o.lang+'-'+o.level]||{})[o.stop]=o;}
  const ndone=new Set(Object.keys(done).filter(k=>k.endsWith('-A')).map(k=>k.slice(0,2))).size;
  return {st,sp,done,ndone}}
@@ -978,12 +982,12 @@ SEC.push(['Especiales','#a16207',spStart]);
 SEC.push(['Políglota','#1c1917',add('poly',polyPage)]);
 add('log',logPage);
 add('bye',()=>`<div class="pin"><div class="bye"><h2>Buen viaje</h2><p>Have a good trip<i>ENGLISH</i></p><p>Bon voyage<i>FRANÇAIS</i></p><p>Buen viaje<i>ESPAÑOL</i></p><p>Счастливого пути<i>РУССКИЙ</i></p><p>Bon viatge<i>CATALÀ</i></p><p>Щасливої дороги<i>УКРАЇНСЬКА</i></p><p class="sub" style="margin-top:16px">Pasaporte Nº ${esc(me.no)}</p></div></div>`);
-add('back',()=>`<div class="pin"><div class="bye"><div class="lbl">Patrón de seguridad de este pasaporte</div><div class="bigros">${NTArt.rosette(SEED,260,'#0f3d3e')}</div><p class="sub">Nº ${esc(me.no)} · Cada pasaporte NativeTongues tiene un patrón único, generado para ti el ${esc(me.issued)}.</p></div></div>`,'ic');
+add('back',()=>`<div class="pin"><div class="bye"><div class="lbl">Pasaporte Nº</div><div class="bigno">${esc(me.no)}</div><p class="sub">Expedido el ${esc(me.issued)}. Este número es solo tuyo: tus códigos de sello funcionan únicamente en este pasaporte.</p></div></div>`,'ic');
 
 function pass(){const ini=(me.name||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
  const route=CODES.map(c=>`<label style="--k:${L[c].ink}"><input type="checkbox" data-route="${c}"${me.route.includes(c)?' checked':''}><span>${c}</span></label>`).join('');
  return `<div class="pin"><div class="ph"><div><h2>Pasaporte · Passport</h2><div class="sub">Tipo P · Código NTG · Nº ${esc(me.no)}</div></div></div>
- <div class="pas"><div><div class="photo" id="photo" title="Añadir foto">${me.photo?`<img src="${me.photo}" alt="Foto del titular">`:ini?`<span class="ini">${esc(ini)}</span>`:'<span>Toca para<br>poner tu foto</span>'}</div><div class="ros">${NTArt.rosette(SEED,96,"#0f3d3e")}<div class="lbl">Patrón de seguridad<br>único · Nº ${esc(me.no)}</div></div></div>
+ <div class="pas"><div><div class="photo" id="photo" title="Añadir foto">${me.photo?`<img src="${me.photo}" alt="Foto del titular">`:ini?`<span class="ini">${esc(ini)}</span>`:'<span>Toca para<br>poner tu foto</span>'}</div></div>
  <div class="flds">
   <div><div class="lbl">Nombre y apellidos · Name</div><input class="typed" data-f="name" value="${esc(me.name)}" placeholder="Tu nombre" maxlength="40" autocomplete="name"></div>
   <div><div class="lbl">País · Country</div><input class="typed" data-f="country" value="${esc(me.country)}" placeholder="¿De dónde eres?" maxlength="30"></div>
@@ -1000,7 +1004,8 @@ function customs(){return `<div class="pin"><div class="ph"><div><h2>Aduana · C
  <div class="slip"><h3>Declaración de sello</h3><div class="lbl">Código de sello · Stamp code</div>
  <input id="cin" placeholder="FR-A2-9-XXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sello">
  <button class="rubber" id="seal">SELLAR</button><p id="msg" role="status"></p></div>
- <ol class="steps"><li>Termina la <b>Misión</b> de tu STOP en Skool.</li><li>Publica tu audio en <b>Wins &amp; Passport</b>.</li><li>Te respondemos con tu <b>código de sello</b>: escríbelo arriba y pulsa SELLAR.</li></ol>
+ <div class="myno"><div><div class="lbl">Tu Nº de pasaporte</div><b>${esc(me.no)}</b></div><button class="sbtn" id="cpno">Copiar</button></div>
+ <ol class="steps"><li>Termina la <b>Misión</b> de tu STOP en Skool.</li><li>Publica tu audio en <b>Wins &amp; Passport</b> y escribe tu <b>Nº de pasaporte</b> (${esc(me.no)}).</li><li>Te respondemos con tu <b>código de sello</b>, que solo funciona en tu pasaporte: escríbelo arriba y pulsa SELLAR.</li></ol>
  <p class="sub">Los sellos especiales se ganan con retos: hábitos, comunidad, mundo real, festivales, retos de idioma… y algunos secretos.</p>
  <details><summary>Copia de seguridad / cambiar de móvil</summary><p>Tu pasaporte vive en este navegador. Guarda tu código de respaldo para llevártelo a otro móvil u ordenador.</p>
  <button class="sbtn" id="bk">Copiar mi código de respaldo</button><textarea id="rs" placeholder="Pega aquí tu código NTPASS…"></textarea><button class="sbtn" id="rsb">Restaurar</button></details></div>`}
@@ -1033,19 +1038,19 @@ function spPage(k){const E=earned(),Ls=S.SPECIALS.filter(x=>x.col===k),got=Ls.fi
   <small>${sec&&!s?'???':esc(sp.es.split(':')[0])}<em>${S.RAR[sp.r][1]}</em>${!s?`<div class="sphow">${sec?'Se descubre jugando.':esc(sp.how)}</div>`:''}</small></div>`}
  return h+'</div></div>'}
 function polyPage(){const E=earned();return `<div class="pin"><div class="ph"><div><h2>Visados políglota</h2><div class="sub">Completa A1–A2 en varios idiomas · ${E.ndone}/6</div></div></div><div class="visas">${S.POLY.map(([n,t])=>`<div data-z="pg:${n}" class="v ${E.ndone>=n?(fresh==='PG'+n?'drop':''):'gh'}" data-t="${n} IDIOMAS">${S.polyglot(n,300,{rotate:E.ndone>=n?-2:0})}</div>`).join('')}</div></div>`}
-function logPage(){const rows=me.codes.map(c=>S.readCode(c)).filter(Boolean).map(o=>{const t=me.log[o.code]||'';
+function logPage(){const rows=me.codes.map(c=>S.readCode(c,me.no)).filter(Boolean).map(o=>{const t=me.log[o.code]||'';
  const name=o.special?'Especial · '+S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?o.lang+' · Nivel completado '+S.LEVELS[o.level]:o.lang+' · '+L[o.lang].stop+' '+o.stop+(o.score>=10?' · ORO':'');
  return `<li><span>${esc(name)}</span><span>${esc(t)}</span></li>`}).reverse().join('');
  return `<div class="pin"><div class="ph"><div><h2>Registro de entradas</h2><div class="sub">Entries · ${me.codes.length} sellos</div></div></div>${rows?`<ul class="log">${rows}</ul>`:'<p class="sub">Aún no hay entradas. Tu primer sello aparecerá aquí.</p>'}</div>`}
 
 
 // ---------- UV layer, zoom, talking illustrations ----------
-function uvFor(id){const ros=`<div class="uros">${NTArt.rosette(SEED,260,'#ff7ad9')}</div>`,mic=`<div class="umic">${(('NATIVETONGUES · '+me.no+' · ').repeat(40))}</div>`;
+function uvFor(id){const ros='',mic=`<div class="umic">${(('NATIVETONGUES · '+me.no+' · ').repeat(130))}</div>`;
  if(id.startsWith('L-')){const c=id.slice(2);return ros+mic+`<div class="uph" style="--k:${L[c].ink}">${esc(NTArt.UVTXT[c])}</div>`}
  if(id==='SP-S')return mic+`<div class="uhint"><b>PISTAS SECRETAS</b>${S.SPECIALS.filter(x=>x.r==='S').map(x=>`<span>${esc(NTArt.UVHINT[x.id]||'')}</span>`).join('')}</div>`;
  if(id==='pass')return ros+mic+`<div class="uph">${esc((me.name||'NATIVETONGUES').toUpperCase())}</div>`;
  if(id==='inside')return mic+`<div class="uph" style="font-size:30px">Habla sin miedo</div>`;
- return mic+`<div class="uros small">${NTArt.rosette(SEED,140,'#ff7ad9')}</div>`}
+ return mic}
 $('uvb').onclick=()=>{const on=$('spread').classList.toggle('uv');$('uvb').setAttribute('aria-pressed',on);if(on)toast('Luz UV encendida: busca lo que no se ve a simple vista…')};
 function openZoom(z){const [k,a,b,c2]=z.split(':'),E=earned();let svg,t,got;
  if(k==='st'){const s=(E.st[a+'-'+b]||{})[+c2],o={lang:a,level:b,stop:+c2,size:400};if(b!=='A'){o.word=S.LEVELS[b];o.icon='globe'}if(s)Object.assign(o,{score:s.score,gold:s.score>=10});svg=S.stamp(o);got=s;
@@ -1099,8 +1104,11 @@ function bind(){
  document.querySelectorAll('[data-lv]').forEach(el=>el.onclick=()=>{const [c,x]=el.dataset.lv.split(':');me.lv[c]=x;save();render()});
  const ph=$('photo');if(ph)ph.onclick=()=>$('photoIn').click();
  if($('seal')){$('seal').onclick=seal;$('cin').onkeydown=e=>{if(e.key==='Enter')seal()};
-  $('bk').onclick=async()=>{const t='NTPASS '+me.codes.join(' ');try{await navigator.clipboard.writeText(t);say('Código de respaldo copiado. Guárdalo en tus notas.')}catch(e){$('rs').value=t;$('rs').select();say('Cópialo del cuadro de abajo.')}};
-  $('rsb').onclick=()=>{const cs=$('rs').value.toUpperCase().split(/\s+/).map(S.readCode).filter(Boolean).map(o=>o.code);if(!cs.length){say('No encontré sellos válidos en ese código.',true);return}const nw=cs.filter(c=>!me.codes.includes(c));nw.forEach(c=>me.log[c]=me.log[c]||'restaurado');me.codes=me.codes.concat(nw);save();say(`Restaurados ${nw.length} sellos.`)}}
+  if($('cpno'))$('cpno').onclick=async()=>{try{await navigator.clipboard.writeText(me.no);say('Número copiado: pégalo en tu publicación de Skool.')}catch(e){say('Tu número es '+me.no)}};
+  $('bk').onclick=async()=>{const t='NTPASS '+me.no+' '+me.codes.join(' ');try{await navigator.clipboard.writeText(t);say('Código de respaldo copiado. Guárdalo en tus notas.')}catch(e){$('rs').value=t;$('rs').select();say('Cópialo del cuadro de abajo.')}};
+  $('rsb').onclick=()=>{const txt=$('rs').value.toUpperCase(),m=txt.match(/NT\s?(\d{6})/),no=m?'NT'+m[1]:me.no;const cs=txt.split(/\s+/).map(c=>S.readCode(c,no)).filter(Boolean).map(o=>o.code);if(!cs.length){say('No encontré sellos válidos en ese código.',true);return}
+   if(no!==me.no){if(me.codes.length&&!confirm(`Tu pasaporte pasará a ser el Nº ${no}. Los ${me.codes.length} sellos del pasaporte actual (Nº ${me.no}) se quitarán. ¿Seguir?`))return;me.no=no;me.codes=[];me.log={};}
+   const nw=cs.filter(c=>!me.codes.includes(c));nw.forEach(c=>me.log[c]=me.log[c]||'restaurado');me.codes=me.codes.concat(nw);save();say(`Restaurados ${nw.length} sellos en el pasaporte Nº ${me.no}.`);setTimeout(()=>location.reload(),1200)}}
 }
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=320;const x=c.getContext('2d'),s=Math.max(240/im.width,320/im.height);x.drawImage(im,(240-im.width*s)/2,(320-im.height*s)/2,im.width*s,im.height*s);me.photo=c.toDataURL('image/jpeg',.8);save();render()};im.src=r.result};r.readAsDataURL(f)};
 
@@ -1108,8 +1116,8 @@ function say(t,bad){const m=$('msg');if(m){m.textContent=t;m.classList.toggle('b
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200)}
 function thunk(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.16,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.022));n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=320;n.connect(f).connect(a.destination);n.start()}catch(e){}}
 function seal(codeIn){
- const raw=typeof codeIn==='string'?codeIn:$('cin').value,o=S.readCode(raw);
- if(!o){say('Ese código no es válido. Revisa letras y guiones.',true);return false}
+ const raw=typeof codeIn==='string'?codeIn:$('cin').value,o=S.readCode(raw,me.no);
+ if(!o){const looks=/^[A-Z]{2}-[A-Z0-9]+-[A-Z0-9]+(-[A-Z0-9]{3})?$/.test(String(raw).toUpperCase().trim());say(looks?`Este código no es de tu pasaporte (Nº ${me.no}). Cada código funciona solo en el pasaporte para el que se hizo: revísalo o pídelo de nuevo con tu número.`:'Ese código no es válido. Revisa letras y guiones.',true);return false}
  if(me.codes.includes(o.code)){say('Ese sello ya está en tu pasaporte.',true);return false}
  const before=earned().ndone;me.codes.push(o.code);me.log[o.code]=new Date().toISOString().slice(0,10);
  const after=earned().ndone;save();fresh=o.code;
@@ -1126,7 +1134,7 @@ function openBook(){const bk=$('book');if(bk.classList.contains('open'))return;b
 $('cover').onclick=openBook;$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}};
 $('closeb').onclick=()=>{const bk=$('book');bk.classList.remove('shown','open');$('spread').classList.remove('uv');$('uvb').setAttribute('aria-pressed',false);cur=1;cover()};
 // a code in the link (#sello=FR-A2-9-XXX) is stamped right after opening
-function pending(){const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1])||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
+function pending(){const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1],me.no)||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
 if(/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un sello esperando · ábrelo</div>');
 })();
 </script>
