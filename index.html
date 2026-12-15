@@ -141,6 +141,14 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 @keyframes shake{20%{transform:translate(2px,3px)}40%{transform:translate(-2px,-1px)}60%{transform:translate(1px,2px)}80%{transform:translate(-1px,0)}}
 .sphow{font:400 8.5px/1.2 'Special Elite',monospace;color:#8a7356;margin-top:1px;text-transform:none}
 /* polyglot */
+.notes{margin-top:10px;height:78%;background:repeating-linear-gradient(transparent 0 27px,rgba(15,61,62,.22) 27px 28px)}
+.evis{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:8px}
+.ev{position:relative}.ev .v svg{width:100%;height:auto;display:block}.ev .v.gh{opacity:.2;filter:grayscale(1)}
+.ev .evt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;font-size:10.5px;line-height:1.3}
+.ev .evt b{font:700 11.5px Oswald,sans-serif;letter-spacing:.12em}.ev .evt span{color:#6f5c40}.ev .evt .sbtn{margin-top:4px;text-decoration:none;color:var(--ink);background:rgba(243,234,211,.9)}
+.ev[data-z]{cursor:zoom-in}
+.bcheck{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:10px 14px;border:2px solid var(--green);border-radius:4px;color:var(--green);text-decoration:none;background:rgba(255,255,255,.4)}
+.bcheck b{font:700 14px Oswald,sans-serif;letter-spacing:.14em}.bcheck span{font-size:11.5px;color:#6f5c40}.bcheck:hover{background:rgba(255,255,255,.7)}
 .visas{display:flex;flex-direction:column;gap:4px;align-items:center}
 .visas .v{width:86%;position:relative}
 .visas .v svg{width:100%;height:auto;display:block}
@@ -775,9 +783,66 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
   const SALT = 'nt-stamp-2027';
   function h3(s) { let h = 2166136261; for (const ch of s + SALT) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } const A = 'ACDEFGHJKLMNPQRTUVWXY34679'; h >>>= 0; return A[h % 26] + A[(h >>> 5) % 26] + A[(h >>> 10) % 26]; }
   // stop stamp: FR-A2-9-XXX (lang, level+stop, score 0–10 as one char: 7,8,9,X=10). special: SP-NIGHT-XXX. polyglot: PG-3-XXX
+
+  // Entry visa (placement test result, confirmed after the speaking interview)
+  const VLV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  function visa(lang, lv, size, opt) {
+    opt = opt || {}; const u = 'v' + (++uid), lg = LANGS[lang], W = 600, H = 400, ink = lg.ink, ink2 = lg.ink2, no = String(opt.no || 'NT······'), k = VLV.indexOf(lv);
+    const digits = no.replace(/[^0-9]/g, '') || '000000', serial = lang + digits.slice(-6), date = opt.date || '—';
+    const pad = t => t.replace(/[^A-Z0-9<]/g, '<');
+    const mrz1 = pad(('V<NTG' + lang + '<<ENTRY<<CEFR<' + lv + '<' + lg.name.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase() + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + 'PLACEMENT<SPEAKING<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    // lathe band: fine sine-modulated rings, like the border of a banknote
+    const ring = (cx, cy, R, amp, n, cnt, sp) => { let d = ''; for (let j = 0; j < cnt; j++) { let p = ''; for (let i = 0; i <= 240; i++) { const t = i / 240 * Math.PI * 2, r = R + j * sp + amp * Math.sin(n * t + j * .5); p += (i ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); } d += p + 'Z'; } return d; };
+    const field = (x, y, en, es, val, o) => `<text x="${x}" y="${y}" font-family="${F}" font-size="8.5" letter-spacing="1.4" fill="#6b6457">${en} <tspan fill="#9a8f7c">/ ${es}</tspan></text><text x="${x}" y="${y + 17}" font-family="'Courier New',monospace" font-weight="700" font-size="${(o && o.fs) || 15}" fill="${(o && o.col) || '#1f1a14'}" letter-spacing="1">${esc(val)}</text>`;
+    const micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + lv + ' ').repeat(6);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size || W}" height="${(size || W) * H / W}"><defs>
+      <linearGradient id="ir${u}" x1="0" x2="1" y1=".2" y2=".8"><stop offset="0" stop-color="#fbeed2"/><stop offset=".28" stop-color="#eef5e4"/><stop offset=".55" stop-color="#e3eef6"/><stop offset=".8" stop-color="#efe6f5"/><stop offset="1" stop-color="#fbe9dc"/></linearGradient>
+      <linearGradient id="hv${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#fbcfe8"/><stop offset=".72" stop-color="#fde68a"/><stop offset="1" stop-color="#86efac"/></linearGradient>
+      <pattern id="hl${u}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 .6H3" stroke="${ink}" stroke-width="1.05"/></pattern>
+      <clipPath id="cl${u}"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="12"/></clipPath>
+      ${GRUNGE('g' + u, 5 + k)}<filter id="sh${u}" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".22"/></filter></defs>
+      <g transform="rotate(${opt.rotate || 0} ${W / 2} ${H / 2})">
+      <g filter="url(#sh${u})"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="12" fill="url(#ir${u})"/></g>
+      <g clip-path="url(#cl${u})">
+        <path d="${waves(0, 20, W, H - 100, 44, 9, 52, k * .7)}" fill="none" stroke="${ink}" stroke-width=".4" opacity=".2"/>
+        <path d="${waves(0, 26, W, H - 100, 30, 14, 90, 2 + k)}" fill="none" stroke="#0f766e" stroke-width=".35" opacity=".18"/>
+        <path d="${ring(470, 176, 96, 5, 18, 9, 3.2)}" fill="none" stroke="${ink}" stroke-width=".45" opacity=".28"/>
+        <path d="${ring(470, 176, 64, 3, 12, 6, 2.6)}" fill="none" stroke="${ink2}" stroke-width=".4" opacity=".3"/>
+        <text x="18" y="22" font-family="'Courier New',monospace" font-size="5.6" fill="${ink}" opacity=".55">${esc(micro)}</text>
+        <text x="30" y="62" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="40" letter-spacing="14" fill="${ink}">VISA</text>
+        <text x="178" y="44" font-family="${F}" font-size="10" letter-spacing="3.2" fill="#3f3a30">NATIVETONGUES</text>
+        <text x="178" y="60" font-family="${F}" font-size="10" letter-spacing="3.2" fill="#6b6457">ENTRY · ENTRADA · ${esc(lg.name)}</text>
+        <path d="M30 76H${W - 30}" stroke="${ink}" stroke-width="1.4"/><path d="M30 80H${W - 30}" stroke="${ink}" stroke-width=".5"/>
+        <g transform="translate(${W - 34} 30)"><text transform="rotate(90)" font-family="'Courier New',monospace" font-weight="700" font-size="15" letter-spacing="2.2" fill="#b91c1c">${esc(serial)}</text></g>
+        <g transform="translate(470 32)"><rect width="74" height="38" rx="19" fill="url(#hv${u})" opacity=".85"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${3 + i * 3}" y="${3 + i * 3}" width="${68 - i * 6}" height="${32 - i * 6}" rx="${16 - i * 3}" fill="none" stroke="#fff" stroke-width=".7" opacity=".8"/>`).join('')}<text x="37" y="23" text-anchor="middle" font-family="${F}" font-weight="700" font-size="11" letter-spacing="2" fill="#fff" opacity=".9">NTG</text></g>
+        <ellipse cx="112" cy="190" rx="78" ry="94" fill="#fffdf6" fill-opacity=".7" stroke="${ink}" stroke-width="1.2"/>
+        <ellipse cx="112" cy="190" rx="70" ry="86" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
+        <text x="112" y="150" text-anchor="middle" font-family="${F}" font-size="9" letter-spacing="3" fill="${ink}">CEFR · MCER</text>
+        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="86" fill="url(#hl${u})" stroke="${ink}" stroke-width="1.3">${lv}</text>
+        <text x="112" y="254" text-anchor="middle" font-family="${F}" font-weight="500" font-size="11" letter-spacing="2.5" fill="${ink}">${esc(lg.name)}</text>
+        ${field(214, 104, 'VALID FOR', 'VÁLIDO PARA', lg.name, { col: ink })}
+        ${field(392, 104, 'TYPE', 'TIPO', 'PLACEMENT')}
+        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', lv, { col: ink, fs: 18 })}
+        ${field(392, 150, 'ISSUED', 'EXPEDIDO', date)}
+        ${field(214, 196, 'PASSPORT Nº', 'Nº PASAPORTE', no, { col: '#b91c1c' })}
+        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', 'TEST + SPEAKING CHECK', { fs: 12 })}
+        ${opt.pending ? `<g transform="translate(482 238) rotate(-6)" opacity=".7"><rect x="-62" y="-22" width="124" height="44" rx="6" fill="none" stroke="#7a6548" stroke-width="2" stroke-dasharray="6 4"/><text y="5" text-anchor="middle" font-family="${F}" font-weight="700" font-size="13" letter-spacing="3" fill="#7a6548">PENDING</text></g>` : ''}
+        ${opt.pending ? '' : `<g transform="translate(482 238) rotate(-9)" filter="url(#g${u})" opacity=".86" fill="none" stroke="#9f1239">
+          <rect x="-66" y="-36" width="132" height="72" rx="10" stroke-width="3.5"/><rect x="-59" y="-29" width="118" height="58" rx="6" stroke-width="1.1"/>
+          <text y="-11" text-anchor="middle" font-family="${F}" font-weight="700" font-size="15" letter-spacing="3" fill="#9f1239" stroke="none">ADMITTED</text>
+          <text y="7" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="12" fill="#9f1239" stroke="none">${esc(date)}</text>
+          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${lv}</text>
+        </g>`}
+        <rect x="8" y="${H - 80}" width="${W - 16}" height="72" fill="#fffdf6" fill-opacity=".78"/>
+        <path d="M8 ${H - 80}H${W - 8}" stroke="${ink}" stroke-width=".6" opacity=".5"/>
+        <g font-family="'OCR B','OCR-B','Courier New',monospace" font-size="17.5" fill="#1f1a14" letter-spacing="1.25"><text x="24" y="${H - 48}">${esc(mrz1)}</text><text x="24" y="${H - 21}">${esc(mrz2)}</text></g>
+      </g></g></svg>`;
+  }
   function makeCode(o) {
     let core;
-    if (o.special) core = 'SP-' + o.special;
+    if (o.visa) core = 'VI-' + o.lang + '-' + o.visa;
+    else if (o.special) core = 'SP-' + o.special;
     else if (o.poly) core = 'PG-' + o.poly;
     else core = `${o.lang}-${o.level || 'A'}${o.kind === 'done' ? 'F' : o.stop}-${o.score >= 10 ? 'X' : o.score}`;
     return core + '-' + h3(core + (o.no ? '|' + normNo(o.no) : ''));
@@ -792,6 +857,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     let m;
     if ((m = core.match(/^SP-([A-Z]+)$/)) && SPECIALS.some(s => s.id === m[1])) return { special: m[1], code: c };
     if ((m = core.match(/^PG-([2-6])$/))) return { poly: +m[1], code: c };
+    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
     if ((m = core.match(/^(EN|FR|ES|RU|CA|UK)-([ABC])(F|\d{1,2})-(X|\d)$/))) {
       const o = { lang: m[1], level: m[2], score: m[4] === 'X' ? 10 : +m[4], code: c };
       if (m[3] === 'F') o.kind = 'done'; else o.stop = +m[3];
@@ -801,7 +867,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     return null;
   }
 
-  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, makeCode, readCode };
+  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, makeCode, readCode };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>// NativeTongues passport – page illustrations, UV layer, unique security rosette
@@ -953,11 +1019,11 @@ const SEED=[...me.no].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
  <g fill="none" stroke="url(#eg)" stroke-width="3"><circle cx="200" cy="200" r="74"/><path d="M126 200h148M200 126c-30 34-30 114 0 148M200 126c30 34 30 114 0 148M138 162h124M138 238h124"/></g>${lau}${m}</svg>`})();
 
 // ---------- data ----------
-function earned(){const st={},sp={},done={};
+function earned(){const st={},sp={},done={},vi={};
  for(const c of me.codes){const o=S.readCode(c,me.no);if(!o)continue;
-  if(o.special)sp[o.special]=o;else if(o.poly)continue;else if(o.kind==='done')done[o.lang+'-'+o.level]=o;else if(o.lang)(st[o.lang+'-'+o.level]=st[o.lang+'-'+o.level]||{})[o.stop]=o;}
+  if(o.special)sp[o.special]=o;else if(o.poly)continue;else if(o.visa)vi[o.lang]=o;else if(o.kind==='done')done[o.lang+'-'+o.level]=o;else if(o.lang)(st[o.lang+'-'+o.level]=st[o.lang+'-'+o.level]||{})[o.stop]=o;}
  const ndone=new Set(Object.keys(done).filter(k=>k.endsWith('-A')).map(k=>k.slice(0,2))).size;
- return {st,sp,done,ndone}}
+ return {st,sp,done,ndone,vi}}
 const nStops=(l,lv)=>lv==='A'?L[l].words.length:12;
 const hash=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const jit=(code,k)=>((hash(code+k)%100)/100-.5);
@@ -979,9 +1045,11 @@ for(const c of CODES){SEC.push([c,L[c].ink,add('V-'+c,()=>scenePage(c),'scene')]
 const spStart=PAGES.length;
 for(const k of Object.keys(S.COLS))add('SP-'+k,()=>spPage(k));
 SEC.push(['Especiales','#a16207',spStart]);
-SEC.push(['Políglota','#1c1917',add('poly',polyPage)]);
+SEC.push(['Visados','#1c1917',add('poly',polyPage)]);
+add('visa',visaPage);
 add('log',logPage);
 add('bye',()=>`<div class="pin"><div class="bye"><h2>Buen viaje</h2><p>Have a good trip<i>ENGLISH</i></p><p>Bon voyage<i>FRANÇAIS</i></p><p>Buen viaje<i>ESPAÑOL</i></p><p>Счастливого пути<i>РУССКИЙ</i></p><p>Bon viatge<i>CATALÀ</i></p><p>Щасливої дороги<i>УКРАЇНСЬКА</i></p><p class="sub" style="margin-top:16px">Pasaporte Nº ${esc(me.no)}</p></div></div>`);
+add('notes',()=>`<div class="pin"><div class="ph"><div><h2>Observaciones</h2><div class="sub">Observations · Notes</div></div></div><div class="notes"></div></div>`);
 add('back',()=>`<div class="pin"><div class="bye"><div class="lbl">Pasaporte Nº</div><div class="bigno">${esc(me.no)}</div><p class="sub">Expedido el ${esc(me.issued)}. Este número es solo tuyo: tus códigos de sello funcionan únicamente en este pasaporte.</p></div></div>`,'ic');
 
 function pass(){const ini=(me.name||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -1021,7 +1089,8 @@ function routePage(){const E=earned();return `<div class="pin"><div class="ph"><
  const st=d?'<b class="ok">LLEGADO</b>':g?'<b class="go">EN VUELO</b>':me.route.includes(c)?'<b class="bd">EMBARQUE</b>':'—';
  return `<tr data-goto="L-${c}"><td style="color:${L[c].ink}">${c} · ${esc(L[c].name)}</td><td>${S.LEVELS[lv]}</td><td><span class="bar"><i style="width:${Math.round(g/n*100)}%;background:${L[c].ink}"></i></span> ${g}/${n}</td><td>${st}</td></tr>`}).join('')}</tbody></table>
  <p class="sub" style="margin-top:14px">Especiales: ${Object.keys(E.sp).length}/${S.SPECIALS.length} · Visados políglota: ${Math.max(0,E.ndone-1)}/5</p>
- <p class="sub">Toca un destino para ir a su página.</p></div>`}
+ <p class="sub">Toca un destino para ir a su página.</p>
+ <a class="bcheck" href="border.html"><b>🛂 Control de fronteras</b><span>Test de nivel de inglés (MCER) · 15–20 min · gana tu visado de entrada</span></a></div>`}
 function langPage(c){const E=earned(),lg=L[c],lv=me.lv[c]||'A',g=E.st[c+'-'+lv]||{},n=nStops(c,lv),d=E.done[c+'-'+lv];
  let h=`<div class="pin lp"><div class="art wm">${NTArt.art(c,lg.ink,lg.ink2)}</div><div class="ph"><div><h2 style="color:${lg.ink}">${esc(lg.name)}</h2><div class="sub">${S.LEVELS[lv]} · ${Object.keys(g).length} de ${n} sellos</div></div><div class="lvsw">${['A','B','C'].map(x=>`<button data-lv="${c}:${x}" aria-pressed="${x===lv}">${S.LEVELS[x]}</button>`).join('')}</div></div><div class="grid c4">`;
  for(let i=0;i<n;i++){const s=g[i],o={lang:c,level:lv,stop:i,size:200};if(lv!=='A'){o.word=S.LEVELS[lv];o.icon='globe'}
@@ -1038,8 +1107,13 @@ function spPage(k){const E=earned(),Ls=S.SPECIALS.filter(x=>x.col===k),got=Ls.fi
   <small>${sec&&!s?'???':esc(sp.es.split(':')[0])}<em>${S.RAR[sp.r][1]}</em>${!s?`<div class="sphow">${sec?'Se descubre jugando.':esc(sp.how)}</div>`:''}</small></div>`}
  return h+'</div></div>'}
 function polyPage(){const E=earned();return `<div class="pin"><div class="ph"><div><h2>Visados políglota</h2><div class="sub">Completa A1–A2 en varios idiomas · ${E.ndone}/6</div></div></div><div class="visas">${S.POLY.map(([n,t])=>`<div data-z="pg:${n}" class="v ${E.ndone>=n?(fresh==='PG'+n?'drop':''):'gh'}" data-t="${n} IDIOMAS">${S.polyglot(n,300,{rotate:E.ndone>=n?-2:0})}</div>`).join('')}</div></div>`}
+function visaPage(){const E=earned(),P=me.placement||{};
+ return `<div class="pin"><div class="ph"><div><h2>Visados de entrada</h2><div class="sub">Test de nivel · Border check · ${Object.keys(E.vi).length}/6</div></div></div><div class="evis">${CODES.map(c=>{const v=E.vi[c],p=P[c],live=c==='EN';
+  if(v)return `<div class="ev" data-z="vi:${c}"><div class="v real ${fresh===v.code?'drop':''}">${S.visa(c,v.visa,300,{no:me.no,date:me.log[v.code]||'',rotate:Math.round(jit(v.code,'r')*4)})}</div></div>`;
+  const lvl=p?['A1','A1','A2','B1','B2','C1'][p.n]:'A1';
+  return `<div class="ev"><div class="v gh">${S.visa(c,lvl,300,{no:me.no,pending:1})}</div><div class="evt">${p?`<b>${esc(L[c].name)} · ${['Pre-A1','A1','A2','B1','B2','C1'][p.n]} provisional</b><span>Falta la entrevista hablada</span><a class="sbtn" href="border.html?res=1">Ver resultado →</a>`:live?`<b>${esc(L[c].name)}</b><span>Descubre tu nivel</span><a class="sbtn" href="border.html">🛂 Hacer el test →</a>`:`<b>${esc(L[c].name)}</b><span>Test próximamente</span>`}</div></div>`}).join('')}</div></div>`}
 function logPage(){const rows=me.codes.map(c=>S.readCode(c,me.no)).filter(Boolean).map(o=>{const t=me.log[o.code]||'';
- const name=o.special?'Especial · '+S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?o.lang+' · Nivel completado '+S.LEVELS[o.level]:o.lang+' · '+L[o.lang].stop+' '+o.stop+(o.score>=10?' · ORO':'');
+ const name=o.visa?'Visado de entrada · '+o.lang+' '+o.visa:o.special?'Especial · '+S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?o.lang+' · Nivel completado '+S.LEVELS[o.level]:o.lang+' · '+L[o.lang].stop+' '+o.stop+(o.score>=10?' · ORO':'');
  return `<li><span>${esc(name)}</span><span>${esc(t)}</span></li>`}).reverse().join('');
  return `<div class="pin"><div class="ph"><div><h2>Registro de entradas</h2><div class="sub">Entries · ${me.codes.length} sellos</div></div></div>${rows?`<ul class="log">${rows}</ul>`:'<p class="sub">Aún no hay entradas. Tu primer sello aparecerá aquí.</p>'}</div>`}
 
@@ -1057,6 +1131,7 @@ function openZoom(z){const [k,a,b,c2]=z.split(':'),E=earned();let svg,t,got;
   t=`<h3>${esc(L[a].name)} · ${esc(L[a].stop)} ${c2}</h3><p>${b==='A'?esc(L[a].words[+c2])+' · ':''}${S.LEVELS[b]}</p>`+(s?`<p>Nota: <b>${s.score>=10?'10/10 · ORO':s.score+'/10'}</b>${me.log[s.code]?' · sellado el '+esc(me.log[s.code]):''}</p>`:`<p>Aún sin sellar. Termina la Misión de este STOP en Skool, publica tu audio y te daremos tu código.</p>`)}
  else if(k==='dn'){const d=E.done[a+'-'+b];svg=S.stamp({lang:a,level:b,kind:'done',size:400,gold:d&&d.score>=10});got=d;t=`<h3>${esc(L[a].name)} · Nivel completado</h3><p>${S.LEVELS[b]} · ${esc(L[a].done)}</p><p>${d?'¡Conseguido!'+(me.log[d.code]?' · '+esc(me.log[d.code]):''):'Se gana al terminar todos los STOP del nivel.'}</p>`}
  else if(k==='sp'){const sp=S.SPECIALS.find(x=>x.id===a),s=E.sp[a],sec=sp.r==='S';svg=S.special(a,{size:400});got=s;t=`<h3>${sec&&!s?'???':esc(sp.es)}</h3><p>${S.RAR[sp.r][1]} · ${esc(S.COLS[sp.col][1])}</p><p>${s?'¡Conseguido!'+(me.log[s.code]?' · '+esc(me.log[s.code]):''):sec?'Sello secreto. Prueba con la luz UV… 🔦':esc(sp.how)}</p>`}
+ else if(k==='vi'){const v=E.vi[a];svg=S.visa(a,v.visa,560,{no:me.no,date:me.log[v.code]||''});got=v;t=`<h3>Visado de entrada · ${esc(L[a].name)}</h3><p>Nivel ${v.visa} (MCER / CEFR) · test de nivel + entrevista</p>`}
  else {const n=+a;svg=S.polyglot(n,400);got=E.ndone>=n;t=`<h3>Visado políglota ${n}/6</h3><p>${got?'¡Conseguido!':'Completa A1–A2 en '+n+' idiomas.'}</p>`}
  $('zsvg').innerHTML=svg;$('zsvg').className=got?'':'gh';$('zt').innerHTML=t;$('tilt').classList.toggle('holo',!!got);$('zoom').hidden=false;$('zx').focus()}
 const closeZoom=()=>{$('zoom').hidden=true;$('tilt').style.transform=''};
@@ -1121,10 +1196,11 @@ function seal(codeIn){
  if(me.codes.includes(o.code)){say('Ese sello ya está en tu pasaporte.',true);return false}
  const before=earned().ndone;me.codes.push(o.code);me.log[o.code]=new Date().toISOString().slice(0,10);
  const after=earned().ndone;save();fresh=o.code;
- let target;if(o.special)target=PAGES.findIndex(p=>p.id==='SP-'+S.SPECIALS.find(x=>x.id===o.special).col);else{me.lv[o.lang]=o.level;target=PAGES.findIndex(p=>p.id==='L-'+o.lang)}
- const name=o.special?S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?'Nivel completado '+S.LEVELS[o.level]:L[o.lang].stop+' '+o.stop+(o.level==='A'?' · '+L[o.lang].words[o.stop]:'');
+ let target;if(o.visa){me.lv[o.lang]=o.visa[0];target=PAGES.findIndex(p=>p.id==='visa')}else if(o.special)target=PAGES.findIndex(p=>p.id==='SP-'+S.SPECIALS.find(x=>x.id===o.special).col);else{me.lv[o.lang]=o.level;target=PAGES.findIndex(p=>p.id==='L-'+o.lang)}
+ const name=o.visa?'':o.special?S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?'Nivel completado '+S.LEVELS[o.level]:L[o.lang].stop+' '+o.stop+(o.level==='A'?' · '+L[o.lang].words[o.stop]:'');
  go(target,1);setTimeout(()=>{thunk();$('spread').classList.remove('shake');void $('spread').offsetWidth;$('spread').classList.add('shake')},250);
  let t=(o.score>=10?'¡Sello de ORO! ':'¡Sellado! ')+name;
+ if(o.visa)t=`¡Visado de entrada! ${L[o.lang].name} · ${o.visa}`;
  if(o.special){const sp=S.SPECIALS.find(x=>x.id===o.special);t=`¡Sello ${S.RAR[sp.r][1].toLowerCase()}! ${sp.es}`}
  if(after>before&&after>=2)t+=` · ¡Nuevo visado políglota ${after}/6!`;
  toast(t);return true}

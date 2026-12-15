@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Control de fronteras · Border check · NativeTongues</title>
+<meta name="description" content="Test de nivel de inglés NativeTongues alineado con el MCER (CEFR): descubre tu nivel y consigue tu visado de entrada.">
+<meta name="theme-color" content="#1a1310">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='5' fill='%230f3d3e'/%3E%3Ccircle cx='32' cy='28' r='12' fill='none' stroke='%23d8b45c' stroke-width='3'/%3E%3Cpath d='M20 28h24M32 16c-6 7-6 17 0 24M32 16c6 7 6 17 0 24' stroke='%23d8b45c' stroke-width='2' fill='none'/%3E%3Crect x='22' y='46' width='20' height='4' fill='%23d8b45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Special+Elite&family=Cormorant+SC:wght@500;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f3d3e;--green2:#0a2b2c;--gold:#d8b45c;--ink:#2a2119;--paper:#f3ead3;--red:#9f1d1d;--pw:min(46vw,500px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Special Elite','Courier New',monospace;color:var(--ink);overflow-x:hidden;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .03 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(179deg,rgba(0,0,0,.10) 0 2px,transparent 2px 11px),repeating-linear-gradient(181.5deg,rgba(255,215,160,.05) 0 1px,transparent 1px 29px),
+  linear-gradient(180deg,#3b291d,#2b1e15 35%,#36261b 62%,#241810);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,220,160,.16),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.6),transparent 60%)}
+.lbl{font:500 9.5px Oswald,sans-serif;letter-spacing:.16em;color:#7a6548;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:#1a1310;color:#f3e5bd;padding:12px 18px;border-radius:6px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:transform .35s,opacity .35s;opacity:0;z-index:20;max-width:92vw;text-align:center;border:1px solid #6b5432}
+.toast.on{transform:translateX(-50%);opacity:1}
+button{font:inherit;color:inherit;cursor:pointer}
+#wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px 60px;position:relative}
+.sign{width:min(720px,100%);background:linear-gradient(#15494a,var(--green) 60%,var(--green2));color:#f6e3a5;border-radius:10px 10px 0 0;padding:14px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);position:relative;z-index:1}
+.sign h1{margin:0;font:700 clamp(18px,3.4vw,26px) Oswald,sans-serif;letter-spacing:.22em}
+.sign h1 small{display:block;font:500 11px Oswald,sans-serif;letter-spacing:.3em;color:#cfe5df;margin-top:2px}
+.sign .lamp{display:flex;gap:6px}.sign .lamp i{width:11px;height:11px;border-radius:50%;background:#3b4b42;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.sign .lamp i.on{background:#7ee08a;box-shadow:0 0 8px #7ee08a}.sign .lamp i.rd{background:#f87171;box-shadow:0 0 8px #f87171}
+.steps{width:min(720px,100%);display:flex;background:#0a2223;border-top:1px solid rgba(216,180,92,.3)}
+.steps span{flex:1;text-align:center;padding:7px 4px;font:500 10.5px Oswald,sans-serif;letter-spacing:.16em;color:#7f9b94;text-transform:uppercase}
+.steps span.on{color:#f6e3a5;background:rgba(216,180,92,.12)}
+.steps span.ok{color:#7ee08a}
+.desk{width:min(720px,100%);background:var(--paper);border-radius:0 0 8px 8px;position:relative;overflow:hidden;box-shadow:0 28px 50px rgba(0,0,0,.55);min-height:420px}
+.desk:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:var(--guil);background-size:180px 120px}
+.desk:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 0,transparent 40%,rgba(120,90,40,.18))}
+.in{position:relative;z-index:1;padding:28px clamp(18px,5vw,46px) 30px}
+h2{font:700 clamp(20px,3vw,26px) 'Cormorant SC',serif;letter-spacing:.1em;margin:0 0 4px;color:var(--green)}
+.sub{font-size:12.5px;color:#6f5c40;letter-spacing:.04em}
+p{line-height:1.55}
+.go{display:inline-block;margin:16px 0 0;border:3px double var(--red);color:var(--red);background:transparent;font:700 17px Oswald,sans-serif;letter-spacing:.26em;padding:9px 24px 8px 28px;transform:rotate(-2deg);border-radius:4px;text-decoration:none}
+.go:hover{background:rgba(159,29,29,.06)}.go[disabled]{opacity:.35;cursor:default}
+.ghost{border:1px solid #7a6548;background:transparent;padding:7px 14px;font-size:13px;margin:10px 8px 0 0;border-radius:3px;color:var(--ink);text-decoration:none;display:inline-block}
+.list{margin:14px 0;padding:0;list-style:none;counter-reset:n}
+.list li{counter-increment:n;padding:8px 0 8px 38px;position:relative;border-bottom:1px dotted rgba(15,61,62,.3);font-size:14px}
+.list li:before{content:counter(n);position:absolute;left:0;top:6px;width:26px;height:26px;border:1.5px solid var(--green);border-radius:50%;text-align:center;line-height:24px;font:700 13px Oswald,sans-serif;color:var(--green)}
+.myno{display:inline-flex;gap:10px;align-items:baseline;border:1px dashed #7a6548;padding:6px 12px;margin-top:6px;background:rgba(255,255,255,.35)}
+.myno b{color:var(--red);letter-spacing:.14em}
+.opts{display:grid;gap:9px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid rgba(42,33,25,.35);background:rgba(255,255,255,.45);padding:11px 14px;border-radius:4px;font-size:15px;transition:background .12s,border-color .12s,transform .08s}
+.opt:hover{background:rgba(255,255,255,.8);border-color:var(--green)}
+.opt:active{transform:scale(.99)}
+.opt i{flex:none;width:24px;height:24px;border:1.5px solid var(--green);border-radius:50%;font:700 12px/21px Oswald,sans-serif;text-align:center;color:var(--green);font-style:normal}
+.opt.sel{background:#e7efe9;border-color:var(--green)}.opt.sel i{background:var(--green);color:#f6e3a5}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:2px;background:rgba(15,61,62,.18)}.pips i.d{background:var(--green)}
+.kind{font:500 10.5px Oswald,sans-serif;letter-spacing:.2em;color:#fff;background:var(--k,#0f3d3e);padding:3px 9px;border-radius:2px;text-transform:uppercase}
+.q{font-size:clamp(17px,2.6vw,21px);line-height:1.45;margin:8px 0 0}
+.q u{text-decoration:none;border-bottom:2px solid var(--ink);padding:0 18px}
+.doc{white-space:pre-line;background:#fffdf5;border:1px solid #d9c9a3;border-left:5px solid var(--green);padding:14px 16px;font-size:15px;line-height:1.6;box-shadow:2px 3px 0 rgba(0,0,0,.06);margin:4px 0 14px;font-family:Georgia,'Times New Roman',serif}
+.play{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.pbtn{width:64px;height:64px;border-radius:50%;border:3px solid var(--green);background:#fffdf5;font-size:24px;color:var(--green);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.pbtn.on{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(15,61,62,.12)}}
+.pbtn[disabled]{opacity:.35;cursor:default;animation:none}
+.tx{font-size:12px;color:#6f5c40;background:none;border:0;text-decoration:underline;padding:0}
+.slip{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;margin-top:16px}
+.lvst{width:150px;height:150px;border:5px double var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);transform:rotate(-8deg);animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
+.lvst b{font:700 54px/1 'Cormorant SC',serif}.lvst span{font:500 10px Oswald,sans-serif;letter-spacing:.22em}
+@keyframes thud{0%{transform:scale(2.2) rotate(-20deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
+.bars div{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars em{height:9px;background:rgba(15,61,62,.15);border-radius:2px;overflow:hidden;display:block}.bars em i{display:block;height:100%;background:var(--green)}
+.card{border:1px solid #cdbb92;background:rgba(255,255,255,.5);padding:12px 16px;margin-top:16px;font-size:14px;line-height:1.55}
+.card h3{margin:0 0 4px;font:500 12px Oswald,sans-serif;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
+.vprev{margin-top:16px;max-width:440px;position:relative;filter:saturate(.85)}
+.vprev svg{width:100%;height:auto;display:block}
+.vprev:after{content:'Tu visado · pendiente de la entrevista';position:absolute;left:0;bottom:-18px;font-size:11px;color:#6f5c40}
+.rec{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.rbtn{width:74px;height:74px;border-radius:50%;border:4px solid var(--red);background:#fffdf5;color:var(--red);font:700 13px Oswald,sans-serif;letter-spacing:.1em}
+.rbtn.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
+.clock{font:700 22px Oswald,sans-serif;color:var(--red);min-width:64px}
+.prompt{font-family:Georgia,serif;font-size:18px;line-height:1.5;border-left:5px solid var(--red);padding:10px 14px;background:#fffdf5;margin:12px 0}
+.foot{margin-top:18px;color:#cdb98f;font-size:12px;text-align:center;max-width:620px;line-height:1.5;opacity:.8}
+.foot a{color:#f3e5bd}
+.err{color:var(--red);font-size:13px}
+@media(max-width:560px){.slip{grid-template-columns:1fr;justify-items:center}.bars{width:100%}.bars div{grid-template-columns:96px 1fr 40px}.steps span{font-size:8.5px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="wrap">
+ <header class="sign"><h1>CONTROL DE FRONTERAS<small>BORDER CHECK · ENGLISH · NATIVETONGUES</small></h1><div class="lamp" aria-hidden="true"><i id="l1"></i><i id="l2"></i><i id="l3"></i></div></header>
+ <div class="steps" id="steps"><span>1 · Autoevaluación</span><span>2 · Ventanilla</span><span>3 · Resultado</span><span>4 · Entrevista</span></div>
+ <section class="desk"><div class="in" id="v" aria-live="polite"></div></section>
+ <p class="foot">Test de colocación alineado con el Marco Común Europeo (MCER / CEFR), con preguntas originales de NativeTongues. Orienta tu nivel y tu ruta; no es un certificado oficial.<br><a href="./">← Volver a mi pasaporte</a></p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>// NativeTongues stamp system — one function draws every stamp as SVG.
+// Language = shape + motif + ink. Level = material (A ink, B two-colour, C wax). Score 10 = gold.
+(function (root) {
+  const LANGS = {
+    EN: { name: 'ENGLISH', ink: '#1d4ed8', ink2: '#dc2626', wax: ['#3b5bdb', '#1e3a8a', '#0f1f52'],
+      words: ['CHECK-IN', 'ARRIVALS', 'CAFÉ', 'HOSTEL', 'CITY', 'MARKET', 'NEW FRIENDS', 'WORK ABROAD', 'SOS', 'BORDER CHECK', 'ARTICLES', 'ADJECTIVES', 'VERBS', 'PREPOSITIONS'],
+      stop: 'STOP', done: 'COMPLETE' },
+    FR: { name: 'FRANÇAIS', ink: '#6d28d9', ink2: '#0ea5e9', wax: ['#8b5cf6', '#5b21b6', '#2e1065'],
+      words: ['ENREGISTREMENT', 'ARRIVÉES', 'CAFÉ', 'AUBERGE', 'VILLE', 'MARCHÉ', 'NOUVEAUX AMIS', 'TRAVAIL', 'SOS', 'FRONTIÈRE'],
+      stop: 'ARRÊT', done: 'RÉUSSI' },
+    ES: { name: 'ESPAÑOL', ink: '#dc2626', ink2: '#d97706', wax: ['#ef4444', '#b91c1c', '#5f0f0f'],
+      words: ['REGISTRO', 'LLEGADAS', 'CAFÉ', 'HOSTAL', 'CIUDAD', 'MERCADO', 'NUEVOS AMIGOS', 'TRABAJO', 'AUXILIO', 'FRONTERA'],
+      stop: 'PARADA', done: 'SUPERADO' },
+    RU: { name: 'РУССКИЙ', ink: '#15803d', ink2: '#b91c1c', wax: ['#22a355', '#14532d', '#062c16'],
+      words: ['РЕГИСТРАЦИЯ', 'ПРИБЫТИЕ', 'КАФЕ', 'ХОСТЕЛ', 'ГОРОД', 'РЫНОК', 'НОВЫЕ ДРУЗЬЯ', 'РАБОТА', 'SOS', 'ГРАНИЦА'],
+      stop: 'ОСТАНОВКА', done: 'ПРОЙДЕНО' },
+    CA: { name: 'CATALÀ', ink: '#c2410c', ink2: '#ca8a04', wax: ['#f97316', '#c2410c', '#5c1d05'],
+      words: ['REGISTRE', 'ARRIBADES', 'CAFÈ', 'HOSTAL', 'CIUTAT', 'MERCAT', 'AMICS NOUS', 'FEINA', 'AUXILI', 'FRONTERA'],
+      stop: 'PARADA', done: 'SUPERAT' },
+    UK: { name: 'УКРАЇНСЬКА', ink: '#0e7490', ink2: '#ca8a04', wax: ['#06b6d4', '#0e7490', '#083344'],
+      words: ['РЕЄСТРАЦІЯ', 'ПРИБУТТЯ', "КАВ'ЯРНЯ", 'ХОСТЕЛ', 'МІСТО', 'РИНОК', 'НОВІ ДРУЗІ', 'РОБОТА', 'SOS', 'КОРДОН'],
+      stop: 'ЗУПИНКА', done: 'ПРОЙДЕНО' },
+  };
+  const LEVELS = { A: 'A1–A2', B: 'B1–B2', C: 'C1–C2' };
+  const ICON_BY_STOP = ['suitcase', 'plane', 'cup', 'bed', 'city', 'market', 'friends', 'briefcase', 'buoy', 'barrier', 'article', 'sparkle', 'bolt', 'box'];
+
+  // Icons in a 100×100 box. s = stroke-only parts, f = filled parts.
+  const ICONS = {
+    suitcase: { s: 'M15 34h70a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8zM38 34V22h24v12M32 34v54M68 34v54', f: 'M74 14l14 8-5 9-14-8z' },
+    plane: { s: 'M8 90h84', f: 'M90 50L60 46 42 20h-8l10 26H20l-8-10H6l4 14-4 14h6l8-10h24L34 80h8l18-26 30-4z', t: 'rotate(18 50 48)', sd: 'M8 90h84' },
+    cup: { s: 'M20 40h50v18a25 25 0 0 1-50 0zM70 46a10 10 0 0 1 0 20M10 90h70M35 30c-7-8 7-12 0-20M52 30c-7-8 7-12 0-20' },
+    bed: { s: 'M8 84V30M8 64h84v20M92 84v6M8 84v6M40 64V50h40a12 12 0 0 1 12 12', f: 'M14 46h22a5 5 0 0 1 5 5v8H14z' },
+    city: { s: 'M6 90h88M12 90V48h20v42M34 90V20h22v70M58 90V36h16v54M76 90V56h16v34M41 30v6M49 30v6M41 46v6M49 46v6M41 62v6M49 62v6M19 58v6M25 58v6M63 46v6M69 46v6M81 66v6M87 66v6' },
+    market: { s: 'M12 38l8-20h60l8 20M12 38q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0M18 44v42M82 44v42M8 88h84', f: 'M28 80a8 8 0 1 0 0.1 0M44 80a8 8 0 1 0 0.1 0M60 80a8 8 0 1 0 0.1 0' },
+    friends: { s: 'M35 26a12 12 0 1 0 0.1 0M66 26a12 12 0 1 0 0.1 0M13 90a22 22 0 0 1 44 0M44 90a22 22 0 0 1 44 0', f: 'M50 20c-4-6-12-2-8 4l8 8 8-8c4-6-4-10-8-4z', t2: 'translate(0,-12)' },
+    briefcase: { s: 'M16 34h68a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8zM38 34V22h24v12M8 56h84', f: 'M44 50h12v12H44z' },
+    buoy: { s: 'M50 14a36 36 0 1 0 0.1 0M50 34a16 16 0 1 0 0.1 0', w: 'M24.5 24.5l11 11M75.5 24.5l-11 11M24.5 75.5l11-11M75.5 75.5l-11-11' },
+    barrier: { s: 'M8 92h84M14 92V40M10 40h8M22 42h70v12H22z', f: 'M30 42h10l-6 12H24zM52 42h10l-6 12H46zM74 42h10l-6 12H68z' },
+    article: { txt: 'a · the' },
+    sparkle: { f: 'M50 8l9 30 31 12-31 12-9 30-9-30-31-12 31-12zM82 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' },
+    bolt: { f: 'M58 6L20 56h24l-8 38 40-52H52z' },
+    box: { s: 'M18 48h50v42H18zM94 69H76M84 61l-8 8 8 8', f: 'M43 24a10 10 0 1 0 0.1 0' },
+    crown: { s: 'M14 76l-4-44 22 18 18-30 18 30 22-18-4 44zM14 88h72', f: 'M50 52a6 6 0 1 0 0.1 0' },
+
+    bubble: { s: 'M14 18h72a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H44l-18 16V72H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z', f: 'M30 39a6 6 0 1 0 0.1 0M50 39a6 6 0 1 0 0.1 0M70 39a6 6 0 1 0 0.1 0' },
+    mic: { s: 'M38 12h24v42a12 12 0 0 1-24 0zM24 46a26 26 0 0 0 52 0M50 72v16M34 90h32M38 26h10M38 38h10' },
+    lighthouse: { s: 'M40 90l6-56h8l6 56zM34 34h32M42 20h16v14H42zM50 10v10M44 54h12M42 72h16M22 90h56', f: 'M62 22l28-10v24zM38 22l-28-10v24z' },
+    key: { s: 'M28 34a16 16 0 1 0 0.1 0M44 50h46M80 50v16M66 50v12', f: 'M28 44a6 6 0 1 0 0.1 0' },
+    flagpole: { s: 'M22 92V8M22 12h58l-12 17 12 17H22M10 92h28' },
+    clock: { s: 'M50 12a38 38 0 1 0 0.1 0M50 26v24l16 10M50 16v6M50 78v6M16 50h6M78 50h6' },
+    envelope: { s: 'M10 24h80v54H10zM10 24l40 32 40-32M10 78l30-26M90 78L60 52' },
+    compass: { s: 'M50 6a44 44 0 1 0 0.1 0M50 14a36 36 0 1 0 0.1 0', f: 'M50 16l7 34-7 34-7-34zM16 50l34-6 34 6-34 6z' },
+    pin: { s: 'M50 92S20 58 20 38a30 30 0 0 1 60 0c0 20-30 54-30 54zM50 26a12 12 0 1 0 0.1 0' },
+    fork: { s: 'M26 10v28a10 10 0 0 0 20 0V10M36 10v80M66 90V10c14 8 18 24 18 40H66' },
+    phone: { f: 'M26 10h12l8 20-10 9c6 12 14 21 26 27l9-10 20 8v12c0 7-5 12-12 12C42 88 12 58 12 24c0-8 6-14 14-14z' },
+    bell: { s: 'M50 8v8M24 70c5-6 8-16 8-28a18 18 0 0 1 36 0c0 12 3 22 8 28zM16 70h68M42 80a8 8 0 0 0 16 0', f: 'M86 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM12 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' },
+    rose: { s: 'M50 42c-12 0-20-8-20-20 8 2 14-2 20-12 6 10 12 14 20 12 0 12-8 20-20 20zM50 42v48M50 70c-12-2-20-8-22-20 12 0 18 6 22 20M50 60c10-2 16-8 18-18-10 0-16 6-18 18M58 80l16-4 16 4v12l-16-4-16 4zM74 76v12' },
+    vinyl: { s: 'M50 8a42 42 0 1 0 0.1 0M50 20a30 30 0 1 0 0.1 0M50 30a20 20 0 1 0 0.1 0', f: 'M50 42a8 8 0 1 0 0.1 0' },
+    skull: { s: 'M50 10C27 10 14 24 14 44c0 12 6 20 14 24v16h44V68c8-4 14-12 14-24 0-20-13-34-36-34zM40 84v-8M50 84v-8M60 84v-8M50 10v8M44 14l12 0', f: 'M37 34a9 9 0 1 0 0.1 0M63 34a9 9 0 1 0 0.1 0M50 54l-6 10h12z' },
+    pancake: { s: 'M8 84h84M14 74a36 7 0 0 0 72 0a36 7 0 0 0-72 0M18 62a32 7 0 0 0 64 0a32 7 0 0 0-64 0M22 50a28 7 0 0 0 56 0a28 7 0 0 0-56 0M50 8v10M22 20l6 7M78 20l-6 7M12 38h8M80 38h8', f: 'M40 32h20v12H40z' },
+    stitch: { s: 'M22 46l8 8M30 46l-8 8M34 34l8 8M42 34l-8 8M34 58l8 8M42 58l-8 8M46 22l8 8M54 22l-8 8M46 46l8 8M54 46l-8 8M46 70l8 8M54 70l-8 8M58 34l8 8M66 34l-8 8M58 58l8 8M66 58l-8 8M70 46l8 8M78 46l-8 8' },
+    pumpkin: { s: 'M50 24c-26 0-42 14-42 34s16 32 42 32 42-12 42-32-16-34-42-34zM50 24c0-8 3-12 10-16', f: 'M26 54l9-12 9 12zM56 54l9-12 9 12zM28 66h44l-6 12-7-6-9 8-9-8-7 6z' },
+    quote: { f: 'M10 62c0-24 10-36 30-42v12c-10 4-14 10-14 16h14v26H10zM54 62c0-24 10-36 30-42v12c-10 4-14 10-14 16h14v26H54z' },
+    mask: { s: 'M8 28c14 7 28 7 42 0 14 7 28 7 42 0v18c0 24-19 42-42 42S8 70 8 46z', f: 'M20 46l16-6 8 10-18 2zM80 46l-16-6-8 10 18 2zM38 70q12-8 24 0q-12 6-24 0z' },
+    notes: { s: 'M38 76V22l48-12v54', f: 'M18,76a10,8 0 1,0 20,0a10,8 0 1,0 -20,0M66,66a10,8 0 1,0 20,0a10,8 0 1,0 -20,0M38 22l48-12v12l-48 12z' },
+    book: { s: 'M50 26c-12-8-28-10-42-8v58c14-2 30 0 42 8 12-8 28-10 42-8V18c-14-2-30 0-42 8zM50 26v58M18 34c8 0 16 2 22 6M18 48c8 0 16 2 22 6M60 40c6-4 14-6 22-6M60 54c6-4 14-6 22-6' },
+    stopwatch: { s: 'M50 22a36 36 0 1 0 0.1 0M42 8h16M50 8v14M76 24l7-7M50 58V36', f: 'M50 52a6 6 0 1 0 0.1 0' },
+    smile: { s: 'M50 8a42 42 0 1 0 0.1 0M28 56c10 16 34 16 44 0', f: 'M36 34a6 6 0 1 0 0.1 0M64 34a6 6 0 1 0 0.1 0' },
+    dream: { s: 'M24 84a16 16 0 0 1 0-32 22 22 0 0 1 42-6 18 18 0 0 1 10 38zM56 8h16L56 24h16M76 26h12L76 38h12' },
+    quill: { s: 'M90 8C50 14 26 40 18 90M90 8c-6 28-28 48-56 52M64 34L40 58M8 92h40' },
+    bridge: { s: 'M4 58h92M8 58c14-32 70-32 84 0M22 58V40M36 58V30M50 58V27M64 58V30M78 58V40M8 58v14M92 58v14M4 82c8-6 15-6 23 0s15 6 23 0 15-6 23 0 15 6 23 0' },
+    ghost: { s: 'M22 90V44a28 28 0 0 1 56 0v46l-9-8-9 8-10-8-10 8-9-8z', f: 'M38 40a6 7 0 1 0 0.1 0M62 40a6 7 0 1 0 0.1 0M44 62a6 7 0 1 0 12 0a6 7 0 1 0 -12 0' },
+    eclipse: { s: 'M50 4v12M50 84v12M4 50h12M84 50h12M18 18l9 9M82 18l-9 9M18 82l9-9M82 82l-9-9', f: 'M50 20a30 30 0 1 0 0.1 0', w2: 'M58 24a26 26 0 1 0 0.1 0' },
+    hourglass: { s: 'M22 8h56M22 92h56M30 8c0 24 18 30 18 42S30 68 30 92M70 8c0 24-18 30-18 42s18 18 18 42', f: 'M38 86h24L50 72zM40 26h20L50 40z' },
+    clover: { f: 'M37 20a14 14 0 1 0 0.1 0M63 20a14 14 0 1 0 0.1 0M37 46a14 14 0 1 0 0.1 0M63 46a14 14 0 1 0 0.1 0', s: 'M52 64c2 12 8 20 18 28' },
+    comet: { s: 'M58 42L12 88M50 34L18 66M66 50L34 82', f: 'M72 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z' },
+    bubbles: { s: 'M8 10h44v28H28l-12 10V38H8zM48 42h44v28h-8v10L72 70H48zM12 62h30v22H22l-6 6v-6h-4z' },
+    stack: { s: 'M10 82h80' },
+    globe: { s: 'M50 10a40 40 0 1 0 0.1 0M10 50h80M50 10c-18 22-18 58 0 80M50 10c18 22 18 58 0 80M16 30h68M16 70h68' },
+  };
+
+  function icon(name, x, y, size, col, sw, knock) {
+    const k = size / 100, I = ICONS[name] || ICONS.globe;
+    let g = `<g transform="translate(${x - size / 2},${y - size / 2}) scale(${k})"><g ${I.t ? `transform="${I.t}"` : ''}>`;
+    if (I.s) g += `<path d="${I.s}" fill="none" stroke="${col}" stroke-width="${sw || 6}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (I.w) g += `<path d="${I.w}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="butt"/>`;
+    if (I.f) g += `<path d="${I.f}" fill="${col}"/>`;
+    if (I.w2) g += `<path d="${I.w2}" fill="${knock || '#fbf7ec'}"/>`;
+    if (I.txt) g += `<text x="50" y="64" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="${col}">${I.txt}</text>`;
+    return g + '</g></g>';
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const F = "Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif";
+
+  // text on arc: top (reads over the top) or bottom
+  function arc(id, cx, cy, r, top) {
+    return top ? `<path id="${id}" d="M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}" fill="none"/>`
+      : `<path id="${id}" d="M${cx - r},${cy} A${r},${r} 0 0 0 ${cx + r},${cy}" fill="none"/>`;
+  }
+  function arcText(u, k, txt, r, top, fs, col, len) {
+    const id = `a${k}${u}`;
+    return arc(id, 200, 200, r, top) + `<text font-family="${F}" font-weight="500" font-size="${fs}" fill="${col}" letter-spacing="2"><textPath href="#${id}" startOffset="50%" text-anchor="middle" ${len ? `textLength="${len}" lengthAdjust="spacing"` : ''}>${esc(txt)}</textPath></text>`;
+  }
+  function word(txt, x, y, maxW, fs, col, weight) {
+    const w = Math.min(maxW, txt.length * fs * 0.52);
+    return `<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${weight || 700}" font-size="${fs}" fill="${col}" textLength="${w.toFixed(0)}" lengthAdjust="spacingAndGlyphs">${esc(txt)}</text>`;
+  }
+  const P = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const poly = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z';
+
+  // little laurel / wheat branch along an arc
+  function branch(side, col, wheat) {
+    let s = '';
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      const a = side < 0 ? Math.PI * (0.88 + t * 0.36) : Math.PI * (0.12 - t * 0.36);
+      const [x, y] = P(200, 150, 104, a);
+      const rot = (a * 180 / Math.PI) + (side < 0 ? 90 : -90);
+      s += wheat
+        ? `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4" ry="9" transform="rotate(${(rot + side * 25).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${col}"/>`
+        : `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="11" transform="rotate(${(rot + side * 40).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${col}"/>`;
+    }
+    const a0 = side < 0 ? Math.PI * 0.88 : Math.PI * 0.12, a1 = side < 0 ? Math.PI * 1.24 : Math.PI * -0.24;
+    const [x0, y0] = P(200, 150, 104, a0), [x1, y1] = P(200, 150, 104, a1);
+    s += `<path d="M${x0.toFixed(1)},${y0.toFixed(1)} A104,104 0 0 ${side < 0 ? 1 : 0} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    return s;
+  }
+
+  // ---- frames: one per language. a = frame ink, b = accent ink. Returns {svg, layout}
+  const FRAMES = {
+    EN(u, a, b, L) {
+      const band = `<pattern id="am${u}" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="${a}"/><rect x="11" width="11" height="22" fill="${b}"/></pattern>`;
+      const outer = 'M34,58h332l12,12v260l-12,12H34l-12-12V70z', inner = 'M46,76h308v248H46z';
+      return { defs: band, svg: `<path d="${outer} ${inner}" fill="url(#am${u})" fill-rule="evenodd"/><path d="${outer}" fill="none" stroke="${a}" stroke-width="5"/><rect x="54" y="84" width="292" height="232" fill="none" stroke="${a}" stroke-width="2.5"/>`
+        + word(L.name, 200, 118, 170, 26, a, 500) + `<path d="M96 110l5-10 5 10-10-6h10zM294 110l5-10 5 10-10-6h10z" fill="${b}"/>`,
+        icon: [200, 168, 74], word: [200, 248, 260, 38], stop: [200, 276], foot: [200, 304] };
+    },
+    FR(u, a, b, L) {
+      let lace = '';
+      for (let i = 0; i < 44; i++) { const t = i / 44 * Math.PI * 2; lace += `<circle cx="${(200 + 178 * Math.cos(t)).toFixed(1)}" cy="${(200 + 150 * Math.sin(t)).toFixed(1)}" r="7" fill="none" stroke="${a}" stroke-width="3"/>`; }
+      return { svg: lace + `<ellipse cx="200" cy="200" rx="168" ry="140" fill="none" stroke="${a}" stroke-width="5"/><ellipse cx="200" cy="200" rx="150" ry="122" fill="none" stroke="${a}" stroke-width="2"/>`
+        + word(L.name, 200, 112, 150, 24, a, 500) + branch(-1, b) + branch(1, b),
+        icon: [200, 162, 66], word: [200, 242, 230, 36], stop: [200, 270], foot: [200, 300] };
+    },
+    ES(u, a, b, L) {
+      const pts = []; for (let i = 0; i < 64; i++) pts.push(P(200, 200, i % 2 ? 168 : 188, i / 64 * Math.PI * 2));
+      return { svg: `<path d="${poly(pts)}" fill="none" stroke="${a}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="200" cy="200" r="160" fill="none" stroke="${a}" stroke-width="5"/><circle cx="200" cy="200" r="122" fill="none" stroke="${a}" stroke-width="2"/>`
+        + arcText(u, 't', L.name, 130, true, 22, a) + arcText(u, 'b', 'NATIVETONGUES · ' + L.lv, 138, false, 15, a)
+        + icon('sparkle', 56, 200, 22, b) + icon('sparkle', 344, 200, 22, b),
+        icon: [200, 158, 70], word: [200, 238, 200, 36], stop: [200, 264], foot: null };
+    },
+    RU(u, a, b, L) {
+      const oct = r => poly([...Array(8)].map((_, i) => P(200, 200, r, Math.PI / 8 + i * Math.PI / 4)));
+      let orn = '';
+      for (let i = 0; i < 8; i++) {
+        const p0 = P(200, 200, 168, Math.PI / 8 + i * Math.PI / 4), p1 = P(200, 200, 168, Math.PI / 8 + (i + 1) * Math.PI / 4);
+        const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180 / Math.PI;
+        for (let j = 1; j <= 4; j++) {
+          const x = p0[0] + (p1[0] - p0[0]) * j / 5, y = p0[1] + (p1[1] - p0[1]) * j / 5;
+          orn += `<path transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})" d="M0,-9 9,0 0,9 -9,0z M0,-4 4,0 0,4 -4,0z" fill="${j % 2 ? a : b}" fill-rule="evenodd"/>`;
+        }
+      }
+      return { svg: `<path d="${oct(190)}" fill="none" stroke="${a}" stroke-width="5"/>${orn}<path d="${oct(150)}" fill="none" stroke="${a}" stroke-width="2.5"/>`
+        + word(L.name, 200, 104, 150, 24, a, 500),
+        icon: [200, 160, 70], word: [200, 240, 230, 36], stop: [200, 268], foot: [200, 296] };
+    },
+    CA(u, a, b, L) {
+      const hex = r => poly([...Array(6)].map((_, i) => P(200, 200, r, i * Math.PI / 3)));
+      let stripes = '';
+      for (const x of [86, 278]) for (let i = 0; i < 4; i++) stripes += `<rect x="${x}" y="${96 + i * 7}" width="36" height="3.5" fill="${b}"/>`;
+      return { svg: `<path d="${hex(190)}" fill="none" stroke="${a}" stroke-width="5" stroke-linejoin="round"/><path d="${hex(172)}" fill="none" stroke="${a}" stroke-width="2"/>` + stripes
+        + word(L.name, 200, 118, 120, 26, a, 500)
+        + `<path d="M118 318q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0M128 330q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`,
+        icon: [200, 166, 68], word: [200, 244, 240, 36], stop: [200, 270], foot: [200, 298] };
+    },
+    UK(u, a, b, L) {
+      let pet = '';
+      for (let i = 0; i < 30; i++) { const t = i / 30 * 360; pet += `<ellipse cx="200" cy="${200 - 174}" rx="9" ry="18" transform="rotate(${t} 200 200)" fill="none" stroke="${b}" stroke-width="3"/>`; }
+      let cross = '';
+      for (let i = -4; i <= 4; i++) { const x = 200 + i * 14; cross += `<path d="M${x - 4},282l8,8m0-8l-8,8" stroke="${i % 2 ? b : a}" stroke-width="2.5"/>`; }
+      return { svg: pet + `<circle cx="200" cy="200" r="154" fill="none" stroke="${a}" stroke-width="5"/><circle cx="200" cy="200" r="138" fill="none" stroke="${a}" stroke-width="2"/>`
+        + arcText(u, 't', L.name, 114, true, 20, a) + arcText(u, 'b', 'NATIVETONGUES · ' + L.lv, 130, false, 14, a)
+        + branch(-1, b, true) + branch(1, b, true) + cross,
+        icon: [200, 160, 62], word: [200, 238, 168, 30], stop: [200, 264], foot: null };
+    },
+  };
+
+  const GRUNGE = (id, seed) => `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${seed}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="${seed + 7}" result="w"/><feDisplacementMap in="t" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+  const GOLD = u => `<linearGradient id="gd${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".25" stop-color="#e2b43c"/><stop offset=".5" stop-color="#9a6b06"/><stop offset=".72" stop-color="#f6d66b"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+   <filter id="em${u}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="4" specularConstant="1" specularExponent="18" lighting-color="#fffbe6" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".75"/><feDropShadow dx="1.5" dy="2" stdDeviation="1.2" flood-color="#5a3d00" flood-opacity=".45"/></filter>`;
+
+  let uid = 0;
+  /** opts: lang, level ('A'|'B'|'C'), stop (number), word, icon, gold (bool), name, date, score, kind ('stop'|'done') */
+  function stamp(o) {
+    const L0 = LANGS[o.lang], lv = LEVELS[o.level || 'A'];
+    const L = Object.assign({}, L0, { lv });
+    const u = (o.uid || 's') + (++uid);
+    const tier = o.level || 'A', gold = !!o.gold;
+    const done = o.kind === 'done';
+    const w = (o.word || (done ? lv : L.words[o.stop] || '')).toUpperCase();
+    const ic = o.icon || (done ? 'crown' : ICON_BY_STOP[o.stop] || 'globe');
+    const stopLine = done ? '' : (o.stop >= 10 && o.lang === 'EN' && tier === 'A' ? `LAYOVER · STOP ${o.stop}` : `${L.stop} ${o.stop}`) + ' · ' + (o.levelTag || lv);
+    const rot = o.rotate != null ? o.rotate : 0;
+
+    if (tier === 'C' && !gold) return wax(o, L, u, w, ic, stopLine, done);
+
+    const a = gold ? `url(#gd${u})` : L.ink, b = gold ? `url(#gd${u})` : (tier === 'B' ? L.ink2 : L.ink);
+    const fr = FRAMES[o.lang](u, a, b, L);
+    let defs = (fr.defs || '') + GRUNGE(`g${u}`, (o.seed || 3) + (o.stop || 0) * 5) + GRUNGE(`h${u}`, (o.seed || 3) + 31 + (o.stop || 0) * 3) + (gold ? GOLD(u) : '');
+    // guilloche rosette for B tier
+    let rosette = '';
+    if (tier === 'B' && !gold) {
+      let d = '';
+      for (let t = 0; t <= 6.2832 * 7 + 0.01; t += 0.02) {
+        const R = 44, r = 15, k = 28, x = (R - r) * Math.cos(t) + k * Math.cos((R - r) / r * t), y = (R - r) * Math.sin(t) - k * Math.sin((R - r) / r * t);
+        d += (d ? 'L' : 'M') + (fr.icon[0] + x * 1.25).toFixed(1) + ',' + (fr.icon[1] + y * 1.25).toFixed(1);
+      }
+      rosette = `<path d="${d}" fill="none" stroke="${L.ink2}" stroke-width="1" opacity=".45"/>`;
+    }
+    const content = icon(ic, fr.icon[0], fr.icon[1], fr.icon[2] * 1.22, b, 7) + word(w, fr.word[0], fr.word[1], fr.word[2], fr.word[3], tier === 'B' && !gold ? L.ink : a)
+      + `<text x="${fr.stop[0]}" y="${fr.stop[1]}" text-anchor="middle" font-family="${F}" font-weight="500" font-size="15" letter-spacing="2" fill="${a}">${esc(gold ? '★ ' + stopLine + ' ★' : stopLine)}</text>`
+      + (fr.foot ? `<text x="${fr.foot[0]}" y="${fr.foot[1]}" text-anchor="middle" font-family="${F}" font-weight="400" font-size="12" letter-spacing="3" fill="${a}">NATIVETONGUES</text>` : '');
+    const person = (o.name || o.date || o.score) ? `<g transform="rotate(-8 200 200)"><rect x="110" y="${done ? 318 : 312}" width="180" height="${o.name ? 54 : 32}" rx="4" fill="#fff" fill-opacity=".88" stroke="${a}" stroke-width="2.5"/><text x="200" y="${done ? 339 : 333}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="14" fill="${a}">${esc([o.date, o.score].filter(Boolean).join(' · '))}</text>${o.name ? `<text x="200" y="${done ? 360 : 354}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="13" fill="${a}">${esc(o.name.toUpperCase().slice(0, 22))}</text>` : ''}</g>` : '';
+    const banner = done ? `<g transform="rotate(-12 200 200)"><rect x="70" y="${fr.stop[1] - 6}" width="260" height="44" fill="${gold ? '#fff8e1' : '#fff'}" fill-opacity=".9" stroke="${b}" stroke-width="4"/><text x="200" y="${fr.stop[1] + 26}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="28" letter-spacing="4" fill="${b}">${esc('★ ' + L.done + ' ★')}</text></g>` : '';
+    let sparks = '';
+    if (gold) for (const [x, y, s] of [[44, 56, 26], [356, 70, 20], [352, 340, 28], [52, 336, 18]]) sparks += icon('sparkle', x, y, s, `url(#gd${u})`);
+    const filt = gold ? `filter="url(#em${u})"` : `filter="url(#g${u})"`;
+    let body;
+    if (tier === 'B' && !gold) {
+      // two-colour print with slight misregistration
+      body = `<g filter="url(#g${u})" opacity=".93">${fr.svg}${rosette}</g><g filter="url(#h${u})" transform="translate(2,1.5)" style="mix-blend-mode:multiply">${content}</g>`;
+    } else body = `<g ${filt} opacity="${gold ? 1 : .92}">${fr.svg}${content}</g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="${o.size || 400}" height="${o.size || 400}"><defs>${defs}</defs><g transform="rotate(${rot} 200 200)">${body}${done ? `<g ${filt}>${banner}</g>` : ''}${sparks}${person ? `<g ${filt}>${person}</g>` : ''}</g></svg>`;
+  }
+
+  // C tier: wax seal with ribbon, embossed design
+  function wax(o, L, u, w, ic, stopLine, done) {
+    const [c1, c2, c3] = L.wax;
+    const fr = FRAMES[o.lang](u, '#000', '#000', L);
+    const design = fr.svg + icon(ic, fr.icon[0], fr.icon[1], fr.icon[2] * 1.22, '#000', 8) + word(w, fr.word[0], fr.word[1], fr.word[2], fr.word[3], '#000')
+      + `<text x="${fr.stop[0]}" y="${fr.stop[1]}" text-anchor="middle" font-family="${F}" font-weight="500" font-size="15" letter-spacing="2">${esc(stopLine)}</text>`
+      + (done ? `<text x="200" y="${fr.stop[1] + 30}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="24" letter-spacing="3">★ ${esc(L.done)} ★</text>` : '');
+    const blob = [];
+    for (let i = 0; i < 40; i++) { const t = i / 40 * Math.PI * 2; const r = 186 + 7 * Math.sin(i * 2.7) + 5 * Math.cos(i * 1.3); blob.push(P(200, 200, r, t)); }
+    let d = 'M' + blob[0].map(v => v.toFixed(1)).join(',');
+    for (let i = 0; i < blob.length; i++) { const p = blob[(i + 1) % blob.length], q = blob[i]; const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; d += `Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`; }
+    const ribbon = `<g><path d="M150 300 L118 396 L140 382 L156 398 L182 312z" fill="url(#rb${u})"/><path d="M250 300 L282 396 L260 382 L244 398 L218 312z" fill="url(#rb${u})"/></g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="${o.size || 400}" height="${o.size || 400}"><defs>
+      <radialGradient id="wx${u}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
+      <linearGradient id="rb${u}" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".5" stop-color="#f6d66b"/><stop offset="1" stop-color="#8a6408"/></linearGradient>
+      <filter id="wf${u}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="28" lighting-color="#ffffff" result="s"><fePointLight x="120" y="60" z="260"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".55" result="lit"/><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+      <filter id="df${u}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="-4" specularConstant="1.4" specularExponent="16" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="35"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feFlood flood-color="${c3}" flood-opacity=".9" result="f"/><feComposite in="f" in2="SourceAlpha" operator="in" result="dk"/><feMerge><feMergeNode in="dk"/><feMergeNode in="s2"/></feMerge></filter>
+    </defs><g transform="rotate(${o.rotate || 0} 200 200)">${ribbon}<path d="${d}Z" fill="url(#wx${u})" filter="url(#wf${u})"/>
+      <circle cx="200" cy="200" r="166" fill="none" stroke="${c3}" stroke-opacity=".35" stroke-width="3"/>
+      <g transform="translate(200 200) scale(.86) translate(-200 -200)" filter="url(#df${u})" stroke-width="1.4">${design}</g></g></svg>`;
+  }
+
+  // Polyglot badge: n of 6 languages completed
+  const POLY = [[2, 'EXPLORER'], [3, 'NOMAD'], [4, 'GLOBETROTTER'], [5, 'POLYGLOT'], [6, 'CITIZEN OF THE WORLD']];
+  // mini silhouettes of each language's stamp shape (for the polyglot stamp)
+  function mini(c, x, y, r, col, on) {
+    const st = on ? `fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="3.5"` : `fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"`;
+    let sh = '';
+    if (c === 'EN') sh = `<path d="M${x - r + 5},${y - r * .7}h${2 * r - 10}l5,5v${1.4 * r - 10}l-5,5h-${2 * r - 10}l-5-5v-${1.4 * r - 10}z" ${st}/>`;
+    else if (c === 'FR') { sh = `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .8}" ${st}/>`; if (on) for (let i = 0; i < 16; i++) { const t = i / 16 * 6.283; sh += `<circle cx="${(x + (r + 4) * Math.cos(t)).toFixed(1)}" cy="${(y + (r * .8 + 4) * Math.sin(t)).toFixed(1)}" r="2.2" fill="${col}"/>`; } }
+    else if (c === 'ES') { const pts = []; for (let i = 0; i < 32; i++) pts.push(P(x, y, i % 2 ? r * .86 : r * 1.04, i / 32 * 6.283)); sh = `<path d="${poly(pts)}" ${st}/>`; }
+    else if (c === 'RU') sh = `<path d="${poly([...Array(8)].map((_, i) => P(x, y, r, Math.PI / 8 + i * Math.PI / 4)))}" ${st}/>`;
+    else if (c === 'CA') sh = `<path d="${poly([...Array(6)].map((_, i) => P(x, y, r * 1.05, i * Math.PI / 3)))}" ${st}/>`;
+    else { sh = `<circle cx="${x}" cy="${y}" r="${r * .82}" ${st}/>`; if (on) for (let i = 0; i < 14; i++) { const t = i / 14 * 6.283; sh += `<ellipse cx="${(x + r * 1.02 * Math.cos(t)).toFixed(1)}" cy="${(y + r * 1.02 * Math.sin(t)).toFixed(1)}" rx="2.6" ry="6" transform="rotate(${(t * 57.3 + 90).toFixed(0)} ${(x + r * 1.02 * Math.cos(t)).toFixed(1)} ${(y + r * 1.02 * Math.sin(t)).toFixed(1)})" fill="${col}"/>`; } }
+    return sh + `<text x="${x}" y="${y + 7}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="20" fill="${col}">${c}</text>`;
+  }
+  // Polyglot: a world-customs rubber stamp; each language's own stamp shape gets inked when earned
+  // guilloche helpers (security-print line work)
+  function rosette(cx, cy, R, r, k, turns, sc, step) {
+    let d = ''; for (let t = 0; t <= 6.2832 * turns + 0.001; t += step || 0.02) { const x = (R - r) * Math.cos(t) + k * Math.cos((R - r) / r * t), y = (R - r) * Math.sin(t) - k * Math.sin((R - r) / r * t); d += (d ? 'L' : 'M') + (cx + x * sc).toFixed(1) + ',' + (cy + y * sc).toFixed(1); } return d;
+  }
+  function waves(x0, y0, w, h, n, amp, per, ph) {
+    let d = ''; for (let k = 0; k < n; k++) { let p = ''; for (let x = 0; x <= w; x += 6) { const y = y0 + k * h / n + amp * Math.sin(x / per + k * .45 + ph) + amp * .4 * Math.sin(x / (per * .37) + k); p += (p ? 'L' : 'M') + (x0 + x).toFixed(1) + ',' + y.toFixed(1); } d += p; } return d;
+  }
+  const FOIL = { 2: ['#7c4a1e', '#e0a46a', '#5a3312', 'BRONZE'], 3: ['#6b7280', '#e5e7eb', '#374151', 'SILVER'], 4: ['#9a6b06', '#f6d66b', '#6b4a03', 'GOLD'], 5: ['#9f4f5f', '#f4b8b0', '#6b2d3a', 'ROSE GOLD'], 6: ['#0e7490', '#fde68a', '#7c3aed', 'RAINBOW'] };
+  // Polyglot: a real visa sticker (guilloche, iris print, hologram, serial, MRZ) with an entry stamp on top
+  function polyglot(n, size, opt) {
+    const u = 'p' + (++uid), codes = Object.keys(LANGS), title = POLY.find(p => p[0] === n)[1], fo = FOIL[n];
+    const W = 600, H = 400, green = '#0c3b3c';
+    const foil = n === 6 ? `url(#hv${u})` : `url(#fo${u})`;
+    let minis = '';
+    codes.forEach((c, i) => { const [x, y] = P(150, 214, 92, -Math.PI / 2 + i * Math.PI / 3); minis += mini(c, +x.toFixed(1), +y.toFixed(1), 26, i < n ? LANGS[c].ink : '#9ca3af', i < n); });
+    let mer = ''; for (let i = 0; i < 6; i++) mer += `<ellipse cx="150" cy="214" rx="${Math.abs(46 * Math.cos(i * Math.PI / 6)).toFixed(1)}" ry="46" fill="none"/>`;
+    const langs = codes.slice(0, n).join(' · ');
+    const mrz1 = ('V<NTG' + 'POLYGLOT<<' + title.replace(/ /g, '<') + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+    const mrz2 = ('PG000' + n + '<' + n + 'NTG' + codes.slice(0, n).join('<') + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+    const micro = ('NATIVETONGUES WORLD VISA · VISADO MUNDIAL · ').repeat(6);
+    const holo = `<g transform="translate(540 196) scale(.7)"><ellipse rx="46" ry="38" fill="url(#hv${u})" opacity=".95"/>${[...Array(9)].map((_, i) => `<ellipse rx="${44 - i * 4.6}" ry="${36 - i * 3.8}" fill="none" stroke="#fff" stroke-width=".8" opacity=".55"/>`).join('')}<path d="M-30 -4l60 8M-26 10l52 6" stroke="#fff" stroke-width="1" opacity=".6"/><text y="6" text-anchor="middle" font-family="${F}" font-weight="700" font-size="20" fill="#fff" opacity=".9">${n}/6</text></g>`;
+    const entry = `<g transform="translate(498 286) rotate(-14) scale(.86)" filter="url(#g${u})" opacity=".9"><circle r="62" fill="none" stroke="#9f1239" stroke-width="5"/><circle r="52" fill="none" stroke="#9f1239" stroke-width="1.6"/>${arc('ea' + u, 0, 0, 40, true)}<text font-family="${F}" font-weight="700" font-size="14" fill="#9f1239" letter-spacing="2"><textPath href="#ea${u}" startOffset="50%" text-anchor="middle">ADMITTED</textPath></text>${arc('eb' + u, 0, 0, 46, false)}<text font-family="${F}" font-weight="500" font-size="10" fill="#9f1239" letter-spacing="2"><textPath href="#eb${u}" startOffset="50%" text-anchor="middle">NATIVETONGUES</textPath></text><text y="8" text-anchor="middle" font-family="${F}" font-weight="700" font-size="26" fill="#9f1239">${n}/6</text><path d="M-30 16h60" stroke="#9f1239" stroke-width="2"/></g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size || W}" height="${(size || W) * H / W}"><defs>
+      <linearGradient id="ir${u}" x1="0" x2="1"><stop offset="0" stop-color="#fdf2c4"/><stop offset=".3" stop-color="#d6f5e6"/><stop offset=".62" stop-color="#d9e6fb"/><stop offset="1" stop-color="#f3dcf6"/></linearGradient>
+      <linearGradient id="fo${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fo[1]}"/><stop offset=".45" stop-color="${fo[0]}"/><stop offset=".6" stop-color="${fo[1]}"/><stop offset="1" stop-color="${fo[2]}"/></linearGradient>
+      <linearGradient id="hv${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".22" stop-color="#c084fc"/><stop offset=".45" stop-color="#f9a8d4"/><stop offset=".65" stop-color="#fde68a"/><stop offset=".85" stop-color="#86efac"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+      <clipPath id="cl${u}"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="16"/></clipPath>
+      ${GRUNGE('g' + u, 9 + n)}<filter id="sh${u}" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".28"/></filter></defs>
+      <g transform="rotate(${(opt && opt.rotate) || 0} ${W / 2} ${H / 2})">
+      <g filter="url(#sh${u})"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="16" fill="url(#ir${u})"/></g>
+      <g clip-path="url(#cl${u})">
+        <path d="${waves(0, 14, W, H, 46, 6, 40, n)}" fill="none" stroke="#0f766e" stroke-width=".55" opacity=".28"/>
+        <path d="${rosette(470, 210, 60, 23, 48, 23, 1.75, .015)}" fill="none" stroke="#0f766e" stroke-width=".6" opacity=".35"/>
+        <path d="${rosette(470, 210, 50, 13, 30, 13, 1.4, .02)}" fill="none" stroke="#7c3aed" stroke-width=".5" opacity=".3"/>
+        <path d="${rosette(150, 214, 40, 11, 26, 11, 2.6, .02)}" fill="none" stroke="#b45309" stroke-width=".45" opacity=".25"/>
+        <rect x="8" y="8" width="${W - 16}" height="44" fill="${green}"/>
+        <text x="28" y="38" font-family="${F}" font-weight="700" font-size="22" letter-spacing="5" fill="#f3d77a">WORLD VISA</text>
+        <text x="${W - 28}" y="38" text-anchor="end" font-family="${F}" font-weight="500" font-size="14" letter-spacing="3" fill="#d7ece9">VISADO MUNDIAL · NATIVETONGUES</text>
+        <text x="20" y="63" font-family="'Courier New',monospace" font-size="6.2" fill="#0f766e" opacity=".8">${micro}</text>
+        <rect x="8" y="${H - 74}" width="${W - 16}" height="66" fill="#fff" fill-opacity=".55"/>
+        <text x="26" y="${H - 46}" font-family="'Courier New',monospace" font-weight="700" font-size="17" letter-spacing="1.2" fill="#1f2937">${esc(mrz1)}</text>
+        <text x="26" y="${H - 22}" font-family="'Courier New',monospace" font-weight="700" font-size="17" letter-spacing="1.2" fill="#1f2937">${esc(mrz2)}</text>
+      </g>
+      <circle cx="150" cy="214" r="124" fill="#fffdf6" fill-opacity=".55" stroke="${green}" stroke-width="1.5"/>
+      <g stroke="${green}" stroke-width="1.2" opacity=".55"><circle cx="150" cy="214" r="46" fill="none"/>${mer}<path d="M104 214h92M110 192h80M110 236h80"/></g>
+      <g style="mix-blend-mode:multiply" filter="url(#g${u})">${minis}</g>
+      <text x="292" y="114" font-family="${F}" font-weight="700" font-size="46" letter-spacing="3" fill="${green}">POLYGLOT</text>
+      <text x="294" y="150" font-family="${F}" font-weight="700" font-size="28" letter-spacing="1" fill="${foil}" stroke="${fo[2]}" stroke-width=".6" textLength="${Math.min(240, title.length * 14)}" lengthAdjust="spacingAndGlyphs">${esc(title)}</text>
+      <g font-family="'Courier New',monospace" font-size="13" fill="#374151"><text x="294" y="178">TYPE / TIPO</text><text x="294" y="222">LANGUAGES / IDIOMAS</text><text x="294" y="290">VALID / VALIDEZ</text></g>
+      <g font-family="'Courier New',monospace" font-weight="700" font-size="17" fill="#111827"><text x="294" y="198">${n}/6 · ${fo[3]}</text><text x="294" y="242">${codes.slice(0, Math.min(n, 3)).join(' · ')}</text>${n > 3 ? `<text x="294" y="264">${codes.slice(3, n).join(' · ')}</text>` : ''}<text x="294" y="310">∞ FOREVER</text></g>
+      ${holo}
+      <text transform="translate(${W - 20} 226) rotate(90)" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="15" letter-spacing="3" fill="#b91c1c">PG ${String(n).padStart(6, '0')}</text>
+      <rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="16" fill="none" stroke="${foil}" stroke-width="5"/>
+      ${entry}</g></svg>`;
+  }
+
+  // ---------- Special stamps ----------
+  const RAR = { R: ['RARE', 'Raro'], E: ['EPIC', 'Épico'], L: ['LEGENDARY', 'Legendario'], S: ['SECRET', 'Secreto'] };
+  const COLS = { H: ['HABITS', 'Hábitos'], C: ['COMMUNITY', 'Comunidad'], M: ['REAL WORLD', 'Mundo real'], F: ['FESTIVALS', 'Festivales'], R: ['LANGUAGE CHALLENGES', 'Retos de idioma'], S: ['SECRETS', 'Secretos'] };
+  const SPECIALS = [
+    {"id":"NIGHT","r":"R","col":"H","en":"NIGHT OWL","es":"Búho nocturno","how":"Envía una Misión entre las 00:00 y las 05:00.","ink":"#4338ca"},
+    {"id":"DAWN","r":"R","col":"H","en":"EARLY BIRD","es":"Madrugador","how":"Envía una Misión antes de las 7:00.","ink":"#ea580c"},
+    {"id":"WEEKEND","r":"R","col":"H","en":"WEEKEND WARRIOR","es":"Guerrero de finde","how":"Practicas sábado y domingo del mismo fin de semana.","ink":"#92400e","f":"perf","i":"cup"},
+    {"id":"FIRE","r":"E","col":"H","en":"STREAK","es":"Racha de 7 días","how":"7 días seguidos practicando (audio o comentario)."},
+    {"id":"BLITZ","r":"E","col":"H","en":"BLITZ","es":"Relámpago","how":"3 Misiones aprobadas en 24 horas.","f":"burst","i":"bolt"},
+    {"id":"THIRTY","r":"E","col":"H","en":"30-DAY STREAK","es":"Racha de 30 días","how":"30 días seguidos practicando.","f":"scal","n":"30"},
+    {"id":"HUNDRED","r":"L","col":"H","en":"CENTURION","es":"Racha de 100 días","how":"100 días seguidos practicando.","f":"oct","n":"100"},
+    {"id":"YEAR","r":"L","col":"H","en":"ONE FULL YEAR","es":"Un año entero","how":"365 días de membresía sin irte nunca.","f":"circ","n":"365"},
+    {"id":"HELLO","r":"R","col":"C","en":"HELLO WORLD","es":"Primer saludo","how":"Te presentas en la comunidad en el idioma que estudias.","ink":"#0f766e","f":"tick","i":"bubble"},
+    {"id":"VOICE","r":"R","col":"C","en":"FIRST VOICE","es":"Primera voz","how":"Tu primer audio en la comunidad.","ink":"#be185d"},
+    {"id":"LIVE","r":"R","col":"C","en":"ON AIR","es":"En directo","how":"Hablas en un evento en directo.","ink":"#dc2626"},
+    {"id":"HELPER","r":"R","col":"C","en":"LIFEGUARD","es":"Salvavidas","how":"Ayudas a 5 compañeros con una duda o corrección.","ink":"#e11d48","f":"circ","i":"buoy"},
+    {"id":"FRIEND","r":"R","col":"C","en":"TRAVEL BUDDY","es":"Compañero de viaje","how":"Invitas a un amigo y se une.","ink":"#7c3aed","f":"arch","i":"friends"},
+    {"id":"HOST","r":"E","col":"C","en":"CO-HOST","es":"Copresentador","how":"Copresentas un directo con el anfitrión.","f":"oval","i":"mic"},
+    {"id":"LOST","r":"E","col":"C","en":"WELCOME BACK","es":"Maleta perdida","how":"Vuelves después de 30 días sin aparecer."},
+    {"id":"MENTOR","r":"L","col":"C","en":"LIGHTHOUSE","es":"Faro","how":"50 ayudas a otros miembros. Eres la luz del barco.","f":"arch","i":"lighthouse"},
+    {"id":"AMBAS","r":"L","col":"C","en":"AMBASSADOR","es":"Embajador","how":"5 personas se unen gracias a ti.","f":"hex","i":"key"},
+    {"id":"FOUNDER","r":"L","col":"C","en":"FOUNDING MEMBER","es":"Miembro fundador","how":"Eres de los 100 primeros miembros. No vuelve a salir nunca.","f":"shield","i":"flagpole"},
+    {"id":"GLOBE","r":"R","col":"M","en":"GLOBETROTTER","es":"Trotamundos","how":"Hablas en un directo con alguien de otro continente.","ink":"#1d4ed8","f":"scal","i":"globe"},
+    {"id":"JETLAG","r":"R","col":"M","en":"JET LAG","es":"Jet lag","how":"Te conectas a un directo desde otra zona horaria.","ink":"#0369a1","f":"oct","i":"clock"},
+    {"id":"PENPAL","r":"R","col":"M","en":"PEN PAL","es":"Amigo por carta","how":"Intercambias 3 audios con un miembro de otro país.","ink":"#b45309","f":"perf","i":"envelope"},
+    {"id":"MENU","r":"R","col":"M","en":"TABLE FOR ONE","es":"Mesa para uno","how":"Pides comida en el idioma en un sitio real (foto o audio).","ink":"#15803d","f":"arch","i":"fork"},
+    {"id":"REAL","r":"E","col":"M","en":"REAL WORLD","es":"Mundo real","how":"Usas el idioma con un nativo en la vida real y lo cuentas.","f":"shield","i":"pin"},
+    {"id":"CALL","r":"E","col":"M","en":"THE CALL","es":"La llamada","how":"Llamas por teléfono a un negocio real en el idioma.","f":"tick","i":"phone"},
+    {"id":"CONTI","r":"E","col":"M","en":"FIVE CONTINENTS","es":"Cinco continentes","how":"Has hablado con miembros de los 5 continentes.","f":"burst","i":"compass"},
+    {"id":"BRIDGE","r":"L","col":"M","en":"THE BRIDGE","es":"El puente","how":"Traduces en directo para ayudar a otro miembro.","f":"oval","i":"bridge"},
+    {"id":"NATIVE","r":"L","col":"M","en":"HONORARY NATIVE","es":"Nativo honorario","how":"En un directo, nadie adivina que no eres nativo."},
+    {"id":"NEWYEAR","r":"E","col":"F","en":"TWELVE BELLS","es":"12 campanadas","how":"Audio de Año Nuevo en el idioma (31 dic – 1 ene).","f":"burst","i":"bell"},
+    {"id":"PUMPKIN","r":"E","col":"F","en":"HALLOWEEN","es":"Halloween","how":"Cuentas una historia de miedo en inglés (31 oct).","f":"scal","i":"pumpkin"},
+    {"id":"MUSIQUE","r":"E","col":"F","en":"FÊTE DE LA MUSIQUE","es":"Fiesta de la música","how":"Cantas o recomiendas una canción en francés (21 jun).","f":"circ","i":"vinyl"},
+    {"id":"MUERTOS","r":"E","col":"F","en":"DAY OF THE DEAD","es":"Día de Muertos","how":"Presentas tu ofrenda o un recuerdo en español (1–2 nov).","f":"arch","i":"skull"},
+    {"id":"SANTJORDI","r":"E","col":"F","en":"SANT JORDI","es":"Rosa y libro","how":"Recomiendas un libro en catalán (23 abr).","f":"shield","i":"rose"},
+    {"id":"BLINI","r":"E","col":"F","en":"MASLENITSA","es":"Semana de blinis","how":"Cuentas tu receta en ruso (semana de Máslenitsa).","f":"hex","i":"pancake"},
+    {"id":"VYSHY","r":"E","col":"F","en":"VYSHYVANKA DAY","es":"Día de la vyshyvanka","how":"Hablas en ucraniano sobre tu prenda o tradición (mayo).","f":"perf","i":"stitch"},
+    {"id":"IDIOM","r":"R","col":"R","en":"IDIOM HUNTER","es":"Cazarrefranes","how":"Usas bien un refrán del idioma en un audio.","ink":"#9d174d","f":"flag","i":"quote"},
+    {"id":"FALSE","r":"R","col":"R","en":"FALSE FRIEND","es":"Falso amigo","how":"Detectas 5 falsos amigos y los explicas.","ink":"#6d28d9","f":"hex","i":"mask"},
+    {"id":"SONG","r":"R","col":"R","en":"KARAOKE","es":"Karaoke","how":"Cantas un trozo de canción en el idioma.","ink":"#c026d3","f":"oval","i":"notes"},
+    {"id":"STORY","r":"R","col":"R","en":"STORYTELLER","es":"Cuentacuentos","how":"Cuentas una historia de 2 minutos sin parar.","ink":"#a16207","f":"perf","i":"book"},
+    {"id":"TWIST","r":"E","col":"R","en":"TONGUE TWISTER","es":"Trabalenguas","how":"Grabas el trabalenguas del mes sin fallar."},
+    {"id":"OCTO","r":"E","col":"R","en":"OCTOPUS","es":"Pulpo: 3 idiomas en 1 audio","how":"Un audio en el que mezclas 3 idiomas."},
+    {"id":"ACCENT","r":"E","col":"R","en":"CHAMELEON","es":"Camaleón","how":"Imitas 3 acentos distintos del mismo idioma.","f":"tick","i":"bubbles"},
+    {"id":"JOKE","r":"E","col":"R","en":"STAND-UP","es":"Hiciste reír","how":"Cuentas un chiste en el idioma y alguien se ríe en directo.","f":"circ","i":"smile"},
+    {"id":"DREAM","r":"E","col":"R","en":"DREAMER","es":"Soñé en el idioma","how":"Cuentas (en el idioma) un sueño que tuviste en ese idioma.","f":"oval","i":"dream"},
+    {"id":"RAPID","r":"E","col":"R","en":"60 IN 60","es":"60 en 60","how":"Dices 60 palabras del idioma en 60 segundos.","f":"oct","i":"stopwatch"},
+    {"id":"POET","r":"E","col":"R","en":"THE POET","es":"El poeta","how":"Escribes y recitas un poema o rap tuyo.","f":"flag","i":"quill"},
+    {"id":"UNI","r":"L","col":"R","en":"UNICORN","es":"Unicornio: todo en oro","how":"Todos los sellos de un nivel con 10/10."},
+    {"id":"BOSS","r":"L","col":"R","en":"BOSS DEFEATED","es":"Venciste al jefe","how":"Le ganas al anfitrión en el quiz en directo."},
+    {"id":"WORM","r":"S","col":"S","en":"WORMHOLE","es":"Agujero de gusano","how":"Encuentras la palabra secreta escondida en una lámina."},
+    {"id":"GHOST","r":"S","col":"S","en":"GHOST","es":"Fantasma","how":"Te conectas a un directo exactamente a las 3:33.","f":"arch","i":"ghost"},
+    {"id":"ERROR","r":"S","col":"S","en":"ERROR 404","es":"Error 404","how":"Encuentras el error escondido a propósito en un vídeo.","f":"tick","n":"404"},
+    {"id":"ECLIPSE","r":"S","col":"S","en":"ECLIPSE","es":"Eclipse","how":"Practicas el día de un eclipse.","f":"burst","i":"eclipse"},
+    {"id":"MIRROR","r":"S","col":"S","en":"MIRROR","es":"Espejo","how":"Dices un palíndromo largo en un audio.","f":"hex","n":"RADAR"},
+    {"id":"CAPSULE","r":"S","col":"S","en":"TIME CAPSULE","es":"Cápsula del tiempo","how":"Al cumplir un año, escuchas tu primer audio y grabas otro.","f":"oval","i":"hourglass"},
+    {"id":"LUCKY","r":"S","col":"S","en":"LUCKY CLOVER","es":"Trébol","how":"7 sellos de oro seguidos.","f":"scal","i":"clover"},
+    {"id":"COMET","r":"S","col":"S","en":"COMET","es":"Cometa","how":"Entras al directo número 100 de la comunidad.","f":"flag","i":"comet"},
+  ];
+  const HOLO = u => `<linearGradient id="ho${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".25" stop-color="#0891b2"/><stop offset=".5" stop-color="#16a34a"/><stop offset=".72" stop-color="#ca8a04"/><stop offset="1" stop-color="#db2777"/></linearGradient>`;
+  const GLOW = u => `<filter id="gl${u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const star = (x, y, r, col) => `<path d="${poly([...Array(10)].map((_, i) => P(x, y, i % 2 ? r * .45 : r, -Math.PI / 2 + i * Math.PI / 5)))}" fill="${col}"/>`;
+
+  // generic frames for data-driven specials: outline, inner line, icon box, text rows
+  function frame(k, c, S) {
+    const ring = (r, n, a, ph) => poly([...Array(n * 10)].map((_, i) => { const t = i / (n * 10) * 6.2832; return P(200, 200, r + a * Math.cos(n * t + (ph || 0)), t); }));
+    const ngon = (r, n, rot) => poly([...Array(n)].map((_, i) => P(200, 200, r, rot + i * 6.2832 / n)));
+    const T = { w: [252, 250, 36], s: 280, rr: 308, iy: 150, is: 100 };
+    switch (k) {
+      case 'circ': return Object.assign(T, { o: 'M200,14a186,186 0 1,0 0.1,0z', d: S('M200,40a160,160 0 1,0 0.1,0z', 1.5) + `<circle cx="200" cy="200" r="172" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="2 7"/>` });
+      case 'scal': return Object.assign(T, { o: ring(178, 28, 8), d: S('M200,44a156,156 0 1,0 0.1,0z', 2) + S('M200,52a148,148 0 1,0 0.1,0z', 1) });
+      case 'hex': return Object.assign(T, { o: ngon(190, 6, 0), d: S(ngon(166, 6, 0), 1.5) + S(ngon(158, 6, 0), 1) });
+      case 'oct': return Object.assign(T, { o: ngon(190, 8, Math.PI / 8), d: S(ngon(166, 8, Math.PI / 8), 1.5) });
+      case 'burst': { const pts = []; for (let i = 0; i < 48; i++) pts.push(P(200, 200, i % 2 ? 170 : 192, i * Math.PI / 24));
+        return Object.assign(T, { o: poly(pts), d: S('M200,48a152,152 0 1,0 0.1,0z', 2), w: [252, 240, 36] }); }
+      case 'shield': return Object.assign(T, { o: 'M200,18L362,66V190C362,296 292,350 200,384C108,350 38,296 38,190V66z', d: S('M200,40L342,82V190C342,284 282,332 200,362C118,332 58,284 58,190V82z', 1.5), w: [244, 236, 34], s: 272, rr: 302, iy: 146 });
+      case 'tick': return Object.assign(T, { o: 'M40,62h320a12,12 0 0 0 12,12v94a32,32 0 0 0 0,64v94a12,12 0 0 0-12,12h-320a12,12 0 0 0-12-12v-94a32,32 0 0 0 0-64v-94a12,12 0 0 0 12-12z', d: S('M54,82h292v236h-292z', 1.5) + `<path d="M300,82v236" stroke="${c}" stroke-width="2" stroke-dasharray="3 6"/>`, wx: 178, w: [252, 220, 34], s: 280, rr: 306, iy: 156, is: 92 });
+      case 'perf': { let d = ''; const n = 13, x0 = 40, y0 = 30, W = 320, H = 340, st = W / n, sy = H / 14; d = `M${x0},${y0}`;
+        for (let i = 0; i < n; i++) d += `h${st / 2 - 6}a6,6 0 0,0 12,0h${st / 2 - 6}`; for (let i = 0; i < 14; i++) d += `v${sy / 2 - 6}a6,6 0 0,0 0,12v${sy / 2 - 6}`;
+        for (let i = 0; i < n; i++) d += `h-${st / 2 - 6}a6,6 0 0,0 -12,0h-${st / 2 - 6}`; for (let i = 0; i < 14; i++) d += `v-${sy / 2 - 6}a6,6 0 0,0 0,-12v-${sy / 2 - 6}`;
+        return Object.assign(T, { o: d + 'z', d: S('M62,52h276v296h-276z', 2) + S('M70,60h260v280h-260z', 1), w: [256, 244, 34], s: 284, rr: 316, iy: 150 }); }
+      case 'arch': return Object.assign(T, { o: 'M40,380V184A160,160 0 0 1 360,184V380z', d: S('M62,360V184A138,138 0 0 1 338,184V360z', 1.5) + S('M40,346h320', 1.5), w: [262, 256, 36], s: 290, rr: 330, iy: 166, is: 100 });
+      case 'oval': return Object.assign(T, { o: 'M12,200a188,152 0 1,0 376,0a188,152 0 1,0 -376,0z', d: S('M36,200a164,130 0 1,0 328,0a164,130 0 1,0 -328,0z', 1.5), w: [240, 272, 36], s: 266, rr: 296, iy: 140, is: 86 });
+      case 'flag': return Object.assign(T, { o: 'M24,64H376L326,200L376,336H24z', d: S('M42,82H346L304,200L346,318H42z', 1.5), wx: 180, w: [252, 236, 34], s: 280, rr: 306, iy: 150, is: 92 });
+    }
+  }
+  // shape: outline path + decoration + layout
+  function spShape(id, c) {
+    const S = (d, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w || 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    switch (id) {
+      case 'NIGHT': { let st = ''; [[92, 110, 9], [300, 95, 7], [326, 160, 5], [70, 190, 6], [120, 70, 5]].forEach(a => st += star(a[0], a[1], a[2], c));
+        return { o: 'M200,22a178,178 0 1,0 0.1,0z', d: st + S('M286,78a40,40 0 1,0 40,52a32,32 0 1,1 -40,-52z', 4) + S('M200,48a152,152 0 1,0 0.1,0z', 1.5),
+          ic: S('M160 150c0-24 18-40 40-40s40 16 40 40v34c0 22-18 40-40 40s-40-18-40-40zM160 118l14 16M240 118l-14 16M200 168l-6 10h12z', 5) + `<circle cx="184" cy="152" r="11" fill="none" stroke="${c}" stroke-width="5"/><circle cx="216" cy="152" r="11" fill="none" stroke="${c}" stroke-width="5"/><circle cx="184" cy="152" r="4" fill="${c}"/><circle cx="216" cy="152" r="4" fill="${c}"/>`, w: [262, 250, 40], s: 290, rr: 320 }; }
+      case 'DAWN': { let rays = ''; for (let i = 0; i <= 12; i++) { const t = Math.PI + i * Math.PI / 12, [x0, y0] = P(200, 290, 182, t), [x1, y1] = P(200, 290, i % 2 ? 198 : 214, t); rays += `M${x0.toFixed(1)},${y0.toFixed(1)}L${x1.toFixed(1)},${y1.toFixed(1)}`; }
+        return { o: 'M24,290a176,176 0 0,1 352,0v44h-352z', d: S(rays, 5) + S('M44,290a156,156 0 0,1 312,0', 1.5) + S('M24,290h352', 3) + S('M70,306h260M110,320h180', 2),
+          ic: S('M150 180q25-26 50 0q25-26 50 0', 6) + S('M174 214q13-12 26 0q13-12 26 0', 5), w: [258, 270, 40], s: 284, rr: 152, ry2: 0 }; }
+      case 'VOICE': return { o: 'M54,86h292a24,24 0 0 1 24,24v184a24,24 0 0 1-24,24h-292a24,24 0 0 1-24-24v-184a24,24 0 0 1 24-24z',
+          d: S('M70,104h260v34h-260z', 2) + `<circle cx="140" cy="186" r="30" fill="none" stroke="${c}" stroke-width="4"/><circle cx="260" cy="186" r="30" fill="none" stroke="${c}" stroke-width="4"/>` + S('M140 166v40M120 186h40M260 166v40M240 186h40M170 172h60v28h-60zM110 318l20-28h140l20 28', 3),
+          ic: [...Array(9)].map((_, i) => `<rect x="${173 + i * 6}" y="${186 - [6, 10, 4, 12, 8, 12, 4, 10, 6][i]}" width="3" height="${2 * [6, 10, 4, 12, 8, 12, 4, 10, 6][i]}" fill="${c}"/>`).join(''), w: [256, 250, 36], s: 280, rr: 126 };
+      case 'LIVE': return { o: 'M46,118h308a16,16 0 0 1 16,16v150a16,16 0 0 1-16,16h-308a16,16 0 0 1-16-16v-150a16,16 0 0 1 16-16z',
+          d: S('M46,132h308v154h-308z', 1.5) + S('M150 118l-40-58M250 118l40-58', 4) + `<circle cx="108" cy="56" r="8" fill="${c}"/><circle cx="292" cy="56" r="8" fill="${c}"/><circle cx="86" cy="196" r="13" fill="${c}"/>` + S('M66 196a20 20 0 0 1 0-0.1M60 176a34 34 0 0 0 0 40M112 176a34 34 0 0 1 0 40', 3),
+          ic: '', w: [226, 200, 72], s: 262, rr: 160, wx: 222 };
+      case 'FIRE': return { o: 'M200,18C262,96 334,140 324,240C316,322 264,378 200,378C136,378 84,322 76,240C70,168 128,140 150,78C170,126 184,138 192,150C198,108 192,68 200,18z',
+          d: S('M200,62C246,120 300,160 292,240C286,300 248,348 200,348C152,348 114,300 108,240C104,186 140,166 156,124', 1.5),
+          ic: `<text x="200" y="262" text-anchor="middle" font-family="${F}" font-weight="700" font-size="128" fill="${c}">7</text>`, w: [304, 170, 30], s: 328, rr: 352 };
+      case 'TWIST': { let d = ''; for (let t = 0; t <= 6.283 * 3; t += .05) { const r = 138 + t * 2.3, x = 200 + r * Math.cos(t - 1.57), y = 200 + r * Math.sin(t - 1.57); d += (d ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
+        return { o: 'M200,14a186,186 0 1,0 0.1,0z', d: S(d, 3) + S('M200,66a134,134 0 1,0 0.1,0z', 2),
+          ic: S('M172 128h56v30a28 28 0 0 1-56 0zM200 130v34', 5) + S('M150 112q50-30 100 0', 4), w: [232, 210, 36], s: 262, rr: 92 }; }
+      case 'LOST': return { o: 'M36,104h250l78,64v64l-78,64h-250z', d: `<circle cx="318" cy="200" r="15" fill="none" stroke="${c}" stroke-width="4"/>` + S('M332 196c40-10 40-60 10-90', 3) + S('M52,120h228l64,52v56l-64,52h-228z', 1.5) + S('M60 148h20M60 252h20', 2),
+          ic: icon('suitcase', 160, 160, 74, c, 7), w: [240, 220, 34], s: 268, rr: 126, wx: 165 };
+      case 'OCTO': { const pts = []; for (let i = 0; i < 160; i++) { const t = i / 160 * 6.283; pts.push(P(200, 200, 172 + 12 * Math.sin(t * 8), t)); }
+        return { o: poly(pts), d: S('M200,48a152,152 0 1,0 0.1,0z', 1.5),
+          ic: S('M168 150a32 32 0 0 1 64 0v14M168 150v14M168 164c-14 10-20 22-6 30M184 168c-6 14-6 24 6 30M216 168c6 14 6 24-6 30M232 164c14 10 20 22 6 30', 5) + `<circle cx="188" cy="148" r="5" fill="${c}"/><circle cx="212" cy="148" r="5" fill="${c}"/>`, w: [252, 230, 40], s: 280, rr: 96 }; }
+      case 'UNI': return { o: 'M200,22L362,72V196C362,300 292,352 200,382C108,352 38,300 38,196V72z', d: S('M200,44L342,88V196C342,288 282,334 200,360C118,334 58,288 58,196V88z', 1.5),
+          ic: S('M200 96l-18 92h36zM186 168l26-10M190 146l20-8M194 124l12-6', 4) + star(150, 140, 10, c) + star(252, 118, 8, c), w: [242, 230, 40], s: 270, rr: 302 };
+      case 'NATIVE': { let wr = ''; for (const sd of [-1, 1]) for (let i = 0; i < 12; i++) { const t = Math.PI / 2 + sd * (0.35 + i * 0.19), [x, y] = P(200, 200, 168, t); wr += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="14" transform="rotate(${(t * 57.3 + (sd > 0 ? 40 : -40)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${c}"/>`; }
+        return { o: 'M200,14a186,186 0 1,0 0.1,0z', d: wr + S('M200,44a156,156 0 1,0 0.1,0z', 1.5), ic: icon('crown', 200, 148, 90, c, 7), w: [240, 240, 32], s: 268, rr: 300 }; }
+      case 'BOSS': return { o: 'M200,14L386,200L200,386L14,200z', d: S('M200,40L360,200L200,360L40,200z', 1.5),
+          ic: S('M150 112l100 100M250 112l-100 100M140 102l20 0 0 20M260 102l-20 0 0 20M168 180l-18 18M232 180l18 18', 6), w: [252, 190, 40], s: 278, rr: 92 };
+      case 'WORM': { let d = ''; for (let i = 0; i < 9; i++) { const r = 170 - i * 18; d += `M${200 - r},${200 - i * 6}a${r},${r * .82} 0 1,0 ${2 * r},0a${r},${r * .82} 0 1,0 -${2 * r},0`; }
+        return { o: 'M200,14a186,186 0 1,0 0.1,0z', d: S(d, 2), ic: `<circle cx="200" cy="150" r="10" fill="${c}"/>`, w: [258, 220, 38], s: 286, rr: 90 }; }
+      default: { const sp = SPECIALS.find(x => x.id === id), fr = frame(sp.f, c, S), x = fr.wx || 200;
+        const ic = sp.n ? `<text x="${x}" y="${fr.iy + 38}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="${sp.n.length > 3 ? 74 : 112}" fill="${c}" ${sp.n.length > 2 ? `textLength="${Math.min(200, sp.n.length * 62)}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(sp.n)}</text>`
+          : icon(sp.i, x, fr.iy, fr.is, c, 6, sp.r === 'L' ? '#121212' : sp.r === 'S' ? '#0b1a2e' : '#fbfaf7');
+        return { o: fr.o, d: fr.d, ic, w: fr.w, s: fr.s, rr: fr.rr, wx: fr.wx }; }
+    }
+  }
+  const ACC = { NIGHT: '#ca8a04', DAWN: '#be123c', VOICE: '#0e7490', LIVE: '#1d4ed8' };
+  function special(id, o) {
+    o = o || {};
+    const idx = SPECIALS.findIndex(x => x.id === id), sp = SPECIALS[idx], u = 'sp' + (++uid), r = sp.r;
+    const col = r === 'R' ? sp.ink : r === 'E' ? `url(#ho${u})` : r === 'L' ? `url(#gd${u})` : '#b6ff6e';
+    const sh = spShape(id, col);
+    const wx = sh.wx || 200, rar = RAR[r][0], no = 'No. ' + String(idx + 1).padStart(3, '0');
+    const micro = `<path id="mc${u}" d="M200,46a154,154 0 1,1 -0.1,0" fill="none"/><text font-family="'Courier New',monospace" font-size="7.5" letter-spacing="1" fill="${r === 'R' ? (ACC[id] || sp.ink) : r === 'E' ? '#0f766e' : r === 'L' ? '#f6d66b' : '#b6ff6e'}" opacity="${r === 'S' ? .55 : .75}"><textPath href="#mc${u}">${(`NATIVETONGUES · SPECIAL STAMP ${no} · ${rar} · ${sp.en} · `).repeat(3)}</textPath></text>`;
+    let under = '';
+    if (r === 'R') under = `<path d="${rosette(200, 200, 60, 21, 12, 7, 2.8, .008)}" fill="none" stroke="${ACC[id] || sp.ink}" stroke-width=".7" opacity=".32"/>`;
+    if (r === 'E') under = `<path d="${sh.o}" fill="url(#ho${u})" opacity=".34"/><path d="${sh.o}" fill="url(#ln${u})" opacity=".45"/><path d="${rosette(200, 200, 60, 21, 12, 7, 2.8, .008)}" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/><path d="${sh.o}" fill="url(#sn${u})"/>`;
+    if (r === 'L') under = `<path d="${rosette(200, 200, 80, 19, 26, 19, 2.2, .01)}" fill="none" stroke="url(#gd${u})" stroke-width=".7" opacity=".55"/>`;
+    if (r === 'S') { let st = ''; let q = 7; for (let i = 0; i < 90; i++) { q = (q * 9301 + 49297) % 233280; const x = q / 233280 * 400; q = (q * 9301 + 49297) % 233280; const y = q / 233280 * 400; q = (q * 9301 + 49297) % 233280; st += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(q / 233280 * 1.6 + .3).toFixed(1)}" fill="#fff" opacity="${(.4 + q / 233280 * .6).toFixed(2)}"/>`; } under = `<path d="${sh.o}" fill="url(#nb${u})"/>` + st; }
+    const fillBg = r === 'L' ? '#121212' : r === 'S' ? '#06101c' : r === 'E' ? '#fbfaf7' : 'none';
+    const bg = fillBg === 'none' ? '' : `<path d="${sh.o}" fill="${fillBg}"/>`;
+    const flt = r === 'R' || r === 'E' ? `filter="url(#g${u})"` : r === 'L' ? `filter="url(#em${u})"` : `filter="url(#gl${u})"`;
+    const body = `<path d="${sh.o}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/>${r === 'L' ? `<path d="${sh.o}" fill="none" stroke="url(#gd${u})" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" transform="translate(200 200) scale(.955) translate(-200 -200)"/>` : ''}${sh.d}${sh.ic}
+      ${word(sp.en, wx, sh.w[0], sh.w[1], sh.w[2], col)}
+      <text x="${wx}" y="${sh.s}" text-anchor="middle" font-family="${F}" font-weight="500" font-size="15" letter-spacing="1.5" fill="${col}">${esc(sp.es.toUpperCase())}</text>
+      <text x="${wx}" y="${sh.rr}" text-anchor="middle" font-family="${F}" font-weight="500" font-size="13" letter-spacing="4" fill="${col}">★ ${rar} ★</text>`;
+    let sparks = '';
+    if (r === 'L') [[36, 40, 22], [366, 60, 16], [360, 350, 24], [40, 352, 14], [380, 200, 10]].forEach(a => sparks += star(a[0], a[1], a[2] * .6, `url(#gd${u})`));
+    if (r === 'E') sparks = `<path d="M330 40l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="url(#ho${u})"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="${o.size || 400}" height="${o.size || 400}"><defs>${GRUNGE('g' + u, 5 + id.length)}${HOLO(u)}${GOLD(u)}${GLOW(u)}
+      <filter id="sd${u}"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity=".4"/></filter>
+      <clipPath id="ck${u}"><path d="${sh.o}"/></clipPath>
+      <pattern id="ln${u}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="1.2" height="6" fill="#fff"/></pattern>
+      <linearGradient id="sn${u}" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="nb${u}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#1e3a5f"/><stop offset=".45" stop-color="#14213d"/><stop offset=".8" stop-color="#2a1145"/><stop offset="1" stop-color="#06101c"/></radialGradient></defs>
+      <g transform="rotate(${o.rotate || 0} 200 200)">${r === 'L' || r === 'S' ? `<g filter="url(#sd${u})">${bg}</g>` : bg}<g clip-path="url(#ck${u})">${under}${micro}</g><g ${flt} opacity="${r === 'R' ? .93 : 1}">${body}</g>${sparks}</g></svg>`;
+  }
+
+  // ---------- Stamp codes: what the host gives, what the member types ----------
+  const SALT = 'nt-stamp-2027';
+  function h3(s) { let h = 2166136261; for (const ch of s + SALT) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } const A = 'ACDEFGHJKLMNPQRTUVWXY34679'; h >>>= 0; return A[h % 26] + A[(h >>> 5) % 26] + A[(h >>> 10) % 26]; }
+  // stop stamp: FR-A2-9-XXX (lang, level+stop, score 0–10 as one char: 7,8,9,X=10). special: SP-NIGHT-XXX. polyglot: PG-3-XXX
+
+  // Entry visa (placement test result, confirmed after the speaking interview)
+  const VLV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  function visa(lang, lv, size, opt) {
+    opt = opt || {}; const u = 'v' + (++uid), lg = LANGS[lang], W = 600, H = 400, ink = lg.ink, ink2 = lg.ink2, no = String(opt.no || 'NT······'), k = VLV.indexOf(lv);
+    const digits = no.replace(/[^0-9]/g, '') || '000000', serial = lang + digits.slice(-6), date = opt.date || '—';
+    const pad = t => t.replace(/[^A-Z0-9<]/g, '<');
+    const mrz1 = pad(('V<NTG' + lang + '<<ENTRY<<CEFR<' + lv + '<' + lg.name.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase() + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + 'PLACEMENT<SPEAKING<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    // lathe band: fine sine-modulated rings, like the border of a banknote
+    const ring = (cx, cy, R, amp, n, cnt, sp) => { let d = ''; for (let j = 0; j < cnt; j++) { let p = ''; for (let i = 0; i <= 240; i++) { const t = i / 240 * Math.PI * 2, r = R + j * sp + amp * Math.sin(n * t + j * .5); p += (i ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); } d += p + 'Z'; } return d; };
+    const field = (x, y, en, es, val, o) => `<text x="${x}" y="${y}" font-family="${F}" font-size="8.5" letter-spacing="1.4" fill="#6b6457">${en} <tspan fill="#9a8f7c">/ ${es}</tspan></text><text x="${x}" y="${y + 17}" font-family="'Courier New',monospace" font-weight="700" font-size="${(o && o.fs) || 15}" fill="${(o && o.col) || '#1f1a14'}" letter-spacing="1">${esc(val)}</text>`;
+    const micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + lv + ' ').repeat(6);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size || W}" height="${(size || W) * H / W}"><defs>
+      <linearGradient id="ir${u}" x1="0" x2="1" y1=".2" y2=".8"><stop offset="0" stop-color="#fbeed2"/><stop offset=".28" stop-color="#eef5e4"/><stop offset=".55" stop-color="#e3eef6"/><stop offset=".8" stop-color="#efe6f5"/><stop offset="1" stop-color="#fbe9dc"/></linearGradient>
+      <linearGradient id="hv${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#fbcfe8"/><stop offset=".72" stop-color="#fde68a"/><stop offset="1" stop-color="#86efac"/></linearGradient>
+      <pattern id="hl${u}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 .6H3" stroke="${ink}" stroke-width="1.05"/></pattern>
+      <clipPath id="cl${u}"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="12"/></clipPath>
+      ${GRUNGE('g' + u, 5 + k)}<filter id="sh${u}" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".22"/></filter></defs>
+      <g transform="rotate(${opt.rotate || 0} ${W / 2} ${H / 2})">
+      <g filter="url(#sh${u})"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="12" fill="url(#ir${u})"/></g>
+      <g clip-path="url(#cl${u})">
+        <path d="${waves(0, 20, W, H - 100, 44, 9, 52, k * .7)}" fill="none" stroke="${ink}" stroke-width=".4" opacity=".2"/>
+        <path d="${waves(0, 26, W, H - 100, 30, 14, 90, 2 + k)}" fill="none" stroke="#0f766e" stroke-width=".35" opacity=".18"/>
+        <path d="${ring(470, 176, 96, 5, 18, 9, 3.2)}" fill="none" stroke="${ink}" stroke-width=".45" opacity=".28"/>
+        <path d="${ring(470, 176, 64, 3, 12, 6, 2.6)}" fill="none" stroke="${ink2}" stroke-width=".4" opacity=".3"/>
+        <text x="18" y="22" font-family="'Courier New',monospace" font-size="5.6" fill="${ink}" opacity=".55">${esc(micro)}</text>
+        <text x="30" y="62" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="40" letter-spacing="14" fill="${ink}">VISA</text>
+        <text x="178" y="44" font-family="${F}" font-size="10" letter-spacing="3.2" fill="#3f3a30">NATIVETONGUES</text>
+        <text x="178" y="60" font-family="${F}" font-size="10" letter-spacing="3.2" fill="#6b6457">ENTRY · ENTRADA · ${esc(lg.name)}</text>
+        <path d="M30 76H${W - 30}" stroke="${ink}" stroke-width="1.4"/><path d="M30 80H${W - 30}" stroke="${ink}" stroke-width=".5"/>
+        <g transform="translate(${W - 34} 30)"><text transform="rotate(90)" font-family="'Courier New',monospace" font-weight="700" font-size="15" letter-spacing="2.2" fill="#b91c1c">${esc(serial)}</text></g>
+        <g transform="translate(470 32)"><rect width="74" height="38" rx="19" fill="url(#hv${u})" opacity=".85"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${3 + i * 3}" y="${3 + i * 3}" width="${68 - i * 6}" height="${32 - i * 6}" rx="${16 - i * 3}" fill="none" stroke="#fff" stroke-width=".7" opacity=".8"/>`).join('')}<text x="37" y="23" text-anchor="middle" font-family="${F}" font-weight="700" font-size="11" letter-spacing="2" fill="#fff" opacity=".9">NTG</text></g>
+        <ellipse cx="112" cy="190" rx="78" ry="94" fill="#fffdf6" fill-opacity=".7" stroke="${ink}" stroke-width="1.2"/>
+        <ellipse cx="112" cy="190" rx="70" ry="86" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
+        <text x="112" y="150" text-anchor="middle" font-family="${F}" font-size="9" letter-spacing="3" fill="${ink}">CEFR · MCER</text>
+        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="86" fill="url(#hl${u})" stroke="${ink}" stroke-width="1.3">${lv}</text>
+        <text x="112" y="254" text-anchor="middle" font-family="${F}" font-weight="500" font-size="11" letter-spacing="2.5" fill="${ink}">${esc(lg.name)}</text>
+        ${field(214, 104, 'VALID FOR', 'VÁLIDO PARA', lg.name, { col: ink })}
+        ${field(392, 104, 'TYPE', 'TIPO', 'PLACEMENT')}
+        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', lv, { col: ink, fs: 18 })}
+        ${field(392, 150, 'ISSUED', 'EXPEDIDO', date)}
+        ${field(214, 196, 'PASSPORT Nº', 'Nº PASAPORTE', no, { col: '#b91c1c' })}
+        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', 'TEST + SPEAKING CHECK', { fs: 12 })}
+        ${opt.pending ? `<g transform="translate(482 238) rotate(-6)" opacity=".7"><rect x="-62" y="-22" width="124" height="44" rx="6" fill="none" stroke="#7a6548" stroke-width="2" stroke-dasharray="6 4"/><text y="5" text-anchor="middle" font-family="${F}" font-weight="700" font-size="13" letter-spacing="3" fill="#7a6548">PENDING</text></g>` : ''}
+        ${opt.pending ? '' : `<g transform="translate(482 238) rotate(-9)" filter="url(#g${u})" opacity=".86" fill="none" stroke="#9f1239">
+          <rect x="-66" y="-36" width="132" height="72" rx="10" stroke-width="3.5"/><rect x="-59" y="-29" width="118" height="58" rx="6" stroke-width="1.1"/>
+          <text y="-11" text-anchor="middle" font-family="${F}" font-weight="700" font-size="15" letter-spacing="3" fill="#9f1239" stroke="none">ADMITTED</text>
+          <text y="7" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="12" fill="#9f1239" stroke="none">${esc(date)}</text>
+          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${lv}</text>
+        </g>`}
+        <rect x="8" y="${H - 80}" width="${W - 16}" height="72" fill="#fffdf6" fill-opacity=".78"/>
+        <path d="M8 ${H - 80}H${W - 8}" stroke="${ink}" stroke-width=".6" opacity=".5"/>
+        <g font-family="'OCR B','OCR-B','Courier New',monospace" font-size="17.5" fill="#1f1a14" letter-spacing="1.25"><text x="24" y="${H - 48}">${esc(mrz1)}</text><text x="24" y="${H - 21}">${esc(mrz2)}</text></g>
+      </g></g></svg>`;
+  }
+  function makeCode(o) {
+    let core;
+    if (o.visa) core = 'VI-' + o.lang + '-' + o.visa;
+    else if (o.special) core = 'SP-' + o.special;
+    else if (o.poly) core = 'PG-' + o.poly;
+    else core = `${o.lang}-${o.level || 'A'}${o.kind === 'done' ? 'F' : o.stop}-${o.score >= 10 ? 'X' : o.score}`;
+    return core + '-' + h3(core + (o.no ? '|' + normNo(o.no) : ''));
+  }
+  // personal codes: the checksum includes the member's passport number, so a code only works in that passport
+  function normNo(n) { return String(n || '').replace(/[^0-9]/g, ''); }
+  function readCode(code, no) {
+    const c = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, '');
+    const i = c.lastIndexOf('-'); if (i < 0) return null;
+    const core = c.slice(0, i), sum = c.slice(i + 1);
+    if (h3(core + (no ? '|' + normNo(no) : '')) !== sum) return null;
+    let m;
+    if ((m = core.match(/^SP-([A-Z]+)$/)) && SPECIALS.some(s => s.id === m[1])) return { special: m[1], code: c };
+    if ((m = core.match(/^PG-([2-6])$/))) return { poly: +m[1], code: c };
+    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
+    if ((m = core.match(/^(EN|FR|ES|RU|CA|UK)-([ABC])(F|\d{1,2})-(X|\d)$/))) {
+      const o = { lang: m[1], level: m[2], score: m[4] === 'X' ? 10 : +m[4], code: c };
+      if (m[3] === 'F') o.kind = 'done'; else o.stop = +m[3];
+      if (o.kind !== 'done' && o.level === 'A' && o.stop >= LANGS[o.lang].words.length) return null;
+      return o;
+    }
+    return null;
+  }
+
+  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, makeCode, readCode };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>// NativeTongues · Border check · English item bank (original items, CEFR-aligned A1–C1)
+// lv: 1=A1 2=A2 3=B1 4=B2 5=C1 · sk: use (grammar/vocabulary) | read | listen · option 0 is the key (shuffled on screen)
+window.NTBank={lang:'EN',voice:'en-GB',items:[
+// ---------- A1 ----------
+{lv:1,sk:'use',q:'Hi, I ___ Anna. I’m from Spain.',o:['am','is','are','be']},
+{lv:1,sk:'use',q:'This is my brother. ___ name is Tom.',o:['His','Her','He','Him']},
+{lv:1,sk:'use',q:'There ___ two cafés in my street.',o:['are','is','am','be']},
+{lv:1,sk:'use',q:'___ do you live? — In London.',o:['Where','What','Who','When']},
+{lv:1,sk:'use',q:'I ___ coffee every morning.',o:['drink','drinks','drinking','am drink']},
+{lv:1,sk:'use',q:'She ___ like fish.',o:['doesn’t','don’t','isn’t','not']},
+{lv:1,sk:'use',q:'The hostel is ___ the station.',o:['next to','next','near of','at next']},
+{lv:1,sk:'use',q:'Can I have ___ apple, please?',o:['an','a','two','some']},
+{lv:1,sk:'use',q:'What time is it? — It’s ___.',o:['half past seven','seven and half','the seven','at half seven o’clock']},
+{lv:1,sk:'read',t:'HOSTEL NOTICE\nBreakfast: 7–10 a.m. in the kitchen.\nTowels: €2 at reception.',q:'Where can you get a towel?',o:['At reception','In the kitchen','In your room']},
+{lv:1,sk:'read',t:'Hi Sam! I’m at the café next to the market. I’m wearing a red jacket. See you at 5! – Lucy',q:'Where is Lucy?',o:['At a café near the market','In the market','At home']},
+{lv:1,sk:'read',t:'CLOSED ON SUNDAYS\nOpen Monday–Saturday, 9:00–18:00',q:'Can you go there on Sunday at 10:00?',o:['No','Yes','Only in the morning']},
+{lv:1,sk:'listen',t:'Hello, my name is David. I’m twenty-five, and I’m a teacher.',q:'What is David’s job?',o:['Teacher','Doctor','Student']},
+{lv:1,sk:'listen',t:'Excuse me, where’s the bus station? — Go straight on and turn left. It’s next to the bank.',q:'Where is the bus station?',o:['Next to the bank','Next to the park','Opposite the bank']},
+{lv:1,sk:'listen',t:'That’s two coffees and one orange juice. Eight pounds fifty, please.',q:'How much is it?',o:['£8.50','£2.50','£18.50']},
+// ---------- A2 ----------
+{lv:2,sk:'use',q:'Yesterday we ___ to the beach.',o:['went','go','goed','have gone']},
+{lv:2,sk:'use',q:'I’ve lived here ___ 2019.',o:['since','for','from','during']},
+{lv:2,sk:'use',q:'This hostel is ___ than the hotel.',o:['cheaper','more cheap','cheapest','the cheaper']},
+{lv:2,sk:'use',q:'What ___ you doing at 8 last night? — I was cooking.',o:['were','did','was','are']},
+{lv:2,sk:'use',q:'We ___ visit my grandmother next weekend. It’s all planned.',o:['are going to','going to','will to','go to']},
+{lv:2,sk:'use',q:'There isn’t ___ milk in the fridge.',o:['any','some','no','many']},
+{lv:2,sk:'use',q:'You ___ wear a seatbelt. It’s the law.',o:['must','mustn’t','don’t have to','needn’t']},
+{lv:2,sk:'use',q:'Have you ever ___ sushi?',o:['eaten','ate','eat','eating']},
+{lv:2,sk:'use',q:'I’m really interested ___ photography.',o:['in','on','at','for']},
+{lv:2,sk:'read',t:'Dear guest, your room will be ready at 2 p.m. If you arrive earlier, you can leave your bags at reception and enjoy a free coffee in the lobby.',q:'What can the guest do before 2 p.m.?',o:['Leave their bags and have a coffee','Go to their room','Pay for a coffee in the lobby']},
+{lv:2,sk:'read',t:'WAITER WANTED for the summer. Weekends only. Some English needed. No experience necessary — we will train you!',q:'Which sentence is true?',o:['You don’t need experience','You must work every day','You must speak perfect English']},
+{lv:2,sk:'read',t:'The 10:15 train to Bristol is delayed by 20 minutes and will now leave from platform 4, not platform 2.',q:'When and where will the train leave?',o:['10:35, platform 4','10:15, platform 2','10:35, platform 2']},
+{lv:2,sk:'listen',t:'I’m sorry, I can’t come on Friday because I’m working late. Can we meet on Saturday morning instead?',q:'When does the speaker want to meet?',o:['Saturday morning','Friday evening','Saturday night']},
+{lv:2,sk:'listen',t:'The museum is free on Wednesdays. On other days it costs twelve pounds, or eight pounds for students.',q:'How much does a student pay on a Monday?',o:['£8','£12','Nothing']},
+{lv:2,sk:'listen',t:'I used to hate running, but last year a friend took me to a park run, and now I go every Saturday.',q:'What does the speaker do now?',o:['Runs every Saturday','Still hates running','Runs with a friend every day']},
+// ---------- B1 ----------
+{lv:3,sk:'use',q:'If it rains tomorrow, we ___ the trip.',o:['will cancel','would cancel','cancelled','are cancel']},
+{lv:3,sk:'use',q:'I’ve been waiting here ___ forty minutes!',o:['for','since','during','while']},
+{lv:3,sk:'use',q:'The city ___ by the Romans.',o:['was founded','founded','has founding','was found']},
+{lv:3,sk:'use',q:'She asked me where I ___.',o:['lived','do live','did I live','live I']},
+{lv:3,sk:'use',q:'I’m not used to ___ up so early.',o:['getting','get','got','have got']},
+{lv:3,sk:'use',q:'That’s the man ___ car was stolen.',o:['whose','who','which','who’s']},
+{lv:3,sk:'use',q:'You ___ have told me earlier! I waited for ages.',o:['should','must','would','can']},
+{lv:3,sk:'use',q:'By the time we arrived, the film ___.',o:['had started','has started','starts','was start']},
+{lv:3,sk:'use',q:'Could you look ___ my cat while I’m away?',o:['after','for','up','into']},
+{lv:3,sk:'read',t:'Many people think that working from home makes us less productive. However, a recent study found the opposite: remote workers took fewer breaks and were sick less often. The researchers did warn, though, that people who work alone can feel isolated.',q:'What did the researchers warn about?',o:['Feeling lonely','Taking too many breaks','Getting sick more often']},
+{lv:3,sk:'read',t:'The hostel itself was spotless, and the staff couldn’t have been friendlier. My only complaint is the location: it’s a 30-minute bus ride from the centre, and the last bus leaves at 11.',q:'What did the reviewer NOT like?',o:['Where the hostel is','The staff','How clean it was']},
+{lv:3,sk:'read',t:'Volunteers needed! We’re looking for people to help at our language café on Thursday evenings. You don’t need to be a teacher — just be patient, friendly and happy to chat.',q:'Who are they looking for?',o:['Friendly people who like to chat','Qualified teachers','People who can cook']},
+{lv:3,sk:'listen',t:'Honestly, I wasn’t expecting much from the film, but the acting was so good that I’d happily see it again.',q:'What does the speaker think of the film?',o:['It was better than expected','It was worse than expected','It was too long']},
+{lv:3,sk:'listen',t:'Passengers for flight 274 to Madrid: due to a technical problem, boarding will now take place at gate 32. We apologise for the delay.',q:'Why has the gate changed?',o:['Because of a technical problem','Because of the weather','Because the flight is full']},
+{lv:3,sk:'listen',t:'I’d recommend booking the tour in advance. In summer it often sells out, and tickets at the door are more expensive anyway.',q:'Why should you book early?',o:['It can sell out, and it costs more at the door','The tour only runs in summer','You can’t buy tickets at the door']},
+// ---------- B2 ----------
+{lv:4,sk:'use',q:'Had I known about the strike, I ___ a different flight.',o:['would have booked','would book','had booked','will have booked']},
+{lv:4,sk:'use',q:'She denied ___ the email.',o:['sending','to send','send','that sending']},
+{lv:4,sk:'use',q:'Hardly ___ the house when it started to pour.',o:['had we left','we had left','did we leave','we left']},
+{lv:4,sk:'use',q:'It’s high time we ___ something about it.',o:['did','do','will do','have done']},
+{lv:4,sk:'use',q:'Despite ___ exhausted, she finished the marathon.',o:['being','she was','to be','of being']},
+{lv:4,sk:'use',q:'I’d rather you ___ smoke in here.',o:['didn’t','don’t','won’t','not']},
+{lv:4,sk:'use',q:'The talks broke ___ after the two sides failed to agree.',o:['down','up','out','off']},
+{lv:4,sk:'use',q:'Not only ___ late, but he also forgot the tickets.',o:['was he','he was','he is','did he be']},
+{lv:4,sk:'use',q:'The new policy will have a significant ___ on small businesses.',o:['impact','affect','effect to','influence to']},
+{lv:4,sk:'read',t:'The council’s decision to pedestrianise the high street was initially met with fierce opposition from shop owners, who feared losing passing trade. Two years on, footfall has risen by a fifth, and several of the original critics have publicly admitted they were mistaken.',q:'What happened after the change?',o:['More people came, and some critics changed their minds','Shops lost customers','The council reversed its decision']},
+{lv:4,sk:'read',t:'While the app promises fluency in three months, the small print reveals that this assumes two hours of practice a day — a commitment few working adults can realistically make.',q:'What is the writer’s attitude to the app’s promise?',o:['Sceptical','Enthusiastic','Neutral']},
+{lv:4,sk:'read',t:'Contrary to popular belief, bilingual children do not take longer to start speaking. They may temporarily know fewer words in each language, but their combined vocabulary is usually comparable to that of children who speak only one language.',q:'According to the text, bilingual children…',o:['have a similar total vocabulary','start speaking later','have a smaller total vocabulary']},
+{lv:4,sk:'listen',t:'To be fair, the hotel did its best — they upgraded us and knocked twenty percent off the bill — but that doesn’t change the fact that the pool was closed the whole week.',q:'How does the speaker feel overall?',o:['Still disappointed','Completely satisfied','Angry with the staff']},
+{lv:4,sk:'listen',t:'What struck me about Lisbon wasn’t so much the sights as the pace of life. Nobody seemed to be in a hurry, and after a few days I’d slowed down too.',q:'What impressed the speaker most?',o:['The relaxed pace of life','The monuments','The food']},
+{lv:4,sk:'listen',t:'The deadline’s been pushed back to the end of the month, which gives us some breathing space — but I wouldn’t take it as an excuse to slack off.',q:'What does the speaker mean?',o:['There’s more time, but keep working hard','The deadline is now earlier','The project has been cancelled']},
+// ---------- C1 ----------
+{lv:5,sk:'use',q:'The minister’s remarks were widely seen as an attempt to ___ attention from the scandal.',o:['divert','avert','convert','invert']},
+{lv:5,sk:'use',q:'Little ___ that the decision would cost him his career.',o:['did he realise','he realised','he did realise','realised he']},
+{lv:5,sk:'use',q:'She’s a stickler ___ punctuality.',o:['for','of','about','to']},
+{lv:5,sk:'use',q:'Were the funding ___ withdrawn, the project would collapse.',o:['to be','being','be','to have']},
+{lv:5,sk:'use',q:'The proposal was rejected ___ the grounds that it was too costly.',o:['on','in','for','under']},
+{lv:5,sk:'use',q:'His explanation didn’t quite ___ — the numbers simply didn’t match.',o:['add up','make up','take up','count in']},
+{lv:5,sk:'use',q:'Whether the policy will work is a moot ___.',o:['point','idea','thing','fact']},
+{lv:5,sk:'use',q:'Much ___ I admire her work, I can’t agree with her conclusions.',o:['as','though','while','so']},
+{lv:5,sk:'use',q:'The company has come under ___ for its environmental record.',o:['fire','attack on','criticise','blame']},
+{lv:5,sk:'read',t:'Critics who dismiss the novel as mere nostalgia miss its quiet subversiveness: beneath the gentle surface of village life lies a sustained critique of the very conformity the setting seems to celebrate.',q:'The writer suggests that the novel…',o:['questions the values it appears to celebrate','is simply nostalgic','celebrates conformity']},
+{lv:5,sk:'read',t:'The study’s findings, though suggestive, rest on a sample too small to warrant the sweeping conclusions some commentators have drawn from them.',q:'What is the writer’s view?',o:['The conclusions go further than the evidence allows','The study is worthless','The commentators are right']},
+{lv:5,sk:'read',t:'Ostensibly a cost-saving measure, the merger has, in practice, created more layers of management than it removed.',q:'What does “ostensibly” suggest here?',o:['That was the stated aim, not the actual result','The merger definitely saved money','The measure was kept secret']},
+{lv:5,sk:'listen',t:'I’m not saying it’s a bad idea per se; I just think we’re getting ahead of ourselves. Let’s see the pilot results before we roll it out nationally.',q:'What is the speaker’s position?',o:['Wait for evidence before expanding','Reject the idea completely','Launch it nationally now']},
+{lv:5,sk:'listen',t:'If I’m being brutally honest, the second half dragged — and that’s coming from someone who adored the first book.',q:'What does the speaker imply?',o:['Even a fan found part of it slow','The second half was the best part','The speaker never liked the books']},
+{lv:5,sk:'listen',t:'They’ve bent over backwards to accommodate us, so the least we can do is turn up on time.',q:'What does the speaker mean?',o:['They’ve helped us a lot, so we should be punctual','They are being unreasonable','We should arrive early to help them']}
+],
+self:['I’m starting from zero.','I can introduce myself and ask simple questions.','I can talk about my day, my past and my plans in simple sentences.','I can handle travel situations and explain my opinion.','I can follow fast conversations and argue a point.','I can express myself fluently and precisely on almost any topic.'],
+speak:{1:'Introduce yourself: your name, where you’re from, what you do, and why you’re learning English.',
+2:'Tell me about your last trip or a special day. Where did you go and what did you do?',
+3:'Describe a challenge you faced while learning something new. How did you deal with it?',
+4:'Some people say you can only really learn a language by living abroad. Do you agree? Give reasons and examples.',
+5:'How might AI change the way people learn languages in the next ten years? Weigh up the benefits and the risks.'}
+};
+</script>
+<script>
+(function(){
+const S=window.NTStamps,B=window.NTBank,LANG=B.lang,$=id=>document.getElementById(id),V=$('v');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'];
+let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.codes))me=Object.assign(me,s)}catch(e){}
+const fresh=!me.no;if(!me.no){me.no='NT'+String(Math.floor(100000+Math.random()*899999));me.issued=new Date().toISOString().slice(0,10)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){toast('No se pudo guardar el resultado (¿modo privado?). Haz una captura de pantalla.')}};
+save();
+// same per-passport guilloche as the passport
+(function(){const seed=[...me.no].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);let a=seed||1;const r=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};const f1=2+Math.floor(r()*3),f2=1+Math.floor(r()*2),ph=r()*6,amp=18+r()*16;let d='';
+ for(let k=0;k<5;k++){let p='';for(let x=0;x<=180;x+=3){const y=60+Math.sin(x/180*6.283*f1+k*.7+ph)*amp*Math.cos(x/180*6.283*f2+k);p+=(p?'L':'M')+x+','+y.toFixed(1)}d+=`<path d='${p}' fill='none' stroke='%230f3d3e' stroke-opacity='.10' stroke-width='.6'/>`}
+ document.documentElement.style.setProperty('--guil',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E${d.replace(/</g,'%3C').replace(/>/g,'%3E')}%3C/svg%3E")`)})();
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200)}
+function top(){const r=V.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-130,behavior:'smooth'})}
+function step(n){top();[...$('steps').children].forEach((s,i)=>{s.className=i<n?'ok':i===n?'on':''});['l1','l2','l3'].forEach((l,i)=>$(l).className=n>=3?'on':i===Math.min(n,2)?'rd':'')}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- 0 · intro ----------
+function intro(){step(-1);const prev=(me.placement||{})[LANG];
+ V.innerHTML=`<h2>Bienvenido a la frontera</h2><div class="sub">English · test de nivel · 15–20 minutos</div>
+ <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al final, una breve entrevista hablada te da tu <b>visado de entrada</b> sellado en el pasaporte.</p>
+ <ol class="list"><li><b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.</li><li><b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.</li><li><b>Resultado</b> · tu nivel provisional y tu ruta recomendada.</li><li><b>Entrevista</b> · grabas 1–2 minutos hablando y te enviamos tu visado.</li></ol>
+ <p class="sub">Sin diccionario ni traductor: si no sabes una respuesta, elige la que te parezca. Así el resultado te sirve de verdad. Necesitas sonido para la parte de escucha 🔊.</p>
+ <div class="myno"><span class="lbl">Pasaporte Nº</span><b>${esc(me.no)}</b></div>${fresh?'<p class="sub">Te hemos creado un pasaporte nuevo con este número. Ábrelo cuando quieras desde «Volver a mi pasaporte».</p>':''}
+ ${prev?`<div class="card"><h3>Tu último resultado</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">ver</button></div>`:''}
+ <button class="go" id="start">EMPEZAR</button>`;
+ $('start').onclick=self;if(prev)$('seeprev').onclick=()=>result(prev,true)}
+
+// ---------- 1 · self-check ----------
+let selfN=1;
+function self(){step(0);
+ V.innerHTML=`<h2>Autoevaluación</h2><div class="sub">¿Qué frase te describe mejor en inglés? · Which sentence describes you best?</div>
+ <div class="opts">${B.self.map((s,i)=>`<button class="opt" data-i="${i}"><i>${i+1}</i><span>${esc(s)}</span></button>`).join('')}</div>`;
+ V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{selfN=+b.dataset.i;desk()})}
+
+// ---------- 2 · adaptive desk ----------
+// multistage: blocks of 5 (3 grammar/vocabulary, 1 reading, 1 listening) at one level; ≥3/5 = pass → up, otherwise down
+let T;
+function desk(){const start=Math.max(1,Math.min(4,selfN||1));
+ T={lv:start,res:{},sk:{use:[0,0],read:[0,0],listen:[0,0]},used:new Set(),n:0,path:[]};block()}
+function pick(lv,sk,k){const p=shuffle(B.items.filter(x=>x.lv===lv&&x.sk===sk&&!T.used.has(x)));const r=p.slice(0,k);r.forEach(x=>T.used.add(x));return r}
+function block(){const u=pick(T.lv,'use',3),r=pick(T.lv,'read',1),l=pick(T.lv,'listen',1);T.q=[u[0],u[1],r[0],u[2],l[0]].filter(Boolean);T.i=0;T.score=0;ask()}
+const KIND={use:['Gramática y vocabulario','#0f3d3e'],read:['Lectura · Reading','#7c5a12'],listen:['Escucha · Listening','#1d4ed8']};
+function ask(){step(1);const it=T.q[T.i],k=KIND[it.sk],opts=shuffle(it.o.map((t,j)=>({t,ok:j===0}))),blocks=Object.keys(T.res).length;
+ const qhtml=esc(it.q).replace('___','<u></u>');
+ V.innerHTML=`<div class="meta"><span class="kind" style="--k:${k[1]}">${k[0]}</span><span class="sub">Pregunta ${T.n+1} · ventanilla ${blocks+1}</span></div>
+ <div class="pips" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<T.i?'d':''}"></i>`).join('')}</div>
+ ${it.sk==='read'?`<div class="doc" style="margin-top:14px">${esc(it.t)}</div>`:''}
+ ${it.sk==='listen'?`<div class="play" style="margin-top:14px"><button class="pbtn" id="pl" aria-label="Escuchar el audio">▶</button><div><div class="sub" id="plc">Escucha el audio · puedes oírlo 2 veces</div><button class="tx" id="trn" hidden>¿No se oye nada? Ver el texto</button></div></div><div class="doc" id="tdoc" hidden>${esc(it.t)}</div>`:''}
+ <p class="q">${qhtml}</p>
+ <div class="opts">${opts.map((o,j)=>`<button class="opt" data-ok="${o.ok?1:0}"><i>${'ABCD'[j]}</i><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+ if(it.sk==='listen')bindPlay(it);
+ V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{V.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('sel');const ok=b.dataset.ok==='1';
+  T.score+=ok;T.sk[it.sk][0]+=ok;T.sk[it.sk][1]++;T.n++;setTimeout(next,260)})}
+function bindPlay(it){let plays=0;const pl=$('pl');
+ const voice=()=>{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang==='en-GB'&&/female|libby|sonia|serena|kate|google uk/i.test(v.name))||vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en/i.test(v.lang))};
+ if(!('speechSynthesis' in window)){$('plc').textContent='Tu navegador no reproduce audio aquí.';$('trn').hidden=false}
+ setTimeout(()=>{const t=$('trn');if(plays===0&&t&&document.body.contains(pl))t.hidden=false},9000);
+ $('trn').onclick=()=>{$('tdoc').hidden=false;$('trn').hidden=true};
+ pl.onclick=()=>{if(plays>=2||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(it.t.replace(/—/g,', '));u.lang=B.voice;const v=voice();if(v)u.voice=v;u.rate=.92;
+  u.onstart=()=>pl.classList.add('on');u.onend=u.onerror=()=>{pl.classList.remove('on');if(plays>=2&&$('plc')){pl.disabled=true;$('plc').textContent='Ya lo has escuchado 2 veces.'}};
+  plays++;$('plc').textContent=plays<2?'Puedes escucharlo una vez más':'Última escucha';speechSynthesis.speak(u)}}
+function next(){if(window.speechSynthesis)speechSynthesis.cancel();T.i++;if(T.i<T.q.length)return ask();
+ const lv=T.lv,pass=T.score>=3;T.res[lv]=pass;T.path.push([lv,T.score]);let place=null;
+ if(pass){if(lv===5)place=5;else if(T.res[lv+1]===false)place=lv;else T.lv=lv+1}
+ else{if(lv===1)place=0;else if(T.res[lv-1]===true)place=lv-1;else T.lv=lv-1}
+ if(place===null&&T.path.length>=5)place=Math.max(0,...Object.keys(T.res).filter(k=>T.res[k]).map(Number));
+ if(place!==null)return finish(place);
+ V.innerHTML=`<h2>Siguiente ventanilla</h2><p class="sub">Un momento… el agente revisa tus papeles.</p>`;setTimeout(block,900)}
+function finish(n){const r={n,lv:LV[n],d:new Date().toISOString().slice(0,10),sk:T.sk,path:T.path,self:selfN};
+ me.placement=me.placement||{};me.placement[LANG]=r;save();result(r)}
+
+// ---------- 3 · result ----------
+const CAN={0:'Estás empezando: el viaje empieza aquí, y es el mejor momento.',1:'Entiendes y usas frases muy básicas: presentarte, pedir algo, preguntar dónde está algo.',2:'Te defiendes en situaciones cotidianas: hablar de tu día, del pasado y de tus planes con frases sencillas.',3:'Te manejas viajando y puedes contar experiencias y dar tu opinión con razones simples.',4:'Hablas con soltura de muchos temas, defiendes un punto de vista y entiendes ideas complejas.',5:'Usas el idioma de forma flexible y precisa, también en contextos académicos o profesionales.'};
+const ROUTE={0:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Ve paso a paso: cada STOP es un sello.',1:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Los primeros STOPs te irán rápido: aprovéchalos para ganar seguridad al hablar.',2:'Ruta <b>A1–A2</b>: repasa rápido los STOPs 0–4 y céntrate desde el <b>STOP 5</b>. Después, B1–B2.',3:'Ruta <b>B1–B2</b> y eventos en vivo de nivel intermedio. Si quieres sellos rápidos, la misión final de A1–A2 te sirve de repaso.',4:'Ruta <b>B1–B2</b> (parte alta) y eventos de conversación con nativos.',5:'Eventos de conversación avanzada <b>C1–C2</b>: debates, temas de actualidad y matices con nativos.'};
+function pct(a){return a[1]?Math.round(a[0]/a[1]*100):0}
+function result(r,old){step(2);
+ V.innerHTML=`<h2>Resultado provisional</h2><div class="sub">English · ${esc(r.d)} · Pasaporte Nº ${esc(me.no)}</div>
+ <div class="slip"><div class="lvst"><span>NIVEL · CEFR</span><b>${LV[r.n]}</b><span>PROVISIONAL</span></div>
+ <div class="bars">${[['use','Gramática y vocabulario'],['read','Lectura'],['listen','Escucha']].map(([k,t])=>`<div><span>${t}</span><em><i style="width:${pct(r.sk[k])}%"></i></em><span>${r.sk[k][0]}/${r.sk[k][1]}</span></div>`).join('')}
+ <div><span>Habla</span><em><i style="width:0"></i></em><span>—</span></div></div></div>
+ <div class="card"><h3>Qué significa</h3>${CAN[r.n]}</div>
+ <div class="card"><h3>Tu ruta recomendada</h3>${ROUTE[r.n]}</div>
+ <div class="vprev" style="margin-bottom:26px">${S.visa(LANG,LV[Math.max(1,r.n)],600,{no:me.no,pending:1})}</div>
+ <p class="sub">Falta la <b>entrevista hablada</b>: la escucha un nativo, confirma o ajusta tu nivel y te envía tu código de visado.</p>
+ <button class="go" id="tospeak">PASAR A LA ENTREVISTA</button> <a class="ghost" href="./">Ver mi pasaporte</a> <button class="ghost" id="again">Repetir el test</button>`;
+ $('tospeak').onclick=()=>speak(r);$('again').onclick=self;if(!old)toast('Resultado guardado en tu pasaporte Nº '+me.no)}
+
+// ---------- 4 · speaking interview ----------
+let mr,chunks=[],tick,url;
+function speak(r){step(3);const lv=Math.max(1,r.n),pr=B.speak[Math.min(5,lv)];
+ V.innerHTML=`<h2>Entrevista en la frontera</h2><div class="sub">Speaking · 60–90 segundos · nivel provisional ${LV[r.n]}</div>
+ <p>Lee la pregunta, piensa 30 segundos y graba tu respuesta en inglés. No hace falta que sea perfecta: queremos oírte hablar.</p>
+ <div class="prompt">${esc(pr)}</div>
+ <div class="rec"><button class="rbtn" id="rb">GRABAR</button><span class="clock" id="ck">0:00</span><audio id="au" controls hidden></audio></div>
+ <p class="err" id="er"></p>
+ <div id="after" hidden><a class="ghost" id="dl" download>⬇ Descargar mi audio</a></div>
+ <ol class="list"><li>Graba aquí (o envía una nota de voz desde Skool).</li><li>Publícala en <b>Wins &amp; Passport</b> con el título <b>Border check · EN</b>, tu <b>Nº ${esc(me.no)}</b> y tu nivel provisional <b>${LV[r.n]}</b>.</li><li>Un nativo la escucha y te responde con tu <b>código de visado</b>. Escríbelo en «Sellar» de tu pasaporte.</li></ol>
+ <button class="ghost" id="cpy">Copiar texto para Skool</button> <a class="ghost" href="./">Ir a mi pasaporte</a>`;
+ $('cpy').onclick=async()=>{const t=`🛂 Border check · EN\nPasaporte Nº ${me.no}\nNivel provisional: ${LV[r.n]}\nPregunta: ${pr}`;try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo junto a tu audio en Skool.')}catch(e){toast(t)}};
+ $('rb').onclick=()=>mr&&mr.state==='recording'?stop():rec()}
+async function rec(){$('er').textContent='';let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('er').textContent='No pude usar el micrófono. Permite el acceso o graba una nota de voz directamente en Skool.';return}
+ const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ try{mr=new MediaRecorder(st,type?{mimeType:type}:undefined)}catch(e){$('er').textContent='Tu navegador no graba audio aquí. Graba una nota de voz en Skool.';return}
+ chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);
+  const au=$('au');au.src=url;au.hidden=false;const ext=/mp4/.test(bl.type)?'m4a':'webm';$('dl').href=url;$('dl').download=`BorderCheck_EN_${me.no}.${ext}`;$('after').hidden=false;$('rb').textContent='REPETIR'};
+ mr.start();const t0=Date.now();$('rb').classList.add('on');$('rb').textContent='PARAR';
+ tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('ck').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120)stop()},250)}
+function stop(){clearInterval(tick);$('rb').classList.remove('on');if(mr&&mr.state==='recording')mr.stop()}
+
+if(/[?&]res=1/.test(location.search)&&(me.placement||{})[LANG])result(me.placement[LANG],true);else intro();
+if(window.speechSynthesis)speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
