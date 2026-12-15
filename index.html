@@ -146,7 +146,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .ev{position:relative}.ev .v svg{width:100%;height:auto;display:block}.ev .v.gh{opacity:.2;filter:grayscale(1)}
 .ev .evt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;font-size:10.5px;line-height:1.3}
 .ev .evt b{font:700 11.5px Oswald,sans-serif;letter-spacing:.12em}.ev .evt span{color:#6f5c40}.ev .evt .sbtn{margin-top:4px;text-decoration:none;color:var(--ink);background:rgba(243,234,211,.9)}
-.ev[data-z]{cursor:zoom-in}
+.ev[data-z]{cursor:zoom-in}.evr{position:absolute;right:4px;bottom:-14px;font-size:10px;color:#6f5c40}
 .bcheck{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:10px 14px;border:2px solid var(--green);border-radius:4px;color:var(--green);text-decoration:none;background:rgba(255,255,255,.4)}
 .bcheck b{font:700 14px Oswald,sans-serif;letter-spacing:.14em}.bcheck span{font-size:11.5px;color:#6f5c40}.bcheck:hover{background:rgba(255,255,255,.7)}
 .visas{display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -227,6 +227,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .uhint b{font:700 15px 'Cormorant SC',serif;letter-spacing:.2em;color:#ff7ad9;text-shadow:0 0 8px #ff3fc8}
 .zoom{position:fixed;inset:0;background:rgba(10,6,3,.8);display:flex;align-items:center;justify-content:center;z-index:30;perspective:900px;padding:12px}
 .zoom[hidden]{display:none}
+.bm .bmi{font-size:40px}.bm h3{font:700 20px 'Cormorant SC',serif;letter-spacing:.1em;color:var(--green);margin:4px 0}.bm p{font-size:14px;line-height:1.5}.bm .bmb{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}.bm .rubber{text-decoration:none;display:inline-block}
 .zc{background:var(--paper);padding:18px 22px 16px;border-radius:6px;width:min(420px,94vw);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:fadein .25s}
 .tilt{position:relative;width:min(300px,72vw);margin:0 auto;transition:transform .12s ease-out;transform-style:preserve-3d}
 .tilt svg{width:100%;height:auto;display:block}
@@ -287,6 +288,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
  </div>
 </main>
 <div class="zoom" id="zoom" hidden><div class="zc" role="dialog" aria-modal="true" aria-label="Sello"><div class="tilt" id="tilt"><div id="zsvg"></div><div class="sheen"></div></div><div class="zt" id="zt"></div><button class="sbtn" id="zx">Cerrar</button></div></div>
+<div class="zoom" id="bmod" hidden><div class="zc bm" role="dialog" aria-modal="true" aria-labelledby="bmt"><div class="bmi">🛂</div><h3 id="bmt"></h3><p id="bmp"></p><div class="bmb"><a class="rubber" id="bmgo" href="#">HACER EL TEST</a><button class="sbtn" id="bmx">Más tarde</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="photoIn" accept="image/*" class="sr">
 <script>// NativeTongues stamp system — one function draws every stamp as SVG.
@@ -785,17 +787,18 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
   // stop stamp: FR-A2-9-XXX (lang, level+stop, score 0–10 as one char: 7,8,9,X=10). special: SP-NIGHT-XXX. polyglot: PG-3-XXX
 
   // Entry visa (placement test result, confirmed after the speaking interview)
-  const VLV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const VLV = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const vName = lv => lv === 'A0' ? 'PRE-A1' : lv;
   function visa(lang, lv, size, opt) {
     opt = opt || {}; const u = 'v' + (++uid), lg = LANGS[lang], W = 600, H = 400, ink = lg.ink, ink2 = lg.ink2, no = String(opt.no || 'NT······'), k = VLV.indexOf(lv);
     const digits = no.replace(/[^0-9]/g, '') || '000000', serial = lang + digits.slice(-6), date = opt.date || '—';
     const pad = t => t.replace(/[^A-Z0-9<]/g, '<');
     const mrz1 = pad(('V<NTG' + lang + '<<ENTRY<<CEFR<' + lv + '<' + lg.name.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase() + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
-    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + 'PLACEMENT<SPEAKING<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + (opt.remarks ? 'PLACEMENT<SPEAKING' : 'PLACEMENT<TEST<ONLINE') + '<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
     // lathe band: fine sine-modulated rings, like the border of a banknote
     const ring = (cx, cy, R, amp, n, cnt, sp) => { let d = ''; for (let j = 0; j < cnt; j++) { let p = ''; for (let i = 0; i <= 240; i++) { const t = i / 240 * Math.PI * 2, r = R + j * sp + amp * Math.sin(n * t + j * .5); p += (i ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); } d += p + 'Z'; } return d; };
     const field = (x, y, en, es, val, o) => `<text x="${x}" y="${y}" font-family="${F}" font-size="8.5" letter-spacing="1.4" fill="#6b6457">${en} <tspan fill="#9a8f7c">/ ${es}</tspan></text><text x="${x}" y="${y + 17}" font-family="'Courier New',monospace" font-weight="700" font-size="${(o && o.fs) || 15}" fill="${(o && o.col) || '#1f1a14'}" letter-spacing="1">${esc(val)}</text>`;
-    const micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + lv + ' ').repeat(6);
+    const LV = vName(lv), micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + LV + ' ').repeat(6);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size || W}" height="${(size || W) * H / W}"><defs>
       <linearGradient id="ir${u}" x1="0" x2="1" y1=".2" y2=".8"><stop offset="0" stop-color="#fbeed2"/><stop offset=".28" stop-color="#eef5e4"/><stop offset=".55" stop-color="#e3eef6"/><stop offset=".8" stop-color="#efe6f5"/><stop offset="1" stop-color="#fbe9dc"/></linearGradient>
       <linearGradient id="hv${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#fbcfe8"/><stop offset=".72" stop-color="#fde68a"/><stop offset="1" stop-color="#86efac"/></linearGradient>
@@ -819,20 +822,20 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
         <ellipse cx="112" cy="190" rx="78" ry="94" fill="#fffdf6" fill-opacity=".7" stroke="${ink}" stroke-width="1.2"/>
         <ellipse cx="112" cy="190" rx="70" ry="86" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
         <text x="112" y="150" text-anchor="middle" font-family="${F}" font-size="9" letter-spacing="3" fill="${ink}">CEFR · MCER</text>
-        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="86" fill="url(#hl${u})" stroke="${ink}" stroke-width="1.3">${lv}</text>
+        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="${LV.length > 2 ? 40 : 86}" fill="url(#hl${u})" stroke="${ink}" stroke-width="${LV.length > 2 ? 1 : 1.3}">${LV}</text>
         <text x="112" y="254" text-anchor="middle" font-family="${F}" font-weight="500" font-size="11" letter-spacing="2.5" fill="${ink}">${esc(lg.name)}</text>
         ${field(214, 104, 'VALID FOR', 'VÁLIDO PARA', lg.name, { col: ink })}
         ${field(392, 104, 'TYPE', 'TIPO', 'PLACEMENT')}
-        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', lv, { col: ink, fs: 18 })}
+        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', LV, { col: ink, fs: 18 })}
         ${field(392, 150, 'ISSUED', 'EXPEDIDO', date)}
         ${field(214, 196, 'PASSPORT Nº', 'Nº PASAPORTE', no, { col: '#b91c1c' })}
-        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', 'TEST + SPEAKING CHECK', { fs: 12 })}
+        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', opt.remarks || 'ONLINE PLACEMENT TEST', { fs: 12 })}
         ${opt.pending ? `<g transform="translate(482 238) rotate(-6)" opacity=".7"><rect x="-62" y="-22" width="124" height="44" rx="6" fill="none" stroke="#7a6548" stroke-width="2" stroke-dasharray="6 4"/><text y="5" text-anchor="middle" font-family="${F}" font-weight="700" font-size="13" letter-spacing="3" fill="#7a6548">PENDING</text></g>` : ''}
         ${opt.pending ? '' : `<g transform="translate(482 238) rotate(-9)" filter="url(#g${u})" opacity=".86" fill="none" stroke="#9f1239">
           <rect x="-66" y="-36" width="132" height="72" rx="10" stroke-width="3.5"/><rect x="-59" y="-29" width="118" height="58" rx="6" stroke-width="1.1"/>
           <text y="-11" text-anchor="middle" font-family="${F}" font-weight="700" font-size="15" letter-spacing="3" fill="#9f1239" stroke="none">ADMITTED</text>
           <text y="7" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="12" fill="#9f1239" stroke="none">${esc(date)}</text>
-          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${lv}</text>
+          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${LV}</text>
         </g>`}
         <rect x="8" y="${H - 80}" width="${W - 16}" height="72" fill="#fffdf6" fill-opacity=".78"/>
         <path d="M8 ${H - 80}H${W - 8}" stroke="${ink}" stroke-width=".6" opacity=".5"/>
@@ -857,7 +860,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     let m;
     if ((m = core.match(/^SP-([A-Z]+)$/)) && SPECIALS.some(s => s.id === m[1])) return { special: m[1], code: c };
     if ((m = core.match(/^PG-([2-6])$/))) return { poly: +m[1], code: c };
-    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
+    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A0|A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
     if ((m = core.match(/^(EN|FR|ES|RU|CA|UK)-([ABC])(F|\d{1,2})-(X|\d)$/))) {
       const o = { lang: m[1], level: m[2], score: m[4] === 'X' ? 10 : +m[4], code: c };
       if (m[3] === 'F') o.kind = 'done'; else o.stop = +m[3];
@@ -867,7 +870,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     return null;
   }
 
-  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, makeCode, readCode };
+  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, vName, makeCode, readCode };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>// NativeTongues passport – page illustrations, UV layer, unique security rosette
@@ -1090,7 +1093,7 @@ function routePage(){const E=earned();return `<div class="pin"><div class="ph"><
  return `<tr data-goto="L-${c}"><td style="color:${L[c].ink}">${c} · ${esc(L[c].name)}</td><td>${S.LEVELS[lv]}</td><td><span class="bar"><i style="width:${Math.round(g/n*100)}%;background:${L[c].ink}"></i></span> ${g}/${n}</td><td>${st}</td></tr>`}).join('')}</tbody></table>
  <p class="sub" style="margin-top:14px">Especiales: ${Object.keys(E.sp).length}/${S.SPECIALS.length} · Visados políglota: ${Math.max(0,E.ndone-1)}/5</p>
  <p class="sub">Toca un destino para ir a su página.</p>
- <a class="bcheck" href="border.html"><b>🛂 Control de fronteras</b><span>Test de nivel de inglés (MCER) · 15–20 min · gana tu visado de entrada</span></a></div>`}
+ <a class="bcheck" href="border.html?lang=EN"><b>🛂 Control de fronteras</b><span>Test de nivel de inglés (MCER) · 15–20 min · gana tu visado de entrada</span></a></div>`}
 function langPage(c){const E=earned(),lg=L[c],lv=me.lv[c]||'A',g=E.st[c+'-'+lv]||{},n=nStops(c,lv),d=E.done[c+'-'+lv];
  let h=`<div class="pin lp"><div class="art wm">${NTArt.art(c,lg.ink,lg.ink2)}</div><div class="ph"><div><h2 style="color:${lg.ink}">${esc(lg.name)}</h2><div class="sub">${S.LEVELS[lv]} · ${Object.keys(g).length} de ${n} sellos</div></div><div class="lvsw">${['A','B','C'].map(x=>`<button data-lv="${c}:${x}" aria-pressed="${x===lv}">${S.LEVELS[x]}</button>`).join('')}</div></div><div class="grid c4">`;
  for(let i=0;i<n;i++){const s=g[i],o={lang:c,level:lv,stop:i,size:200};if(lv!=='A'){o.word=S.LEVELS[lv];o.icon='globe'}
@@ -1109,11 +1112,11 @@ function spPage(k){const E=earned(),Ls=S.SPECIALS.filter(x=>x.col===k),got=Ls.fi
 function polyPage(){const E=earned();return `<div class="pin"><div class="ph"><div><h2>Visados políglota</h2><div class="sub">Completa A1–A2 en varios idiomas · ${E.ndone}/6</div></div></div><div class="visas">${S.POLY.map(([n,t])=>`<div data-z="pg:${n}" class="v ${E.ndone>=n?(fresh==='PG'+n?'drop':''):'gh'}" data-t="${n} IDIOMAS">${S.polyglot(n,300,{rotate:E.ndone>=n?-2:0})}</div>`).join('')}</div></div>`}
 function visaPage(){const E=earned(),P=me.placement||{};
  return `<div class="pin"><div class="ph"><div><h2>Visados de entrada</h2><div class="sub">Test de nivel · Border check · ${Object.keys(E.vi).length}/6</div></div></div><div class="evis">${CODES.map(c=>{const v=E.vi[c],p=P[c],live=c==='EN';
-  if(v)return `<div class="ev" data-z="vi:${c}"><div class="v real ${fresh===v.code?'drop':''}">${S.visa(c,v.visa,300,{no:me.no,date:me.log[v.code]||'',rotate:Math.round(jit(v.code,'r')*4)})}</div></div>`;
+  if(v)return `<div class="ev" data-z="vi:${c}"><div class="v real ${fresh===v.code?'drop':''}">${S.visa(c,v.visa,300,{no:me.no,date:me.log[v.code]||'',rotate:Math.round(jit(v.code,'r')*4)})}</div>${live?`<a class="evr" href="border.html?lang=${c}">repetir test</a>`:''}</div>`;
   const lvl=p?['A1','A1','A2','B1','B2','C1'][p.n]:'A1';
-  return `<div class="ev"><div class="v gh">${S.visa(c,lvl,300,{no:me.no,pending:1})}</div><div class="evt">${p?`<b>${esc(L[c].name)} · ${['Pre-A1','A1','A2','B1','B2','C1'][p.n]} provisional</b><span>Falta la entrevista hablada</span><a class="sbtn" href="border.html?res=1">Ver resultado →</a>`:live?`<b>${esc(L[c].name)}</b><span>Descubre tu nivel</span><a class="sbtn" href="border.html">🛂 Hacer el test →</a>`:`<b>${esc(L[c].name)}</b><span>Test próximamente</span>`}</div></div>`}).join('')}</div></div>`}
+  return `<div class="ev"><div class="v gh">${S.visa(c,lvl,300,{no:me.no,pending:1})}</div><div class="evt">${p?`<b>${esc(L[c].name)} · ${['Pre-A1','A1','A2','B1','B2','C1'][p.n]} provisional</b><span>Falta la entrevista hablada</span><a class="sbtn" href="border.html?lang=${c}&res=1">Ver resultado →</a>`:live?`<b>${esc(L[c].name)}</b><span>Descubre tu nivel</span><a class="sbtn" href="border.html?lang=${c}">🛂 Hacer el test →</a>`:`<b>${esc(L[c].name)}</b><span>Test próximamente</span>`}</div></div>`}).join('')}</div></div>`}
 function logPage(){const rows=me.codes.map(c=>S.readCode(c,me.no)).filter(Boolean).map(o=>{const t=me.log[o.code]||'';
- const name=o.visa?'Visado de entrada · '+o.lang+' '+o.visa:o.special?'Especial · '+S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?o.lang+' · Nivel completado '+S.LEVELS[o.level]:o.lang+' · '+L[o.lang].stop+' '+o.stop+(o.score>=10?' · ORO':'');
+ const name=o.visa?'Visado de entrada · '+o.lang+' '+S.vName(o.visa):o.special?'Especial · '+S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?o.lang+' · Nivel completado '+S.LEVELS[o.level]:o.lang+' · '+L[o.lang].stop+' '+o.stop+(o.score>=10?' · ORO':'');
  return `<li><span>${esc(name)}</span><span>${esc(t)}</span></li>`}).reverse().join('');
  return `<div class="pin"><div class="ph"><div><h2>Registro de entradas</h2><div class="sub">Entries · ${me.codes.length} sellos</div></div></div>${rows?`<ul class="log">${rows}</ul>`:'<p class="sub">Aún no hay entradas. Tu primer sello aparecerá aquí.</p>'}</div>`}
 
@@ -1131,7 +1134,7 @@ function openZoom(z){const [k,a,b,c2]=z.split(':'),E=earned();let svg,t,got;
   t=`<h3>${esc(L[a].name)} · ${esc(L[a].stop)} ${c2}</h3><p>${b==='A'?esc(L[a].words[+c2])+' · ':''}${S.LEVELS[b]}</p>`+(s?`<p>Nota: <b>${s.score>=10?'10/10 · ORO':s.score+'/10'}</b>${me.log[s.code]?' · sellado el '+esc(me.log[s.code]):''}</p>`:`<p>Aún sin sellar. Termina la Misión de este STOP en Skool, publica tu audio y te daremos tu código.</p>`)}
  else if(k==='dn'){const d=E.done[a+'-'+b];svg=S.stamp({lang:a,level:b,kind:'done',size:400,gold:d&&d.score>=10});got=d;t=`<h3>${esc(L[a].name)} · Nivel completado</h3><p>${S.LEVELS[b]} · ${esc(L[a].done)}</p><p>${d?'¡Conseguido!'+(me.log[d.code]?' · '+esc(me.log[d.code]):''):'Se gana al terminar todos los STOP del nivel.'}</p>`}
  else if(k==='sp'){const sp=S.SPECIALS.find(x=>x.id===a),s=E.sp[a],sec=sp.r==='S';svg=S.special(a,{size:400});got=s;t=`<h3>${sec&&!s?'???':esc(sp.es)}</h3><p>${S.RAR[sp.r][1]} · ${esc(S.COLS[sp.col][1])}</p><p>${s?'¡Conseguido!'+(me.log[s.code]?' · '+esc(me.log[s.code]):''):sec?'Sello secreto. Prueba con la luz UV… 🔦':esc(sp.how)}</p>`}
- else if(k==='vi'){const v=E.vi[a];svg=S.visa(a,v.visa,560,{no:me.no,date:me.log[v.code]||''});got=v;t=`<h3>Visado de entrada · ${esc(L[a].name)}</h3><p>Nivel ${v.visa} (MCER / CEFR) · test de nivel + entrevista</p>`}
+ else if(k==='vi'){const v=E.vi[a];svg=S.visa(a,v.visa,560,{no:me.no,date:me.log[v.code]||''});got=v;t=`<h3>Visado de entrada · ${esc(L[a].name)}</h3><p>Nivel ${S.vName(v.visa)} (MCER / CEFR) · test de nivel${me.log[v.code]?' · '+esc(me.log[v.code]):''}</p>`}
  else {const n=+a;svg=S.polyglot(n,400);got=E.ndone>=n;t=`<h3>Visado políglota ${n}/6</h3><p>${got?'¡Conseguido!':'Completa A1–A2 en '+n+' idiomas.'}</p>`}
  $('zsvg').innerHTML=svg;$('zsvg').className=got?'':'gh';$('zt').innerHTML=t;$('tilt').classList.toggle('holo',!!got);$('zoom').hidden=false;$('zx').focus()}
 const closeZoom=()=>{$('zoom').hidden=true;$('tilt').style.transform=''};
@@ -1175,7 +1178,7 @@ let lastNarrow=narrow();addEventListener('resize',()=>{if(narrow()!==lastNarrow)
 
 function bind(){
  document.querySelectorAll('[data-f]').forEach(el=>el.oninput=()=>{me[el.dataset.f]=el.value;save();const m=document.querySelector('.mrz');if(m)m.textContent=mrz()});
- document.querySelectorAll('[data-route]').forEach(el=>el.onchange=()=>{me.route=CODES.filter(c=>document.querySelector(`[data-route=${c}]`).checked);save();const m=document.querySelector('.mrz');if(m)m.textContent=mrz()});
+ document.querySelectorAll('[data-route]').forEach(el=>el.onchange=()=>{me.route=CODES.filter(c=>document.querySelector(`[data-route=${c}]`).checked);save();const m=document.querySelector('.mrz');if(m)m.textContent=mrz();if(el.checked&&!earned().vi[el.dataset.route])borderAsk(el.dataset.route)});
  document.querySelectorAll('[data-lv]').forEach(el=>el.onclick=()=>{const [c,x]=el.dataset.lv.split(':');me.lv[c]=x;save();render()});
  const ph=$('photo');if(ph)ph.onclick=()=>$('photoIn').click();
  if($('seal')){$('seal').onclick=seal;$('cin').onkeydown=e=>{if(e.key==='Enter')seal()};
@@ -1187,6 +1190,12 @@ function bind(){
 }
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=320;const x=c.getContext('2d'),s=Math.max(240/im.width,320/im.height);x.drawImage(im,(240-im.width*s)/2,(320-im.height*s)/2,im.width*s,im.height*s);me.photo=c.toDataURL('image/jpeg',.8);save();render()};im.src=r.result};r.readAsDataURL(f)};
 
+// choosing a language opens its level test; the visa is stamped automatically at the end
+const TESTS=['EN'];
+function borderAsk(c){const lg=L[c],ok=TESTS.includes(c);$('bmt').textContent=`Control de fronteras · ${lg.name}`;
+ $('bmp').innerHTML=ok?`Antes de empezar tu ruta de <b>${esc(lg.name)}</b>, pasa el test de nivel (15–20 min). Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte y tu ruta empieza en tu nivel.`:`El test de nivel de <b>${esc(lg.name)}</b> llega pronto. Mientras tanto empiezas en <b>A1–A2</b>. Cuando abra, te avisaremos para que consigas tu visado.`;
+ $('bmgo').hidden=!ok;$('bmgo').href='border.html?lang='+c;$('bmx').textContent=ok?'Más tarde':'Entendido';$('bmod').hidden=false;(ok?$('bmgo'):$('bmx')).focus()}
+$('bmx').onclick=()=>{$('bmod').hidden=true};$('bmod').onclick=e=>{if(e.target.id==='bmod')$('bmod').hidden=true};
 function say(t,bad){const m=$('msg');if(m){m.textContent=t;m.classList.toggle('bad',!!bad)}else toast(t)}
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200)}
 function thunk(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.16,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.022));n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=320;n.connect(f).connect(a.destination);n.start()}catch(e){}}
@@ -1194,13 +1203,14 @@ function seal(codeIn){
  const raw=typeof codeIn==='string'?codeIn:$('cin').value,o=S.readCode(raw,me.no);
  if(!o){const looks=/^[A-Z]{2}-[A-Z0-9]+-[A-Z0-9]+(-[A-Z0-9]{3})?$/.test(String(raw).toUpperCase().trim());say(looks?`Este código no es de tu pasaporte (Nº ${me.no}). Cada código funciona solo en el pasaporte para el que se hizo: revísalo o pídelo de nuevo con tu número.`:'Ese código no es válido. Revisa letras y guiones.',true);return false}
  if(me.codes.includes(o.code)){say('Ese sello ya está en tu pasaporte.',true);return false}
+ if(o.visa)me.codes=me.codes.filter(c=>{const x=S.readCode(c,me.no);return !(x&&x.visa&&x.lang===o.lang)});
  const before=earned().ndone;me.codes.push(o.code);me.log[o.code]=new Date().toISOString().slice(0,10);
  const after=earned().ndone;save();fresh=o.code;
  let target;if(o.visa){me.lv[o.lang]=o.visa[0];target=PAGES.findIndex(p=>p.id==='visa')}else if(o.special)target=PAGES.findIndex(p=>p.id==='SP-'+S.SPECIALS.find(x=>x.id===o.special).col);else{me.lv[o.lang]=o.level;target=PAGES.findIndex(p=>p.id==='L-'+o.lang)}
  const name=o.visa?'':o.special?S.SPECIALS.find(x=>x.id===o.special).es:o.kind==='done'?'Nivel completado '+S.LEVELS[o.level]:L[o.lang].stop+' '+o.stop+(o.level==='A'?' · '+L[o.lang].words[o.stop]:'');
  go(target,1);setTimeout(()=>{thunk();$('spread').classList.remove('shake');void $('spread').offsetWidth;$('spread').classList.add('shake')},250);
  let t=(o.score>=10?'¡Sello de ORO! ':'¡Sellado! ')+name;
- if(o.visa)t=`¡Visado de entrada! ${L[o.lang].name} · ${o.visa}`;
+ if(o.visa)t=`¡Visado de entrada! ${L[o.lang].name} · ${S.vName(o.visa)}`;
  if(o.special){const sp=S.SPECIALS.find(x=>x.id===o.special);t=`¡Sello ${S.RAR[sp.r][1].toLowerCase()}! ${sp.es}`}
  if(after>before&&after>=2)t+=` · ¡Nuevo visado políglota ${after}/6!`;
  toast(t);return true}
@@ -1210,7 +1220,10 @@ function openBook(){const bk=$('book');if(bk.classList.contains('open'))return;b
 $('cover').onclick=openBook;$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}};
 $('closeb').onclick=()=>{const bk=$('book');bk.classList.remove('shown','open');$('spread').classList.remove('uv');$('uvb').setAttribute('aria-pressed',false);cur=1;cover()};
 // a code in the link (#sello=FR-A2-9-XXX) is stamped right after opening
-function pending(){const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1],me.no)||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
+function newVisa(){const c=me.newVisa;if(!c)return false;delete me.newVisa;save();const o=S.readCode(c,me.no);if(!o||!o.visa)return false;
+ fresh=c;go(PAGES.findIndex(p=>p.id==='visa'),1);setTimeout(()=>{thunk();$('spread').classList.remove('shake');void $('spread').offsetWidth;$('spread').classList.add('shake')},250);toast(`¡Visado de entrada! ${L[o.lang].name} · ${S.vName(o.visa)}`);return true}
+function pending(){if(newVisa())return;const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1],me.no)||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
+if(me.newVisa&&!/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un visado nuevo · ábrelo</div>');
 if(/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un sello esperando · ábrelo</div>');
 })();
 </script>

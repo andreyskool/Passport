@@ -66,13 +66,14 @@ p{line-height:1.55}
 .pbtn[disabled]{opacity:.35;cursor:default;animation:none}
 .tx{font-size:12px;color:#6f5c40;background:none;border:0;text-decoration:underline;padding:0}
 .slip{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;margin-top:16px}
-.lvst{width:150px;height:150px;border:5px double var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);transform:rotate(-8deg);animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
-.lvst b{font:700 54px/1 'Cormorant SC',serif}.lvst span{font:500 10px Oswald,sans-serif;letter-spacing:.22em}
+.lvst{width:118px;height:118px;border:5px double var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);transform:rotate(-8deg);animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
+.lvst b{font:700 40px/1 'Cormorant SC',serif}.lvst span{font:500 10px Oswald,sans-serif;letter-spacing:.22em}
 @keyframes thud{0%{transform:scale(2.2) rotate(-20deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
 .bars div{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
 .bars em{height:9px;background:rgba(15,61,62,.15);border-radius:2px;overflow:hidden;display:block}.bars em i{display:block;height:100%;background:var(--green)}
 .card{border:1px solid #cdbb92;background:rgba(255,255,255,.5);padding:12px 16px;margin-top:16px;font-size:14px;line-height:1.55}
 .card h3{margin:0 0 4px;font:500 12px Oswald,sans-serif;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
+.vgrant{margin:14px 0 6px;max-width:520px;animation:thud .5s cubic-bezier(.3,1.6,.5,1)}.vgrant svg{width:100%;height:auto;display:block}
 .vprev{margin-top:16px;max-width:440px;position:relative;filter:saturate(.85)}
 .vprev svg{width:100%;height:auto;display:block}
 .vprev:after{content:'Tu visado · pendiente de la entrevista';position:absolute;left:0;bottom:-18px;font-size:11px;color:#6f5c40}
@@ -90,8 +91,8 @@ p{line-height:1.55}
 </head>
 <body>
 <main id="wrap">
- <header class="sign"><h1>CONTROL DE FRONTERAS<small>BORDER CHECK · ENGLISH · NATIVETONGUES</small></h1><div class="lamp" aria-hidden="true"><i id="l1"></i><i id="l2"></i><i id="l3"></i></div></header>
- <div class="steps" id="steps"><span>1 · Autoevaluación</span><span>2 · Ventanilla</span><span>3 · Resultado</span><span>4 · Entrevista</span></div>
+ <header class="sign"><h1>CONTROL DE FRONTERAS<small id="sgl">BORDER CHECK · ENGLISH · NATIVETONGUES</small></h1><div class="lamp" aria-hidden="true"><i id="l1"></i><i id="l2"></i><i id="l3"></i></div></header>
+ <div class="steps" id="steps"><span>1 · Autoevaluación</span><span>2 · Ventanilla</span><span>3 · Visado</span><span>4 · Habla (opcional)</span></div>
  <section class="desk"><div class="in" id="v" aria-live="polite"></div></section>
  <p class="foot">Test de colocación alineado con el Marco Común Europeo (MCER / CEFR), con preguntas originales de NativeTongues. Orienta tu nivel y tu ruta; no es un certificado oficial.<br><a href="./">← Volver a mi pasaporte</a></p>
 </main>
@@ -592,17 +593,18 @@ p{line-height:1.55}
   // stop stamp: FR-A2-9-XXX (lang, level+stop, score 0–10 as one char: 7,8,9,X=10). special: SP-NIGHT-XXX. polyglot: PG-3-XXX
 
   // Entry visa (placement test result, confirmed after the speaking interview)
-  const VLV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const VLV = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const vName = lv => lv === 'A0' ? 'PRE-A1' : lv;
   function visa(lang, lv, size, opt) {
     opt = opt || {}; const u = 'v' + (++uid), lg = LANGS[lang], W = 600, H = 400, ink = lg.ink, ink2 = lg.ink2, no = String(opt.no || 'NT······'), k = VLV.indexOf(lv);
     const digits = no.replace(/[^0-9]/g, '') || '000000', serial = lang + digits.slice(-6), date = opt.date || '—';
     const pad = t => t.replace(/[^A-Z0-9<]/g, '<');
     const mrz1 = pad(('V<NTG' + lang + '<<ENTRY<<CEFR<' + lv + '<' + lg.name.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase() + '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
-    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + 'PLACEMENT<SPEAKING<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
+    const mrz2 = pad((serial + '<' + k + 'NTG' + digits + '<' + lv + (opt.remarks ? 'PLACEMENT<SPEAKING' : 'PLACEMENT<TEST<ONLINE') + '<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44));
     // lathe band: fine sine-modulated rings, like the border of a banknote
     const ring = (cx, cy, R, amp, n, cnt, sp) => { let d = ''; for (let j = 0; j < cnt; j++) { let p = ''; for (let i = 0; i <= 240; i++) { const t = i / 240 * Math.PI * 2, r = R + j * sp + amp * Math.sin(n * t + j * .5); p += (i ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); } d += p + 'Z'; } return d; };
     const field = (x, y, en, es, val, o) => `<text x="${x}" y="${y}" font-family="${F}" font-size="8.5" letter-spacing="1.4" fill="#6b6457">${en} <tspan fill="#9a8f7c">/ ${es}</tspan></text><text x="${x}" y="${y + 17}" font-family="'Courier New',monospace" font-weight="700" font-size="${(o && o.fs) || 15}" fill="${(o && o.col) || '#1f1a14'}" letter-spacing="1">${esc(val)}</text>`;
-    const micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + lv + ' ').repeat(6);
+    const LV = vName(lv), micro = ('NATIVETONGUES ' + lg.name + ' ENTRY VISA ' + LV + ' ').repeat(6);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size || W}" height="${(size || W) * H / W}"><defs>
       <linearGradient id="ir${u}" x1="0" x2="1" y1=".2" y2=".8"><stop offset="0" stop-color="#fbeed2"/><stop offset=".28" stop-color="#eef5e4"/><stop offset=".55" stop-color="#e3eef6"/><stop offset=".8" stop-color="#efe6f5"/><stop offset="1" stop-color="#fbe9dc"/></linearGradient>
       <linearGradient id="hv${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#fbcfe8"/><stop offset=".72" stop-color="#fde68a"/><stop offset="1" stop-color="#86efac"/></linearGradient>
@@ -626,20 +628,20 @@ p{line-height:1.55}
         <ellipse cx="112" cy="190" rx="78" ry="94" fill="#fffdf6" fill-opacity=".7" stroke="${ink}" stroke-width="1.2"/>
         <ellipse cx="112" cy="190" rx="70" ry="86" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="1.5 2.5"/>
         <text x="112" y="150" text-anchor="middle" font-family="${F}" font-size="9" letter-spacing="3" fill="${ink}">CEFR · MCER</text>
-        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="86" fill="url(#hl${u})" stroke="${ink}" stroke-width="1.3">${lv}</text>
+        <text x="112" y="228" text-anchor="middle" font-family="'Cormorant SC',Georgia,serif" font-weight="700" font-size="${LV.length > 2 ? 40 : 86}" fill="url(#hl${u})" stroke="${ink}" stroke-width="${LV.length > 2 ? 1 : 1.3}">${LV}</text>
         <text x="112" y="254" text-anchor="middle" font-family="${F}" font-weight="500" font-size="11" letter-spacing="2.5" fill="${ink}">${esc(lg.name)}</text>
         ${field(214, 104, 'VALID FOR', 'VÁLIDO PARA', lg.name, { col: ink })}
         ${field(392, 104, 'TYPE', 'TIPO', 'PLACEMENT')}
-        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', lv, { col: ink, fs: 18 })}
+        ${field(214, 150, 'LEVEL (CEFR)', 'NIVEL', LV, { col: ink, fs: 18 })}
         ${field(392, 150, 'ISSUED', 'EXPEDIDO', date)}
         ${field(214, 196, 'PASSPORT Nº', 'Nº PASAPORTE', no, { col: '#b91c1c' })}
-        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', 'TEST + SPEAKING CHECK', { fs: 12 })}
+        ${field(214, 242, 'REMARKS', 'OBSERVACIONES', opt.remarks || 'ONLINE PLACEMENT TEST', { fs: 12 })}
         ${opt.pending ? `<g transform="translate(482 238) rotate(-6)" opacity=".7"><rect x="-62" y="-22" width="124" height="44" rx="6" fill="none" stroke="#7a6548" stroke-width="2" stroke-dasharray="6 4"/><text y="5" text-anchor="middle" font-family="${F}" font-weight="700" font-size="13" letter-spacing="3" fill="#7a6548">PENDING</text></g>` : ''}
         ${opt.pending ? '' : `<g transform="translate(482 238) rotate(-9)" filter="url(#g${u})" opacity=".86" fill="none" stroke="#9f1239">
           <rect x="-66" y="-36" width="132" height="72" rx="10" stroke-width="3.5"/><rect x="-59" y="-29" width="118" height="58" rx="6" stroke-width="1.1"/>
           <text y="-11" text-anchor="middle" font-family="${F}" font-weight="700" font-size="15" letter-spacing="3" fill="#9f1239" stroke="none">ADMITTED</text>
           <text y="7" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="12" fill="#9f1239" stroke="none">${esc(date)}</text>
-          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${lv}</text>
+          <text y="22" text-anchor="middle" font-family="${F}" font-size="8" letter-spacing="2.4" fill="#9f1239" stroke="none">BORDER CHECK · ${LV}</text>
         </g>`}
         <rect x="8" y="${H - 80}" width="${W - 16}" height="72" fill="#fffdf6" fill-opacity=".78"/>
         <path d="M8 ${H - 80}H${W - 8}" stroke="${ink}" stroke-width=".6" opacity=".5"/>
@@ -664,7 +666,7 @@ p{line-height:1.55}
     let m;
     if ((m = core.match(/^SP-([A-Z]+)$/)) && SPECIALS.some(s => s.id === m[1])) return { special: m[1], code: c };
     if ((m = core.match(/^PG-([2-6])$/))) return { poly: +m[1], code: c };
-    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
+    if ((m = core.match(/^VI-(EN|FR|ES|RU|CA|UK)-(A0|A1|A2|B1|B2|C1|C2)$/))) return { visa: m[2], lang: m[1], code: c };
     if ((m = core.match(/^(EN|FR|ES|RU|CA|UK)-([ABC])(F|\d{1,2})-(X|\d)$/))) {
       const o = { lang: m[1], level: m[2], score: m[4] === 'X' ? 10 : +m[4], code: c };
       if (m[3] === 'F') o.kind = 'done'; else o.stop = +m[3];
@@ -674,7 +676,7 @@ p{line-height:1.55}
     return null;
   }
 
-  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, makeCode, readCode };
+  root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, vName, makeCode, readCode };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>// NativeTongues · Border check · English item bank (original items, CEFR-aligned A1–C1)
@@ -771,7 +773,7 @@ speak:{1:'Introduce yourself: your name, where you’re from, what you do, and w
 </script>
 <script>
 (function(){
-const S=window.NTStamps,B=window.NTBank,LANG=B.lang,$=id=>document.getElementById(id),V=$('v');
+const S=window.NTStamps,B=window.NTBank,QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||B.lang).toUpperCase(),HAS=LANG===B.lang,$=id=>document.getElementById(id),V=$('v');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'];
 let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
@@ -791,11 +793,11 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // ---------- 0 · intro ----------
 function intro(){step(-1);const prev=(me.placement||{})[LANG];
  V.innerHTML=`<h2>Bienvenido a la frontera</h2><div class="sub">English · test de nivel · 15–20 minutos</div>
- <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al final, una breve entrevista hablada te da tu <b>visado de entrada</b> sellado en el pasaporte.</p>
- <ol class="list"><li><b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.</li><li><b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.</li><li><b>Resultado</b> · tu nivel provisional y tu ruta recomendada.</li><li><b>Entrevista</b> · grabas 1–2 minutos hablando y te enviamos tu visado.</li></ol>
+ <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte.</p>
+ <ol class="list"><li><b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.</li><li><b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.</li><li><b>Visado</b> · tu nivel y tu ruta recomendada, sellados al instante en tu pasaporte.</li><li><b>Habla</b> (opcional) · grabas 1–2 minutos y un nativo te da feedback.</li></ol>
  <p class="sub">Sin diccionario ni traductor: si no sabes una respuesta, elige la que te parezca. Así el resultado te sirve de verdad. Necesitas sonido para la parte de escucha 🔊.</p>
  <div class="myno"><span class="lbl">Pasaporte Nº</span><b>${esc(me.no)}</b></div>${fresh?'<p class="sub">Te hemos creado un pasaporte nuevo con este número. Ábrelo cuando quieras desde «Volver a mi pasaporte».</p>':''}
- ${prev?`<div class="card"><h3>Tu último resultado</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">ver</button></div>`:''}
+ ${prev?`<div class="card"><h3>Tu último resultado</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">ver</button><br><span class="sub">Si lo repites, tu visado se actualiza con el nuevo resultado.</span></div>`:''}
  <button class="go" id="start">EMPEZAR</button>`;
  $('start').onclick=self;if(prev)$('seeprev').onclick=()=>result(prev,true)}
 
@@ -812,7 +814,9 @@ let T;
 function desk(){const start=Math.max(1,Math.min(4,selfN||1));
  T={lv:start,res:{},sk:{use:[0,0],read:[0,0],listen:[0,0]},used:new Set(),n:0,path:[]};block()}
 function pick(lv,sk,k){const p=shuffle(B.items.filter(x=>x.lv===lv&&x.sk===sk&&!T.used.has(x)));const r=p.slice(0,k);r.forEach(x=>T.used.add(x));return r}
-function block(){const u=pick(T.lv,'use',3),r=pick(T.lv,'read',1),l=pick(T.lv,'listen',1);T.q=[u[0],u[1],r[0],u[2],l[0]].filter(Boolean);T.i=0;T.score=0;ask()}
+function extra(){const u=pick(T.lv,'use',2),o=pick(T.lv,Math.random()<.5?'read':'listen',1);T.q=[u[0],o[0],u[1]].filter(Boolean);T.i=0;T.prev=T.score;T.score=0;T.isX=1;
+ V.innerHTML=`<h2>Un momento…</h2><p class="sub">El agente quiere comprobar un par de cosas más.</p>`;setTimeout(ask,900)}
+function block(){T.isX=0;const u=pick(T.lv,'use',3),r=pick(T.lv,'read',1),l=pick(T.lv,'listen',1);T.q=[u[0],u[1],r[0],u[2],l[0]].filter(Boolean);T.i=0;T.score=0;ask()}
 const KIND={use:['Gramática y vocabulario','#0f3d3e'],read:['Lectura · Reading','#7c5a12'],listen:['Escucha · Listening','#1d4ed8']};
 function ask(){step(1);const it=T.q[T.i],k=KIND[it.sk],opts=shuffle(it.o.map((t,j)=>({t,ok:j===0}))),blocks=Object.keys(T.res).length;
  const qhtml=esc(it.q).replace('___','<u></u>');
@@ -834,55 +838,60 @@ function bindPlay(it){let plays=0;const pl=$('pl');
   u.onstart=()=>pl.classList.add('on');u.onend=u.onerror=()=>{pl.classList.remove('on');if(plays>=2&&$('plc')){pl.disabled=true;$('plc').textContent='Ya lo has escuchado 2 veces.'}};
   plays++;$('plc').textContent=plays<2?'Puedes escucharlo una vez más':'Última escucha';speechSynthesis.speak(u)}}
 function next(){if(window.speechSynthesis)speechSynthesis.cancel();T.i++;if(T.i<T.q.length)return ask();
- const lv=T.lv,pass=T.score>=3;T.res[lv]=pass;T.path.push([lv,T.score]);let place=null;
+ const lv=T.lv;if(!T.isX&&T.score===3&&T.q.length===5)return extra();
+ const got=T.isX?T.prev+T.score:T.score,of=T.isX?5+T.q.length:T.q.length,pass=got/of>=.6;T.res[lv]=pass;T.path.push([lv,got,of]);let place=null;
  if(pass){if(lv===5)place=5;else if(T.res[lv+1]===false)place=lv;else T.lv=lv+1}
  else{if(lv===1)place=0;else if(T.res[lv-1]===true)place=lv-1;else T.lv=lv-1}
  if(place===null&&T.path.length>=5)place=Math.max(0,...Object.keys(T.res).filter(k=>T.res[k]).map(Number));
  if(place!==null)return finish(place);
  V.innerHTML=`<h2>Siguiente ventanilla</h2><p class="sub">Un momento… el agente revisa tus papeles.</p>`;setTimeout(block,900)}
 function finish(n){const r={n,lv:LV[n],d:new Date().toISOString().slice(0,10),sk:T.sk,path:T.path,self:selfN};
- me.placement=me.placement||{};me.placement[LANG]=r;save();result(r)}
+ me.placement=me.placement||{};me.placement[LANG]=r;
+ const vl=['A0','A1','A2','B1','B2','C1'][n],code=S.makeCode({visa:vl,lang:LANG,no:me.no});
+ me.codes=me.codes.filter(c=>{const o=S.readCode(c,me.no);return !(o&&o.visa&&o.lang===LANG)});me.codes.push(code);me.log[code]=r.d;
+ me.lv[LANG]=vl[0];if(!me.route.includes(LANG))me.route.push(LANG);me.newVisa=code;r.code=code;save();result(r)}
 
 // ---------- 3 · result ----------
 const CAN={0:'Estás empezando: el viaje empieza aquí, y es el mejor momento.',1:'Entiendes y usas frases muy básicas: presentarte, pedir algo, preguntar dónde está algo.',2:'Te defiendes en situaciones cotidianas: hablar de tu día, del pasado y de tus planes con frases sencillas.',3:'Te manejas viajando y puedes contar experiencias y dar tu opinión con razones simples.',4:'Hablas con soltura de muchos temas, defiendes un punto de vista y entiendes ideas complejas.',5:'Usas el idioma de forma flexible y precisa, también en contextos académicos o profesionales.'};
 const ROUTE={0:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Ve paso a paso: cada STOP es un sello.',1:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Los primeros STOPs te irán rápido: aprovéchalos para ganar seguridad al hablar.',2:'Ruta <b>A1–A2</b>: repasa rápido los STOPs 0–4 y céntrate desde el <b>STOP 5</b>. Después, B1–B2.',3:'Ruta <b>B1–B2</b> y eventos en vivo de nivel intermedio. Si quieres sellos rápidos, la misión final de A1–A2 te sirve de repaso.',4:'Ruta <b>B1–B2</b> (parte alta) y eventos de conversación con nativos.',5:'Eventos de conversación avanzada <b>C1–C2</b>: debates, temas de actualidad y matices con nativos.'};
 function pct(a){return a[1]?Math.round(a[0]/a[1]*100):0}
-function result(r,old){step(2);
- V.innerHTML=`<h2>Resultado provisional</h2><div class="sub">English · ${esc(r.d)} · Pasaporte Nº ${esc(me.no)}</div>
- <div class="slip"><div class="lvst"><span>NIVEL · CEFR</span><b>${LV[r.n]}</b><span>PROVISIONAL</span></div>
- <div class="bars">${[['use','Gramática y vocabulario'],['read','Lectura'],['listen','Escucha']].map(([k,t])=>`<div><span>${t}</span><em><i style="width:${pct(r.sk[k])}%"></i></em><span>${r.sk[k][0]}/${r.sk[k][1]}</span></div>`).join('')}
- <div><span>Habla</span><em><i style="width:0"></i></em><span>—</span></div></div></div>
+function result(r,old){step(2);const vl=['A0','A1','A2','B1','B2','C1'][r.n];
+ V.innerHTML=`<h2>¡Visado concedido!</h2><div class="sub">${esc(S.LANGS[LANG].name)} · ${esc(r.d)} · Pasaporte Nº ${esc(me.no)}</div>
+ <div class="vgrant">${S.visa(LANG,vl,600,{no:me.no,date:r.d,rotate:-1.5})}</div>
+ <div class="slip"><div class="lvst"><span>NIVEL · CEFR</span><b>${LV[r.n]}</b><span>NATIVETONGUES</span></div>
+ <div class="bars">${[['use','Gramática y vocabulario'],['read','Lectura'],['listen','Escucha']].map(([k,t])=>`<div><span>${t}</span><em><i style="width:${pct(r.sk[k])}%"></i></em><span>${r.sk[k][0]}/${r.sk[k][1]}</span></div>`).join('')}</div></div>
  <div class="card"><h3>Qué significa</h3>${CAN[r.n]}</div>
  <div class="card"><h3>Tu ruta recomendada</h3>${ROUTE[r.n]}</div>
- <div class="vprev" style="margin-bottom:26px">${S.visa(LANG,LV[Math.max(1,r.n)],600,{no:me.no,pending:1})}</div>
- <p class="sub">Falta la <b>entrevista hablada</b>: la escucha un nativo, confirma o ajusta tu nivel y te envía tu código de visado.</p>
- <button class="go" id="tospeak">PASAR A LA ENTREVISTA</button> <a class="ghost" href="./">Ver mi pasaporte</a> <button class="ghost" id="again">Repetir el test</button>`;
- $('tospeak').onclick=()=>speak(r);$('again').onclick=self;if(!old)toast('Resultado guardado en tu pasaporte Nº '+me.no)}
+ <p class="sub">Tu visado ya está sellado en la página <b>Visados de entrada</b> de tu pasaporte, y tu ruta de ${esc(S.LANGS[LANG].name)} empieza en este nivel.</p>
+ <a class="go" href="./">VER MI PASAPORTE</a> <button class="ghost" id="tospeak">🎙 Habla con un nativo (opcional)</button> <button class="ghost" id="again">Repetir el test</button>`;
+ $('tospeak').onclick=()=>speak(r);$('again').onclick=self;if(!old)toast('Visado sellado en tu pasaporte Nº '+me.no)}
 
 // ---------- 4 · speaking interview ----------
 let mr,chunks=[],tick,url;
 function speak(r){step(3);const lv=Math.max(1,r.n),pr=B.speak[Math.min(5,lv)];
- V.innerHTML=`<h2>Entrevista en la frontera</h2><div class="sub">Speaking · 60–90 segundos · nivel provisional ${LV[r.n]}</div>
- <p>Lee la pregunta, piensa 30 segundos y graba tu respuesta en inglés. No hace falta que sea perfecta: queremos oírte hablar.</p>
+ V.innerHTML=`<h2>Habla con un nativo</h2><div class="sub">Opcional · speaking · 60–90 segundos · tu nivel ${LV[r.n]}</div>
+ <p>Tu visado ya está sellado. Si quieres, graba tu respuesta: un nativo te dará feedback y, si tu nivel al hablar es distinto, te actualizará el visado.</p>
  <div class="prompt">${esc(pr)}</div>
  <div class="rec"><button class="rbtn" id="rb">GRABAR</button><span class="clock" id="ck">0:00</span><audio id="au" controls hidden></audio></div>
  <p class="err" id="er"></p>
  <div id="after" hidden><a class="ghost" id="dl" download>⬇ Descargar mi audio</a></div>
- <ol class="list"><li>Graba aquí (o envía una nota de voz desde Skool).</li><li>Publícala en <b>Wins &amp; Passport</b> con el título <b>Border check · EN</b>, tu <b>Nº ${esc(me.no)}</b> y tu nivel provisional <b>${LV[r.n]}</b>.</li><li>Un nativo la escucha y te responde con tu <b>código de visado</b>. Escríbelo en «Sellar» de tu pasaporte.</li></ol>
+ <ol class="list"><li>Graba aquí (o envía una nota de voz desde Skool).</li><li>Publícala en <b>Wins &amp; Passport</b> con el título <b>Border check · ${esc(LANG)}</b>, tu <b>Nº ${esc(me.no)}</b> y tu nivel <b>${LV[r.n]}</b>.</li><li>Un nativo la escucha y te responde con feedback (y un código nuevo si ajusta tu nivel).</li></ol>
  <button class="ghost" id="cpy">Copiar texto para Skool</button> <a class="ghost" href="./">Ir a mi pasaporte</a>`;
- $('cpy').onclick=async()=>{const t=`🛂 Border check · EN\nPasaporte Nº ${me.no}\nNivel provisional: ${LV[r.n]}\nPregunta: ${pr}`;try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo junto a tu audio en Skool.')}catch(e){toast(t)}};
+ $('cpy').onclick=async()=>{const t=`🛂 Border check · ${LANG}\nPasaporte Nº ${me.no}\nNivel: ${LV[r.n]}\nPregunta: ${pr}`;try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo junto a tu audio en Skool.')}catch(e){toast(t)}};
  $('rb').onclick=()=>mr&&mr.state==='recording'?stop():rec()}
 async function rec(){$('er').textContent='';let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('er').textContent='No pude usar el micrófono. Permite el acceso o graba una nota de voz directamente en Skool.';return}
  const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
  try{mr=new MediaRecorder(st,type?{mimeType:type}:undefined)}catch(e){$('er').textContent='Tu navegador no graba audio aquí. Graba una nota de voz en Skool.';return}
  chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);
-  const au=$('au');au.src=url;au.hidden=false;const ext=/mp4/.test(bl.type)?'m4a':'webm';$('dl').href=url;$('dl').download=`BorderCheck_EN_${me.no}.${ext}`;$('after').hidden=false;$('rb').textContent='REPETIR'};
+  const au=$('au');au.src=url;au.hidden=false;const ext=/mp4/.test(bl.type)?'m4a':'webm';$('dl').href=url;$('dl').download=`BorderCheck_${LANG}_${me.no}.${ext}`;$('after').hidden=false;$('rb').textContent='REPETIR'};
  mr.start();const t0=Date.now();$('rb').classList.add('on');$('rb').textContent='PARAR';
  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('ck').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120)stop()},250)}
 function stop(){clearInterval(tick);$('rb').classList.remove('on');if(mr&&mr.state==='recording')mr.stop()}
 
-if(/[?&]res=1/.test(location.search)&&(me.placement||{})[LANG])result(me.placement[LANG],true);else intro();
+$('sgl').textContent='BORDER CHECK · '+S.LANGS[LANG].name+' · NATIVETONGUES';
+if(!HAS){step(-1);V.innerHTML=`<h2>${esc(S.LANGS[LANG].name)} · próximamente</h2><p>El test de nivel de este idioma está en preparación. Mientras tanto, tu ruta empieza en <b>A1–A2</b>: puedes ir sellando tus STOPs desde ya.</p><p class="sub">Cuando abra el test, podrás hacerlo y tu visado se sellará solo.</p><a class="go" href="./">VOLVER A MI PASAPORTE</a>`}
+else if(/[?&]res=1/.test(location.search)&&(me.placement||{})[LANG])result(me.placement[LANG],true);else intro();
 if(window.speechSynthesis)speechSynthesis.getVoices();
 })();
 </script>
