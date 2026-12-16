@@ -227,6 +227,16 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .uhint b{font:700 15px 'Cormorant SC',serif;letter-spacing:.2em;color:#ff7ad9;text-shadow:0 0 8px #ff3fc8}
 .zoom{position:fixed;inset:0;background:rgba(10,6,3,.8);display:flex;align-items:center;justify-content:center;z-index:30;perspective:900px;padding:12px}
 .zoom[hidden]{display:none}
+.onbz{width:min(480px,94vw)}.onbl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.onbb{border:1.5px solid var(--k);background:rgba(255,255,255,.55);border-radius:4px;padding:9px 6px;display:flex;flex-direction:column;gap:2px;transition:background .15s}
+.onbb:hover{background:#fff}.onbb b{font:700 14px Oswald,sans-serif;letter-spacing:.12em;color:var(--k)}.onbb span{font-size:11px;color:#6f5c40}
+.pbh{position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px;animation:blink 2.4s infinite}@keyframes blink{50%{opacity:.55}}
+.vstrip{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:7px 10px;border-radius:4px;text-decoration:none;color:var(--ink)}
+.vstrip b{display:block;font:700 12px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}.vstrip span{font-size:10.5px;color:#6f5c40;line-height:1.3}
+.vstrip.no{border:2px dashed var(--red);background:rgba(159,29,29,.06)}.vstrip.no b{color:var(--red)}
+.vstrip .vsi{font-size:22px}.vstrip .vgo{margin-left:auto;font:700 11px Oswald,sans-serif;letter-spacing:.14em;color:#fff;background:var(--red);padding:6px 9px;border-radius:3px;white-space:nowrap}
+.vstrip.no:hover{background:rgba(159,29,29,.12)}
+.vstrip.ok{border:1px solid rgba(15,61,62,.25);background:rgba(255,255,255,.35);cursor:zoom-in}.vstrip.ok .vs{width:96px;flex:none}.vstrip.ok .vs svg{width:100%;height:auto;display:block}
 .bm .bmi{font-size:40px}.bm h3{font:700 20px 'Cormorant SC',serif;letter-spacing:.1em;color:var(--green);margin:4px 0}.bm p{font-size:14px;line-height:1.5}.bm .bmb{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}.bm .rubber{text-decoration:none;display:inline-block}
 .zc{background:var(--paper);padding:18px 22px 16px;border-radius:6px;width:min(420px,94vw);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:fadein .25s}
 .tilt{position:relative;width:min(300px,72vw);margin:0 auto;transition:transform .12s ease-out;transform-style:preserve-3d}
@@ -288,6 +298,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
  </div>
 </main>
 <div class="zoom" id="zoom" hidden><div class="zc" role="dialog" aria-modal="true" aria-label="Sello"><div class="tilt" id="tilt"><div id="zsvg"></div><div class="sheen"></div></div><div class="zt" id="zt"></div><button class="sbtn" id="zx">Cerrar</button></div></div>
+<div class="zoom" id="onb" hidden><div class="zc bm onbz" role="dialog" aria-modal="true" aria-labelledby="onbt"><div class="bmi">🛂</div><h3 id="onbt">Antes de viajar</h3><p>Elige el idioma de tu viaje. Pasarás el <b>control de fronteras</b>: un test de 15 minutos que sella tu <b>visado de entrada</b> con tu nivel y te dice por dónde empezar.</p><div class="onbl" id="onbl"></div><button class="sbtn" id="onbx">Ahora no</button></div></div>
 <div class="zoom" id="bmod" hidden><div class="zc bm" role="dialog" aria-modal="true" aria-labelledby="bmt"><div class="bmi">🛂</div><h3 id="bmt"></h3><p id="bmp"></p><div class="bmb"><a class="rubber" id="bmgo" href="#">HACER EL TEST</a><button class="sbtn" id="bmx">Más tarde</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="photoIn" accept="image/*" class="sr">
@@ -1004,7 +1015,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 const S=window.NTStamps,L=S.LANGS,CODES=Object.keys(L);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='nt-passport';
+const KEY='nt-passport',TESTS=['EN'];
 let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.codes))me=Object.assign(me,s)}catch(e){}
 if(!me.no){me.no='NT'+String(Math.floor(100000+Math.random()*899999));me.issued=new Date().toISOString().slice(0,10)}
@@ -1089,13 +1100,21 @@ function scenePage(c){const lg=L[c],a=NTArt.art(c,lg.ink,lg.ink2),words=[...new 
  <div class="art scn" data-lang="${c}">${a}</div></div>`}
 function routePage(){const E=earned();return `<div class="pin"><div class="ph"><div><h2>Itinerario</h2><div class="sub">Tu ruta de idiomas · Route</div></div></div>
  <table class="board"><thead><tr><th>Destino</th><th>Nivel</th><th>Sellos</th><th>Estado</th></tr></thead><tbody>${CODES.map(c=>{const lv=me.lv[c]||'A',n=nStops(c,lv),g=Object.keys(E.st[c+'-'+lv]||{}).length,d=E.done[c+'-'+lv];
- const st=d?'<b class="ok">LLEGADO</b>':g?'<b class="go">EN VUELO</b>':me.route.includes(c)?'<b class="bd">EMBARQUE</b>':'—';
+ const st=d?'<b class="ok">LLEGADO</b>':g?'<b class="go">EN VUELO</b>':me.route.includes(c)?(TESTS.includes(c)&&!E.vi[c]?'<b class="bd">SIN VISADO</b>':'<b class="bd">EMBARQUE</b>'):'—';
  return `<tr data-goto="L-${c}"><td style="color:${L[c].ink}">${c} · ${esc(L[c].name)}</td><td>${S.LEVELS[lv]}</td><td><span class="bar"><i style="width:${Math.round(g/n*100)}%;background:${L[c].ink}"></i></span> ${g}/${n}</td><td>${st}</td></tr>`}).join('')}</tbody></table>
  <p class="sub" style="margin-top:14px">Especiales: ${Object.keys(E.sp).length}/${S.SPECIALS.length} · Visados políglota: ${Math.max(0,E.ndone-1)}/5</p>
  <p class="sub">Toca un destino para ir a su página.</p>
  <a class="bcheck" href="border.html?lang=EN"><b>🛂 Control de fronteras</b><span>Test de nivel de inglés (MCER) · 15–20 min · gana tu visado de entrada</span></a></div>`}
+function vstrip(c,E){if(!TESTS.includes(c))return '';const v=E.vi[c];
+ if(v)return `<div class="vstrip ok" data-z="vi:${c}"><div class="vs">${S.visa(c,v.visa,150,{no:me.no,date:me.log[v.code]||''})}</div><div><b>Visado de entrada · ${S.vName(v.visa)}</b><span>Tu ruta empieza en tu nivel. Toca para verlo.</span></div></div>`;
+ return `<a class="vstrip no" href="border.html?lang=${c}"><span class="vsi">🛂</span><div><b>Sin visado de entrada</b><span>Pasa el control de fronteras (15 min): tu nivel queda sellado aquí.</span></div><span class="vgo">EMPEZAR →</span></a>`}
+const pendingBorder=()=>!me.route.length?!Object.keys(earned().vi).length:me.route.some(c=>TESTS.includes(c)&&!earned().vi[c]);
+function onboard(){if(me.route.length||Object.keys(earned().vi).length)return false;try{if(sessionStorage.getItem('nt-onb'))return false}catch(e){}
+ $('onbl').innerHTML=CODES.map(c=>`<button class="onbb" data-onb="${c}" style="--k:${L[c].ink}"><b>${esc(L[c].name)}</b><span>${TESTS.includes(c)?'Test de nivel · 15 min':'Test próximamente'}</span></button>`).join('');
+ $('onbl').querySelectorAll('[data-onb]').forEach(b=>b.onclick=()=>{const c=b.dataset.onb;if(!me.route.includes(c))me.route.push(c);save();$('onb').hidden=true;render();if(TESTS.includes(c))location.href='border.html?lang='+c;else borderAsk(c)});
+ $('onb').hidden=false;return true}
 function langPage(c){const E=earned(),lg=L[c],lv=me.lv[c]||'A',g=E.st[c+'-'+lv]||{},n=nStops(c,lv),d=E.done[c+'-'+lv];
- let h=`<div class="pin lp"><div class="art wm">${NTArt.art(c,lg.ink,lg.ink2)}</div><div class="ph"><div><h2 style="color:${lg.ink}">${esc(lg.name)}</h2><div class="sub">${S.LEVELS[lv]} · ${Object.keys(g).length} de ${n} sellos</div></div><div class="lvsw">${['A','B','C'].map(x=>`<button data-lv="${c}:${x}" aria-pressed="${x===lv}">${S.LEVELS[x]}</button>`).join('')}</div></div><div class="grid c4">`;
+ let h=`<div class="pin lp"><div class="art wm">${NTArt.art(c,lg.ink,lg.ink2)}</div><div class="ph"><div><h2 style="color:${lg.ink}">${esc(lg.name)}</h2><div class="sub">${S.LEVELS[lv]} · ${Object.keys(g).length} de ${n} sellos</div></div><div class="lvsw">${['A','B','C'].map(x=>`<button data-lv="${c}:${x}" aria-pressed="${x===lv}">${S.LEVELS[x]}</button>`).join('')}</div></div>${vstrip(c,E)}<div class="grid c4">`;
  for(let i=0;i<n;i++){const s=g[i],o={lang:c,level:lv,stop:i,size:200};if(lv!=='A'){o.word=S.LEVELS[lv];o.icon='globe'}
   const w=lv==='A'?lg.words[i]:'';
   if(s){Object.assign(o,{score:s.score,gold:s.score>=10,rotate:Math.round(jit(s.code,'r')*16)});
@@ -1191,11 +1210,11 @@ function bind(){
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=320;const x=c.getContext('2d'),s=Math.max(240/im.width,320/im.height);x.drawImage(im,(240-im.width*s)/2,(320-im.height*s)/2,im.width*s,im.height*s);me.photo=c.toDataURL('image/jpeg',.8);save();render()};im.src=r.result};r.readAsDataURL(f)};
 
 // choosing a language opens its level test; the visa is stamped automatically at the end
-const TESTS=['EN'];
 function borderAsk(c){const lg=L[c],ok=TESTS.includes(c);$('bmt').textContent=`Control de fronteras · ${lg.name}`;
  $('bmp').innerHTML=ok?`Antes de empezar tu ruta de <b>${esc(lg.name)}</b>, pasa el test de nivel (15–20 min). Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte y tu ruta empieza en tu nivel.`:`El test de nivel de <b>${esc(lg.name)}</b> llega pronto. Mientras tanto empiezas en <b>A1–A2</b>. Cuando abra, te avisaremos para que consigas tu visado.`;
  $('bmgo').hidden=!ok;$('bmgo').href='border.html?lang='+c;$('bmx').textContent=ok?'Más tarde':'Entendido';$('bmod').hidden=false;(ok?$('bmgo'):$('bmx')).focus()}
-$('bmx').onclick=()=>{$('bmod').hidden=true};$('bmod').onclick=e=>{if(e.target.id==='bmod')$('bmod').hidden=true};
+$('bmx').onclick=()=>{$('bmod').hidden=true};
+$('onbx').onclick=()=>{$('onb').hidden=true;try{sessionStorage.setItem('nt-onb','1')}catch(e){}};$('bmod').onclick=e=>{if(e.target.id==='bmod')$('bmod').hidden=true};
 function say(t,bad){const m=$('msg');if(m){m.textContent=t;m.classList.toggle('bad',!!bad)}else toast(t)}
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200)}
 function thunk(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.16,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.022));n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=320;n.connect(f).connect(a.destination);n.start()}catch(e){}}
@@ -1222,8 +1241,9 @@ $('closeb').onclick=()=>{const bk=$('book');bk.classList.remove('shown','open');
 // a code in the link (#sello=FR-A2-9-XXX) is stamped right after opening
 function newVisa(){const c=me.newVisa;if(!c)return false;delete me.newVisa;save();const o=S.readCode(c,me.no);if(!o||!o.visa)return false;
  fresh=c;go(PAGES.findIndex(p=>p.id==='visa'),1);setTimeout(()=>{thunk();$('spread').classList.remove('shake');void $('spread').offsetWidth;$('spread').classList.add('shake')},250);toast(`¡Visado de entrada! ${L[o.lang].name} · ${S.vName(o.visa)}`);return true}
-function pending(){if(newVisa())return;const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1],me.no)||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
+function pending(){if(newVisa())return;if(!/sello=/.test(location.hash)&&onboard())return;const m=location.hash.match(/sello=([A-Za-z0-9-]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!seal(m[1])){go(2,1);setTimeout(()=>{$('cin').value=m[1];say(me.codes.includes((S.readCode(m[1],me.no)||{}).code)?'Ese sello ya está en tu pasaporte.':'Ese código no es válido.',true)},50)}},400)}
 if(me.newVisa&&!/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un visado nuevo · ábrelo</div>');
+if(!me.newVisa&&!/sello=/.test(location.hash)&&pendingBorder())$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div class="pbh">🛂 Tienes un control de fronteras pendiente</div>');
 if(/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un sello esperando · ábrelo</div>');
 })();
 </script>
