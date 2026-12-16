@@ -1015,7 +1015,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 const S=window.NTStamps,L=S.LANGS,CODES=Object.keys(L);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='nt-passport',TESTS=['EN','ES'];
+const KEY='nt-passport',TESTS=['EN','ES','FR','RU','UK','CA'];
 let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.codes))me=Object.assign(me,s)}catch(e){}
 if(!me.no){me.no='NT'+String(Math.floor(100000+Math.random()*899999));me.issued=new Date().toISOString().slice(0,10)}
@@ -1130,7 +1130,7 @@ function spPage(k){const E=earned(),Ls=S.SPECIALS.filter(x=>x.col===k),got=Ls.fi
  return h+'</div></div>'}
 function polyPage(){const E=earned();return `<div class="pin"><div class="ph"><div><h2>Visados políglota</h2><div class="sub">Completa A1–A2 en varios idiomas · ${E.ndone}/6</div></div></div><div class="visas">${S.POLY.map(([n,t])=>`<div data-z="pg:${n}" class="v ${E.ndone>=n?(fresh==='PG'+n?'drop':''):'gh'}" data-t="${n} IDIOMAS">${S.polyglot(n,300,{rotate:E.ndone>=n?-2:0})}</div>`).join('')}</div></div>`}
 function visaPage(){const E=earned(),P=me.placement||{};
- return `<div class="pin"><div class="ph"><div><h2>Visados de entrada</h2><div class="sub">Test de nivel · Border check · ${Object.keys(E.vi).length}/6</div></div></div><div class="evis">${CODES.map(c=>{const v=E.vi[c],p=P[c],live=c==='EN';
+ return `<div class="pin"><div class="ph"><div><h2>Visados de entrada</h2><div class="sub">Test de nivel · Border check · ${Object.keys(E.vi).length}/6</div></div></div><div class="evis">${CODES.map(c=>{const v=E.vi[c],p=P[c],live=TESTS.includes(c);
   if(v)return `<div class="ev" data-z="vi:${c}"><div class="v real ${fresh===v.code?'drop':''}">${S.visa(c,v.visa,300,{no:me.no,date:me.log[v.code]||'',rotate:Math.round(jit(v.code,'r')*4)})}</div>${live?`<a class="evr" href="border.html?lang=${c}">repetir test</a>`:''}</div>`;
   const lvl=p?['A1','A1','A2','B1','B2','C1'][p.n]:'A1';
   return `<div class="ev"><div class="v gh">${S.visa(c,lvl,300,{no:me.no,pending:1})}</div><div class="evt">${p?`<b>${esc(L[c].name)} · ${['Pre-A1','A1','A2','B1','B2','C1'][p.n]} provisional</b><span>Falta la entrevista hablada</span><a class="sbtn" href="border.html?lang=${c}&res=1">Ver resultado →</a>`:live?`<b>${esc(L[c].name)}</b><span>Descubre tu nivel</span><a class="sbtn" href="border.html?lang=${c}">🛂 Hacer el test →</a>`:`<b>${esc(L[c].name)}</b><span>Test próximamente</span>`}</div></div>`}).join('')}</div></div>`}
