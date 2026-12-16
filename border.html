@@ -1730,7 +1730,7 @@ speak:{1:'Presenta’t: el teu nom, d’on ets, a què et dediques i per què ap
 </script>
 <script>
 (function(){
-const S=window.NTStamps,BK=window.NTBanks||{},QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||'EN').toUpperCase(),B=BK[LANG],HAS=!!B,UI=LANG==='ES'?'en':'es',U=window.NTUI[UI],$=id=>document.getElementById(id),V=$('v');
+const S=window.NTStamps,BK=window.NTBanks||{},QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||'EN').toUpperCase(),B=BK[LANG],HAS=!!B,UI=LANG==='ES'?'en':'es',U=window.NTUI[UI],CAL=((location.search.match(/[?&]cal=(A1|A2|B1|B2|C1|C2|NATIVO)/i)||[])[1]||'').toUpperCase(),$=id=>document.getElementById(id),V=$('v');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'],LN=S.LANGS[LANG].name,TR=x=>x&&typeof x==='object'?x[UI]:x,IN=(B&&TR(B.inName))||LN;
 document.documentElement.lang=UI;
@@ -1752,7 +1752,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeuBoBOFTdH5VVZxFSUPHd3vOk0dnKA5uC-y44zgRI53kjyMw/formResponse';
 const ENT={skool:'entry.1851300816',no:'entry.589112692',lang:'entry.1097722728',lv:'entry.2116076258',code:'entry.91469402',score:'entry.1239593523'};
 function report(r){const sk=r.sk,f=a=>a[0]+'/'+a[1];
- const row={skool:me.skool||'',no:me.no,lang:LANG+' · '+S.LANGS[LANG].name,lv:LV[r.n],code:r.code||'',score:`gramática ${f(sk.use)} · lectura ${f(sk.read)} · escucha ${f(sk.listen)} · ruta ${r.path.map(p=>LV[p[0]]+' '+p[1]+'/'+(p[2]||5)).join(' → ')} · ${r.d}`};
+ const row={skool:me.skool||'',no:me.no,lang:LANG+' · '+S.LANGS[LANG].name,lv:LV[r.n],code:r.code||'',score:`gramática ${f(sk.use)} · lectura ${f(sk.read)} · escucha ${f(sk.listen)} · ruta ${r.path.map(p=>LV[p[0]]+' '+p[1]+'/'+(p[2]||5)).join(' → ')} · ${r.d}${CAL?' · CALIBRACIÓN · nivel real '+CAL:''}`};
  me.outbox=(me.outbox||[]).filter(x=>x.lang!==row.lang||x.no!==row.no);me.outbox.push(row);save();flush()}
 function flush(){const ob=me.outbox||[];if(!ob.length||!navigator.onLine)return;
  ob.slice().forEach(row=>{const body=new URLSearchParams();Object.keys(ENT).forEach(k=>body.append(ENT[k],row[k]||''));
