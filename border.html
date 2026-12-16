@@ -84,7 +84,9 @@ p{line-height:1.55}
 .prompt{font-family:Georgia,serif;font-size:18px;line-height:1.5;border-left:5px solid var(--red);padding:10px 14px;background:#fffdf5;margin:12px 0}
 .foot{margin-top:18px;color:#cdb98f;font-size:12px;text-align:center;max-width:620px;line-height:1.5;opacity:.8}
 .foot a{color:#f3e5bd}
-.err{color:var(--red);font-size:13px}
+.err{color:var(--red);font-size:13px;min-height:1em}
+.inp{display:block;width:100%;max-width:420px;margin:6px 0 0;padding:11px 12px;font:16px 'Special Elite',monospace;border:1.5px solid #7a6548;background:#fffdf5;border-radius:3px;color:var(--ink)}
+.inp:focus{outline:2px solid var(--green);border-color:var(--green)}
 @media(max-width:560px){.slip{grid-template-columns:1fr;justify-items:center}.bars{width:100%}.bars div{grid-template-columns:96px 1fr 40px}.steps span{font-size:8.5px;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -870,10 +872,21 @@ function top(){const r=V.getBoundingClientRect();if(r.top<0)window.scrollTo({top
 function step(n){top();[...$('steps').children].forEach((s,i)=>{s.className=i<n?'ok':i===n?'on':''});['l1','l2','l3'].forEach((l,i)=>$(l).className=n>=3?'on':i===Math.min(n,2)?'rd':'')}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
+// ---------- result notification → host's Google Form (no server needed) ----------
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeuBoBOFTdH5VVZxFSUPHd3vOk0dnKA5uC-y44zgRI53kjyMw/formResponse';
+const ENT={skool:'entry.1851300816',no:'entry.589112692',lang:'entry.1097722728',lv:'entry.2116076258',code:'entry.91469402',score:'entry.1239593523'};
+function report(r){const sk=r.sk,f=a=>a[0]+'/'+a[1];
+ const row={skool:me.skool||'',no:me.no,lang:LANG+' · '+S.LANGS[LANG].name,lv:LV[r.n],code:r.code||'',score:`gramática ${f(sk.use)} · lectura ${f(sk.read)} · escucha ${f(sk.listen)} · ruta ${r.path.map(p=>LV[p[0]]+' '+p[1]+'/'+(p[2]||5)).join(' → ')} · ${r.d}`};
+ me.outbox=(me.outbox||[]).filter(x=>x.lang!==row.lang||x.no!==row.no);me.outbox.push(row);save();flush()}
+function flush(){const ob=me.outbox||[];if(!ob.length||!navigator.onLine)return;
+ ob.slice().forEach(row=>{const body=new URLSearchParams();Object.keys(ENT).forEach(k=>body.append(ENT[k],row[k]||''));
+  fetch(FORM,{method:'POST',mode:'no-cors',body,keepalive:true}).then(()=>{me.outbox=(me.outbox||[]).filter(x=>x!==row&&!(x.lang===row.lang&&x.no===row.no&&x.code===row.code));save()}).catch(()=>{})})}
+window.addEventListener('online',flush);
+
 // ---------- 0 · intro ----------
 function intro(){step(-1);const prev=(me.placement||{})[LANG];
  V.innerHTML=`<h2>Bienvenido a la frontera</h2><div class="sub">English · test de nivel · 15–20 minutos</div>
- <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte.</p>
+ <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte y te abrimos tu nivel en la comunidad.</p>
  <ol class="list"><li><b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.</li><li><b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.</li><li><b>Visado</b> · tu nivel y tu ruta recomendada, sellados al instante en tu pasaporte.</li><li><b>Habla</b> (opcional) · grabas 1–2 minutos y un nativo te da feedback.</li></ol>
  <p class="sub">Sin diccionario ni traductor: si no sabes una respuesta, elige la que te parezca. Así el resultado te sirve de verdad. Necesitas sonido para la parte de escucha 🔊.</p>
  <div class="myno"><span class="lbl">Pasaporte Nº</span><b>${esc(me.no)}</b></div>${fresh?'<p class="sub">Te hemos creado un pasaporte nuevo con este número. Ábrelo cuando quieras desde «Volver a mi pasaporte».</p>':''}
@@ -929,7 +942,16 @@ function finish(n){const r={n,lv:LV[n],d:new Date().toISOString().slice(0,10),sk
  me.placement=me.placement||{};me.placement[LANG]=r;
  const vl=['A0','A1','A2','B1','B2','C1'][n],code=S.makeCode({visa:vl,lang:LANG,no:me.no});
  me.codes=me.codes.filter(c=>{const o=S.readCode(c,me.no);return !(o&&o.visa&&o.lang===LANG)});me.codes.push(code);me.log[code]=r.d;
- me.lv[LANG]=vl[0];if(!me.route.includes(LANG))me.route.push(LANG);me.newVisa=code;r.code=code;save();result(r)}
+ me.lv[LANG]=vl[0];if(!me.route.includes(LANG))me.route.push(LANG);me.newVisa=code;r.code=code;save();who(r)}
+function who(r){step(2);
+ V.innerHTML=`<h2>Última ventanilla</h2><div class="sub">Tu visado está listo · Your visa is ready</div>
+ <p>¿Cómo te llamas en <b>Skool</b>? Enviaremos tu resultado al equipo de NativeTongues para <b>abrirte tu nivel</b> en la comunidad, sin que tengas que escribir a nadie.</p>
+ <label class="lbl" for="sk">Tu nombre en Skool</label><input id="sk" class="inp" maxlength="60" autocomplete="name" value="${esc(me.skool||me.name||'')}" placeholder="Nombre y apellido, como aparece en Skool">
+ <p class="err" id="ske"></p>
+ <button class="go" id="okv">VER MI VISADO</button>
+ <p class="sub">Se envía: tu nombre en Skool, tu Nº de pasaporte, el idioma, tu nivel y tus aciertos. Nada más.</p>`;
+ const go=()=>{const v=$('sk').value.trim();if(v.length<2){$('ske').textContent='Escribe tu nombre tal como aparece en Skool.';$('sk').focus();return}me.skool=v;save();report(r);result(r)};
+ $('okv').onclick=go;$('sk').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('sk').focus(),50)}
 
 // ---------- 3 · result ----------
 const CAN={0:'Estás empezando: el viaje empieza aquí, y es el mejor momento.',1:'Entiendes y usas frases muy básicas: presentarte, pedir algo, preguntar dónde está algo.',2:'Te defiendes en situaciones cotidianas: hablar de tu día, del pasado y de tus planes con frases sencillas.',3:'Te manejas viajando y puedes contar experiencias y dar tu opinión con razones simples.',4:'Hablas con soltura de muchos temas, defiendes un punto de vista y entiendes ideas complejas.',5:'Usas el idioma de forma flexible y precisa, también en contextos académicos o profesionales.'};
@@ -973,6 +995,7 @@ $('sgl').textContent='BORDER CHECK · '+S.LANGS[LANG].name+' · NATIVETONGUES';
 if(!HAS){step(-1);V.innerHTML=`<h2>${esc(S.LANGS[LANG].name)} · próximamente</h2><p>El test de nivel de este idioma está en preparación. Mientras tanto, tu ruta empieza en <b>A1–A2</b>: puedes ir sellando tus STOPs desde ya.</p><p class="sub">Cuando abra el test, podrás hacerlo y tu visado se sellará solo.</p><a class="go" href="./">VOLVER A MI PASAPORTE</a>`}
 else if(/[?&]res=1/.test(location.search)&&(me.placement||{})[LANG])result(me.placement[LANG],true);else intro();
 if(window.speechSynthesis)speechSynthesis.getVoices();
+flush();
 })();
 </script>
 </body>
