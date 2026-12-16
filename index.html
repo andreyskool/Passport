@@ -267,6 +267,10 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .myno{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--green);padding:8px 12px;margin:4px 0 10px;background:rgba(255,255,255,.35)}.myno b{font:700 22px 'Courier New',monospace;letter-spacing:.14em;color:var(--red)}
 .bigno{font:700 34px 'Courier New',monospace;letter-spacing:.16em;color:var(--red)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.uisw{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,14,8,.55);backdrop-filter:blur(4px)}
+.uisw button{font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;color:#e9dcb8;background:transparent;border:0;border-radius:999px;padding:6px 9px;cursor:pointer}
+.uisw button.on{background:#e9dcb8;color:#1e1610}
+@media (max-width:760px){.uisw{left:50%;bottom:auto;top:8px;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -300,6 +304,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 <div class="zoom" id="zoom" hidden><div class="zc" role="dialog" aria-modal="true" aria-label="Sello"><div class="tilt" id="tilt"><div id="zsvg"></div><div class="sheen"></div></div><div class="zt" id="zt"></div><button class="sbtn" id="zx">Cerrar</button></div></div>
 <div class="zoom" id="onb" hidden><div class="zc bm onbz" role="dialog" aria-modal="true" aria-labelledby="onbt"><div class="bmi">🛂</div><h3 id="onbt">Antes de viajar</h3><p>Elige el idioma de tu viaje. Pasarás el <b>control de fronteras</b>: un test de 15 minutos que sella tu <b>visado de entrada</b> con tu nivel y te dice por dónde empezar.</p><div class="onbl" id="onbl"></div><button class="sbtn" id="onbx">Ahora no</button></div></div>
 <div class="zoom" id="bmod" hidden><div class="zc bm" role="dialog" aria-modal="true" aria-labelledby="bmt"><div class="bmi">🛂</div><h3 id="bmt"></h3><p id="bmp"></p><div class="bmb"><a class="rubber" id="bmgo" href="#">HACER EL TEST</a><button class="sbtn" id="bmx">Más tarde</button></div></div></div>
+<div class="uisw" id="uisw" role="group" aria-label="Idioma · Language"><button data-ui="es">ES</button><button data-ui="en">EN</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="photoIn" accept="image/*" class="sr">
 <script>// NativeTongues stamp system — one function draws every stamp as SVG.
@@ -1010,11 +1015,127 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
   root.NTArt = { art, rosette, rng, UVTXT, UVHINT };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>// NativeTongues passport · English interface (applied over the Spanish UI when the visitor's language is not Spanish)
+(function(root){
+const D={
+'🛂 Tienes un control de fronteras pendiente':'🛂 You have a border check pending',
+'Toca la portada para':'Tap the cover to','abrir tu pasaporte':'open your passport',
+'✕ cerrar pasaporte':'✕ close passport','🔦 luz UV':'🔦 UV light','Cerrar':'Close',
+'Antes de viajar':'Before you travel','Elige el idioma de tu viaje. Pasarás el':'Choose the language of your trip. You’ll go through',
+'control de fronteras':'border control',': un test de 15 minutos que sella tu':': a 15-minute test that stamps your',
+'visado de entrada':'entry visa','con tu nivel y te dice por dónde empezar.':'with your level and tells you where to start.',
+'Ahora no':'Not now','HACER EL TEST':'TAKE THE TEST','Más tarde':'Later','Entendido':'Got it',
+'Abrir el pasaporte':'Open the passport','Ilumina el pasaporte con luz ultravioleta':'Shine UV light on the passport',
+'Página anterior':'Previous page','Página siguiente':'Next page','Secciones':'Sections','Sello':'Stamp',
+'La comunidad':'The','ruega a todos los hablantes nativos que dejen hablar al titular de este pasaporte libremente, sin miedo a equivocarse, y que le presten toda la ayuda y la paciencia que necesite.':'community requests all native speakers to let the bearer of this passport speak freely, without fear of mistakes, and to give them all the help and patience they need.',
+'Habla sin miedo':'Speak without fear','Pasaporte · Passport':'Passport',
+'Toca para':'Tap to','poner tu foto':'add your photo',
+'Nombre y apellidos · Name':'Name','País · Country':'Country','Lengua materna · Native':'Native language','Expedición · Issued':'Issued',
+'Ruta de idiomas · Route':'Language route','Firma del titular · Signature':'Holder’s signature',
+'Datos':'Details','Sellar':'Stamp','Especiales':'Specials','Visados':'Visas',
+'Test de nivel · 15 min':'Level test · 15 min','Test próximamente':'Test coming soon',
+'Añadir foto':'Add photo','Tu nombre':'Your name','¿De dónde eres?':'Where are you from?','Tu idioma':'Your language','Tu firma':'Your signature',
+'Aduana · Customs':'Customs','Sella tu pasaporte':'Stamp your passport','Declaración de sello':'Stamp declaration',
+'Código de sello · Stamp code':'Stamp code','SELLAR':'STAMP','Tu Nº de pasaporte':'Your passport No.','Copiar':'Copy',
+'Termina la':'Finish the','Misión':'Mission','de tu STOP en Skool.':'of your STOP on Skool.',
+'Publica tu audio en':'Post your audio in','y escribe tu':'and write your','Nº de pasaporte':'passport No.',
+'Te respondemos con tu':'We reply with your','código de sello':'stamp code',', que solo funciona en tu pasaporte: escríbelo arriba y pulsa SELLAR.':', which only works in your passport: type it above and press STAMP.',
+'Los sellos especiales se ganan con retos: hábitos, comunidad, mundo real, festivales, retos de idioma… y algunos secretos.':'Special stamps are earned with challenges: habits, community, real world, festivals, language challenges… and a few secrets.',
+'Copia de seguridad / cambiar de móvil':'Backup / change phone',
+'Tu pasaporte vive en este navegador. Guarda tu código de respaldo para llevártelo a otro móvil u ordenador.':'Your passport lives in this browser. Save your backup code to take it to another phone or computer.',
+'Copiar mi código de respaldo':'Copy my backup code','Restaurar':'Restore','Pega aquí tu código NTPASS…':'Paste your NTPASS code here…',
+'Itinerario':'Itinerary','Tu ruta de idiomas · Route':'Your language route','Destino':'Destination','Nivel':'Level','Sellos':'Stamps','Estado':'Status',
+'SIN VISADO':'NO VISA','EMBARQUE':'BOARDING','EN VUELO':'IN FLIGHT','LLEGADO':'ARRIVED',
+'Toca un destino para ir a su página.':'Tap a destination to go to its page.','🛂 Control de fronteras':'🛂 Border control',
+'Código de sello':'Stamp code','Palabras encontradas':'Words found',
+'Sin visado de entrada':'No entry visa','Pasa el control de fronteras (15 min): tu nivel queda sellado aquí.':'Go through border control (15 min): your level gets stamped here.',
+'EMPEZAR →':'START →','Nivel completado':'Level complete','¡Nivel completado!':'Level complete!',
+'Hábitos':'Habits','Comunidad':'Community','Mundo real':'Real world','Festivales':'Festivals','Retos de idioma':'Language challenges','Secretos':'Secrets',
+'Raro':'Rare','Épico':'Epic','Legendario':'Legendary','Secreto':'Secret','Se descubre jugando.':'Discovered by playing.',
+'PISTAS SECRETAS':'SECRET CLUES',
+'Mira bien los rincones de las láminas…':'Look closely at the corners of the posters…','Algo falla a propósito en un vídeo':'Something is wrong on purpose in a video',
+'Cuando el sol se esconde de día':'When the sun hides during the day','Se lee igual al revés':'Reads the same backwards','Vuelve dentro de un año':'Come back in a year',
+'Siete veces oro, seguidas':'Seven golds in a row','El directo número 100':'Live session number 100',
+'Visados políglota':'Polyglot visas','Visados de entrada':'Entry visas','Descubre tu nivel':'Find your level','🛂 Hacer el test →':'🛂 Take the test →',
+'Registro de entradas':'Entry log','Aún no hay entradas. Tu primer sello aparecerá aquí.':'No entries yet. Your first stamp will appear here.',
+'Observaciones':'Observations','Observations · Notes':'Notes','Pasaporte Nº':'Passport No.',
+'Tu ruta empieza en tu nivel. Toca para verlo.':'Your route starts at your level. Tap to see it.',
+'Foto del titular':'Holder’s photo','¡Conseguido!':'Earned!','Se gana al terminar todos los STOP del nivel.':'Earned by finishing every STOP of the level.',
+'Sello secreto. Prueba con la luz UV… 🔦':'Secret stamp. Try the UV light… 🔦',
+'Aún sin sellar. Termina la Misión de este STOP en Skool, publica tu audio y te daremos tu código.':'Not stamped yet. Finish this STOP’s Mission on Skool, post your audio and we’ll give you your code.',
+'Falta la entrevista hablada':'Speaking interview pending',
+'Luz UV encendida: busca lo que no se ve a simple vista…':'UV light on: look for what you can’t see with the naked eye…',
+'No se pudo guardar (¿modo privado?). Guarda tu código de respaldo.':'Couldn’t save (private mode?). Save your backup code.',
+'Cópialo del cuadro de abajo.':'Copy it from the box below.','Ese código no es válido. Revisa letras y guiones.':'That code isn’t valid. Check letters and dashes.',
+'Ese código no es válido.':'That code isn’t valid.','Ese sello ya está en tu pasaporte.':'That stamp is already in your passport.',
+'No encontré sellos válidos en ese código.':'No valid stamps found in that code.','Número copiado: pégalo en tu publicación de Skool.':'Number copied: paste it in your Skool post.',
+'Tienes un sello esperando · ábrelo':'You have a stamp waiting · open it','Tienes un visado nuevo · ábrelo':'You have a new visa · open it',
+'Instrucciones · Instructions':'Instructions · Instrucciones'
+};
+const HOW={NIGHT:'Send a Mission between 00:00 and 05:00.',DAWN:'Send a Mission before 7:00.',WEEKEND:'Practise on Saturday and Sunday of the same weekend.',FIRE:'7 days in a row practising (audio or comment).',BLITZ:'3 Missions passed in 24 hours.',THIRTY:'30 days in a row practising.',HUNDRED:'100 days in a row practising.',YEAR:'365 days of membership without ever leaving.',
+HELLO:'Introduce yourself to the community in the language you study.',VOICE:'Your first audio in the community.',LIVE:'Speak at a live event.',HELPER:'Help 5 members with a question or correction.',FRIEND:'Invite a friend and they join.',HOST:'Co-host a live session with the host.',LOST:'Come back after 30 days away.',MENTOR:'Help other members 50 times. You’re the ship’s light.',AMBAS:'5 people join thanks to you.',FOUNDER:'You’re one of the first 100 members. It never comes back.',
+GLOBE:'Speak in a live session with someone from another continent.',JETLAG:'Join a live session from another time zone.',PENPAL:'Exchange 3 audios with a member from another country.',MENU:'Order food in the language at a real place (photo or audio).',REAL:'Use the language with a native speaker in real life and tell us.',CALL:'Phone a real business in the language.',CONTI:'You’ve talked to members from all 5 continents.',BRIDGE:'Interpret live to help another member.',NATIVE:'In a live session, nobody guesses you’re not a native.',
+NEWYEAR:'A New Year audio in the language (31 Dec – 1 Jan).',PUMPKIN:'Tell a scary story in English (31 Oct).',MUSIQUE:'Sing or recommend a song in French (21 Jun).',MUERTOS:'Present your ofrenda or a memory in Spanish (1–2 Nov).',SANTJORDI:'Recommend a book in Catalan (23 Apr).',BLINI:'Share your recipe in Russian (Maslenitsa week).',VYSHY:'Talk in Ukrainian about your garment or tradition (May).',
+IDIOM:'Use an idiom of the language correctly in an audio.',FALSE:'Spot 5 false friends and explain them.',SONG:'Sing part of a song in the language.',STORY:'Tell a 2-minute story without stopping.',TWIST:'Record the tongue twister of the month without a slip.',OCTO:'One audio mixing 3 languages.',ACCENT:'Imitate 3 different accents of the same language.',JOKE:'Tell a joke in the language and someone laughs live.',DREAM:'Tell (in the language) a dream you had in that language.',RAPID:'Say 60 words of the language in 60 seconds.',POET:'Write and recite your own poem or rap.',UNI:'Every stamp of a level with 10/10.',BOSS:'Beat the host at the live quiz.',
+WORM:'Find the secret word hidden in a poster.',GHOST:'Join a live session at exactly 3:33.',ERROR:'Find the error hidden on purpose in a video.',ECLIPSE:'Practise on the day of an eclipse.',MIRROR:'Say a long palindrome in an audio.',CAPSULE:'After one year, listen to your first audio and record another.',LUCKY:'7 gold stamps in a row.',COMET:'Join the community’s 100th live session.'};
+const tc=s=>s.toLowerCase().replace(/(^|[\s-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/^60 In 60$/,'60 in 60').replace(/Of The/,'of the').replace(/ De La /,' de la ');
+const LN={inglés:'English',francés:'French',español:'Spanish',ruso:'Russian',catalán:'Catalan',ucraniano:'Ukrainian'};
+const R=[
+[/^(.*) · Toca el dibujo y escucha las palabras 🔊$/,'$1 · Tap the drawing and hear the words 🔊'],
+[/^Palabras encontradas · (.*)$/,'Words found · $1'],
+[/^(.*) · (\d+) de (\d+) sellos$/,'$1 · $2 of $3 stamps'],
+[/^Sellos especiales · (\d+) de (\d+)$/,'Special stamps · $1 of $2'],
+[/^Especiales: (.*) · Visados políglota: (.*)$/,'Specials: $1 · Polyglot visas: $2'],
+[/^Completa A1–A2 en varios idiomas · (.*)$/,'Complete A1–A2 in several languages · $1'],
+[/^Test de nivel · Border check · (.*)$/,'Level test · Border check · $1'],
+[/^Entries · (\d+) sellos$/,'Entries · $1 stamps'],
+[/^(.*) · test de nivel \(MCER\) · 15–20 min · gana tu visado de entrada$/,'$1 · level test (CEFR) · 15–20 min · earn your entry visa'],
+[/^Expedido el (\S+)\. Este número es solo tuyo: tus códigos de sello funcionan únicamente en este pasaporte\.$/,'Issued on $1. This number is yours alone: your stamp codes only work in this passport.'],
+[/^Pasaporte Nº (.*)$/,'Passport No. $1'],
+[/^Tipo P · Código NTG · Nº (.*)$/,'Type P · Code NTG · No. $1'],
+[/^Control de fronteras · (.*)$/,'Border control · $1'],
+[/^Visado de entrada · (.*)$/,'Entry visa · $1'],
+[/^(.*) · Nivel completado$/,'$1 · Level complete'],
+[/^Visado políglota (.*)$/,'Polyglot visa $1'],
+[/^Completa A1–A2 en (\d+) idiomas\.$/,'Complete A1–A2 in $1 languages.'],
+[/^Nivel (.*) \(MCER \/ CEFR\) · test de nivel(.*)$/,'Level $1 (CEFR) · level test$2'],
+[/^(.*) · (.*) provisional$/,'$1 · $2 provisional'],
+[/^¡Conseguido! · (.*)$/,'Earned! · $1'],
+[/^(Raro|Épico|Legendario|Secreto) · (.*)$/,(m,a,b)=>({Raro:'Rare','Épico':'Epic',Legendario:'Legendary',Secreto:'Secret'}[a])+' · '+(D[b]||b)],
+[/^ · sellado el (.*)$/,' · stamped on $1'],
+[/^Nota: $/,'Score: '],
+[/^¡Visado de entrada! (.*)$/,'Entry visa! $1'],
+[/^¡Sello de ORO! (.*)$/,'GOLD stamp! $1'],
+[/^(.*)¡Nuevo visado políglota (.*)!$/,'$1New polyglot visa $2!'],
+[/^Tu número es (.*)$/,'Your number is $1'],
+[/^Antes de empezar tu ruta de$/,'Before starting your'],
+[/^, pasa el test de nivel \(15–20 min\)\. Al terminar, tu$/,' route, take the level test (15–20 min). When you finish, your'],
+[/^se sella solo en tu pasaporte y tu ruta empieza en tu nivel\.$/,'is stamped in your passport automatically and your route starts at your level.'],
+[/^El test de nivel de$/,'The level test for'],[/^llega pronto\. Mientras tanto empiezas en$/,'is coming soon. Meanwhile you start at'],
+[/^\. Cuando abra, te avisaremos para que consigas tu visado\.$/,'. When it opens, we’ll let you know so you can get your visa.'],
+[/^Este código no es de tu pasaporte \(Nº (.*)\)\. Cada código funciona solo en el pasaporte para el que se hizo: revísalo o pídelo de nuevo con tu número\.$/,'This code isn’t for your passport (No. $1). Each code only works in the passport it was made for: check it or ask again with your number.'],
+[/^Restaurados (\d+) sellos en el pasaporte Nº (.*)\.$/,'Restored $1 stamps in passport No. $2.'],
+[/^Tu pasaporte pasará a ser el Nº (.*)\. Los (\d+) sellos del pasaporte actual \(Nº (.*)\) se quitarán\. ¿Seguir\?$/,'Your passport will become No. $1. The $2 stamps of the current passport (No. $3) will be removed. Continue?'],
+];
+function tr(s){if(!s)return null;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2].replace(/\s+/g,' ');if(!k)return null;
+ let o=D[k];if(o==null)for(const [re,to] of R){if(re.test(k)){o=k.replace(re,to);break}}
+ return o==null||o===k?null:m[1]+o+m[3]}
+function boot(S){if(S&&S.SPECIALS)S.SPECIALS.forEach(x=>{D[x.es]=tc(x.en);if(HOW[x.id])D[x.how]=HOW[x.id]})}
+function walk(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('script,style,svg'))return;const t=tr(n.nodeValue);if(t!=null)n.nodeValue=t;return}
+ if(n.nodeType!==1||n.closest('svg')&&n.tagName!=='svg')return;
+ for(const a of ['placeholder','aria-label','title','alt']){const v=n.getAttribute&&n.getAttribute(a);if(v){const t=tr(v);if(t!=null)n.setAttribute(a,t)}}
+ if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='svg')return;for(const c of n.childNodes)walk(c)}
+root.NTI18N={tr,boot,start(S){boot(S);document.documentElement.lang='en';walk(document.body);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk);if(m.type==='attributes')walk(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']});
+ const c=window.confirm.bind(window),a=window.alert.bind(window),p=window.prompt.bind(window);window.confirm=x=>c(tr(String(x))||x);window.alert=x=>a(tr(String(x))||x);window.prompt=(x,d)=>p(tr(String(x))||x,d)}};
+})(window);
+</script>
 <script>
 (function(){
 const S=window.NTStamps,L=S.LANGS,CODES=Object.keys(L);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UI=(()=>{try{return localStorage.getItem('nt-ui')}catch(e){return null}})()||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en');
 const KEY='nt-passport',TESTS=['EN','ES','FR','RU','UK','CA'];
 let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.codes))me=Object.assign(me,s)}catch(e){}
@@ -1104,7 +1225,7 @@ function routePage(){const E=earned();return `<div class="pin"><div class="ph"><
  return `<tr data-goto="L-${c}"><td style="color:${L[c].ink}">${c} · ${esc(L[c].name)}</td><td>${S.LEVELS[lv]}</td><td><span class="bar"><i style="width:${Math.round(g/n*100)}%;background:${L[c].ink}"></i></span> ${g}/${n}</td><td>${st}</td></tr>`}).join('')}</tbody></table>
  <p class="sub" style="margin-top:14px">Especiales: ${Object.keys(E.sp).length}/${S.SPECIALS.length} · Visados políglota: ${Math.max(0,E.ndone-1)}/5</p>
  <p class="sub">Toca un destino para ir a su página.</p>
- <a class="bcheck" href="border.html?lang=EN"><b>🛂 Control de fronteras</b><span>Test de nivel de inglés (MCER) · 15–20 min · gana tu visado de entrada</span></a></div>`}
+ ${(()=>{const bc=me.route.find(c=>TESTS.includes(c)&&!E.vi[c])||me.route.find(c=>TESTS.includes(c))||'EN';return `<a class="bcheck" href="border.html?lang=${bc}"><b>🛂 Control de fronteras</b><span>${esc(L[bc].name)} · test de nivel (MCER) · 15–20 min · gana tu visado de entrada</span></a>`})()}</div>`}
 function vstrip(c,E){if(!TESTS.includes(c))return '';const v=E.vi[c];
  if(v)return `<div class="vstrip ok" data-z="vi:${c}"><div class="vs">${S.visa(c,v.visa,150,{no:me.no,date:me.log[v.code]||''})}</div><div><b>Visado de entrada · ${S.vName(v.visa)}</b><span>Tu ruta empieza en tu nivel. Toca para verlo.</span></div></div>`;
  return `<a class="vstrip no" href="border.html?lang=${c}"><span class="vsi">🛂</span><div><b>Sin visado de entrada</b><span>Pasa el control de fronteras (15 min): tu nivel queda sellado aquí.</span></div><span class="vgo">EMPEZAR →</span></a>`}
@@ -1245,6 +1366,8 @@ function pending(){if(newVisa())return;if(!/sello=/.test(location.hash)&&onboard
 if(me.newVisa&&!/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un visado nuevo · ábrelo</div>');
 if(!me.newVisa&&!/sello=/.test(location.hash)&&pendingBorder())$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div class="pbh">🛂 Tienes un control de fronteras pendiente</div>');
 if(/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un sello esperando · ábrelo</div>');
+document.querySelectorAll('#uisw [data-ui]').forEach(b=>{b.classList.toggle('on',b.dataset.ui===UI);b.onclick=()=>{try{localStorage.setItem('nt-ui',b.dataset.ui)}catch(e){}location.reload()}});
+if(UI==='en'&&window.NTI18N)NTI18N.start(S);
 })();
 </script>
 </body>

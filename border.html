@@ -89,6 +89,9 @@ p{line-height:1.55}
 .inp:focus{outline:2px solid var(--green);border-color:var(--green)}
 @media(max-width:560px){.slip{grid-template-columns:1fr;justify-items:center}.bars{width:100%}.bars div{grid-template-columns:96px 1fr 40px}.steps span{font-size:8.5px;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.uisw{margin-top:18px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;opacity:.85}
+.uisw button{font:inherit;padding:5px 12px;border:1px solid currentColor;background:transparent;border-radius:999px;cursor:pointer;color:inherit}
+.uisw button.on{background:#0f3d3e;color:#f4e9c8;border-color:#0f3d3e}
 </style>
 </head>
 <body>
@@ -1730,7 +1733,7 @@ speak:{1:'Presenta’t: el teu nom, d’on ets, a què et dediques i per què ap
 </script>
 <script>
 (function(){
-const S=window.NTStamps,BK=window.NTBanks||{},QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||'EN').toUpperCase(),B=BK[LANG],HAS=!!B,UI=LANG==='ES'?'en':'es',U=window.NTUI[UI],CAL=((location.search.match(/[?&]cal=(A1|A2|B1|B2|C1|C2|NATIVO)/i)||[])[1]||'').toUpperCase(),$=id=>document.getElementById(id),V=$('v');
+const S=window.NTStamps,BK=window.NTBanks||{},QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||'EN').toUpperCase(),B=BK[LANG],HAS=!!B,UIP=(()=>{try{return localStorage.getItem('nt-ui')}catch(e){return null}})()||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en'),UI=LANG==='ES'?'en':UIP,U=window.NTUI[UI],CAL=((location.search.match(/[?&]cal=(A1|A2|B1|B2|C1|C2|NATIVO)/i)||[])[1]||'').toUpperCase(),$=id=>document.getElementById(id),V=$('v');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'],LN=S.LANGS[LANG].name,TR=x=>x&&typeof x==='object'?x[UI]:x,IN=(B&&TR(B.inName))||LN;
 document.documentElement.lang=UI;
@@ -1767,8 +1770,9 @@ function intro(){step(-1);const prev=(me.placement||{})[LANG];
  <p class="sub">${U.honest}</p>
  <div class="myno"><span class="lbl">${U.passNo}</span><b>${esc(me.no)}</b></div>${fresh?`<p class="sub">${U.newPass}</p>`:''}
  ${prev?`<div class="card"><h3>${U.last}</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">${U.see}</button><br><span class="sub">${U.retake}</span></div>`:''}
- <button class="go" id="start">${U.start}</button>`;
- $('start').onclick=self;if(prev)$('seeprev').onclick=()=>result(prev,true)}
+ <button class="go" id="start">${U.start}</button>
+ ${LANG==='ES'?'':`<div class="uisw"><span>Instrucciones · Instructions</span>${['es','en'].map(k=>`<button data-ui="${k}" class="${k===UI?'on':''}">${k==='es'?'Español':'English'}</button>`).join('')}</div>`}`;
+ $('start').onclick=self;V.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('nt-ui',b.dataset.ui)}catch(e){}location.reload()});if(prev)$('seeprev').onclick=()=>result(prev,true)}
 
 // ---------- 1 · self-check ----------
 let selfN=1;
@@ -1810,7 +1814,7 @@ function next(){if(window.speechSynthesis)speechSynthesis.cancel();T.i++;if(T.i<
  const lv=T.lv;if(!T.isX&&T.score===3&&T.q.length===5)return extra();
  const got=T.isX?T.prev+T.score:T.score,of=T.isX?5+T.q.length:T.q.length,pass=got/of>=.6;T.res[lv]=pass;T.path.push([lv,got,of]);let place=null;
  if(pass){if(lv===5)place=5;else if(T.res[lv+1]===false)place=lv;else T.lv=lv+1}
- else{if(lv===1)place=0;else if(T.res[lv-1]===true)place=lv-1;else T.lv=lv-1}
+ else{if(lv===1){if(T.path.length===1)T.lv=1;else place=0}else if(T.res[lv-1]===true)place=lv-1;else T.lv=lv-1}
  if(place===null&&T.path.length>=5)place=Math.max(0,...Object.keys(T.res).filter(k=>T.res[k]).map(Number));
  if(place!==null)return finish(place);
  V.innerHTML=`<h2>${U.nextDesk}</h2><p class="sub">${U.papers}</p>`;setTimeout(block,900)}
