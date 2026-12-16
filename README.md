@@ -8,5 +8,5 @@ Cada miembro tiene su propio pasaporte. Se crea en su navegador la primera vez q
 
 
 ## Border check · test de nivel
-`border.html`: test de inglés adaptativo alineado con el MCER (CEFR). Se abre al elegir un idioma en el pasaporte; al terminar, el visado de entrada se sella automáticamente.
+`border.html`: test adaptativo (inglés `?lang=EN`, español `?lang=ES`) alineado con el MCER (CEFR). Se abre al elegir un idioma en el pasaporte; al terminar, el visado de entrada se sella automáticamente.
 Enlace: https://andreyskool.github.io/Passport/border.html

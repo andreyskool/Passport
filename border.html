@@ -93,10 +93,10 @@ p{line-height:1.55}
 </head>
 <body>
 <main id="wrap">
- <header class="sign"><h1>CONTROL DE FRONTERAS<small id="sgl">BORDER CHECK · ENGLISH · NATIVETONGUES</small></h1><div class="lamp" aria-hidden="true"><i id="l1"></i><i id="l2"></i><i id="l3"></i></div></header>
+ <header class="sign"><h1><span id="h1t">CONTROL DE FRONTERAS</span><small id="sgl">BORDER CHECK · ENGLISH · NATIVETONGUES</small></h1><div class="lamp" aria-hidden="true"><i id="l1"></i><i id="l2"></i><i id="l3"></i></div></header>
  <div class="steps" id="steps"><span>1 · Autoevaluación</span><span>2 · Ventanilla</span><span>3 · Visado</span><span>4 · Habla (opcional)</span></div>
  <section class="desk"><div class="in" id="v" aria-live="polite"></div></section>
- <p class="foot">Test de colocación alineado con el Marco Común Europeo (MCER / CEFR), con preguntas originales de NativeTongues. Orienta tu nivel y tu ruta; no es un certificado oficial.<br><a href="./">← Volver a mi pasaporte</a></p>
+ <p class="foot" id="foot">Test de colocación alineado con el Marco Común Europeo (MCER / CEFR), con preguntas originales de NativeTongues. Orienta tu nivel y tu ruta; no es un certificado oficial.<br><a href="./">← Volver a mi pasaporte</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>// NativeTongues stamp system — one function draws every stamp as SVG.
@@ -681,9 +681,56 @@ p{line-height:1.55}
   root.NTStamps = { mini, COLS, LANGS, LEVELS, ICONS: Object.keys(ICONS), stamp, polyglot, POLY, SPECIALS, RAR, special, visa, VLV, vName, makeCode, readCode };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>
+window.NTUI={
+es:{title:'Control de fronteras · Border check · NativeTongues',h1:'CONTROL DE FRONTERAS',stepL:['1 · Autoevaluación','2 · Ventanilla','3 · Visado','4 · Habla (opcional)'],
+ foot:'Test de colocación alineado con el Marco Común Europeo (MCER / CEFR), con preguntas originales de NativeTongues. Orienta tu nivel y tu ruta; no es un certificado oficial.<br><a href="./">← Volver a mi pasaporte</a>',
+ nosave:'No se pudo guardar el resultado (¿modo privado?). Haz una captura de pantalla.',welcome:'Bienvenido a la frontera',mins:'test de nivel · 15–20 minutos',
+ introP:c=>`Antes de entrar en el país del ${c}, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte y te abrimos tu nivel en la comunidad.`,
+ steps4:['<b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.','<b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.','<b>Visado</b> · tu nivel y tu ruta recomendada, sellados al instante en tu pasaporte.','<b>Habla</b> (opcional) · grabas 1–2 minutos y un nativo te da feedback.'],
+ honest:'Sin diccionario ni traductor: si no sabes una respuesta, elige la que te parezca. Así el resultado te sirve de verdad. Necesitas sonido para la parte de escucha 🔊.',
+ passNo:'Pasaporte Nº',newPass:'Te hemos creado un pasaporte nuevo con este número. Ábrelo cuando quieras desde «Volver a mi pasaporte».',last:'Tu último resultado',see:'ver',retake:'Si lo repites, tu visado se actualiza con el nuevo resultado.',start:'EMPEZAR',
+ selfT:'Autoevaluación',selfS:l=>`¿Qué frase te describe mejor en ${l}?`,moment:'Un momento…',moreQ:'El agente quiere comprobar un par de cosas más.',
+ kUse:'Gramática y vocabulario',kRead:'Lectura · Reading',kListen:'Escucha · Listening',bRead:'Lectura',bListen:'Escucha',qn:(n,b)=>`Pregunta ${n} · ventanilla ${b}`,
+ listenA:'Escuchar el audio',listen2:'Escucha el audio · puedes oírlo 2 veces',noSound:'¿No se oye nada? Ver el texto',noAudio:'Tu navegador no reproduce audio aquí.',heard2:'Ya lo has escuchado 2 veces.',once:'Puedes escucharlo una vez más',lastPlay:'Última escucha',
+ nextDesk:'Siguiente ventanilla',papers:'Un momento… el agente revisa tus papeles.',lastDesk:'Última ventanilla',visaReady:'Tu visado está listo',
+ whoP:'¿Cómo te llamas en <b>Skool</b>? Enviaremos tu resultado al equipo de NativeTongues para <b>abrirte tu nivel</b> en la comunidad, sin que tengas que escribir a nadie.',
+ skLabel:'Tu nombre en Skool',skPh:'Nombre y apellido, como aparece en Skool',seeVisa:'VER MI VISADO',sent:'Se envía: tu nombre en Skool, tu Nº de pasaporte, el idioma, tu nivel y tus aciertos. Nada más.',skErr:'Escribe tu nombre tal como aparece en Skool.',
+ granted:'¡Visado concedido!',lvCefr:'NIVEL · CEFR',means:'Qué significa',yourRoute:'Tu ruta recomendada',stampedP:l=>`Tu visado ya está sellado en la página <b>Visados de entrada</b> de tu pasaporte, y tu ruta de ${l} empieza en este nivel.`,
+ seePass:'VER MI PASAPORTE',speakBtn:'🎙 Habla con un nativo (opcional)',again:'Repetir el test',stampedT:'Visado sellado en tu pasaporte Nº ',
+ speakT:'Habla con un nativo',speakS:l=>`Opcional · speaking · 60–90 segundos · tu nivel ${l}`,speakP:'Tu visado ya está sellado. Si quieres, graba tu respuesta: un nativo te dará feedback y, si tu nivel al hablar es distinto, te actualizará el visado.',
+ rec:'GRABAR',stop:'PARAR',redo:'REPETIR',dl:'⬇ Descargar mi audio',copy:'Copiar texto para Skool',toPass:'Ir a mi pasaporte',level:'Nivel',question:'Pregunta',copied:'Copiado: pégalo junto a tu audio en Skool.',
+ speakSteps:(L,no,lv)=>['Graba aquí (o envía una nota de voz desde Skool).',`Publícala en <b>Wins &amp; Passport</b> con el título <b>Border check · ${L}</b>, tu <b>Nº ${no}</b> y tu nivel <b>${lv}</b>.`,'Un nativo la escucha y te responde con feedback (y un código nuevo si ajusta tu nivel).'],
+ noMic:'No pude usar el micrófono. Permite el acceso o graba una nota de voz directamente en Skool.',noRec:'Tu navegador no graba audio aquí. Graba una nota de voz en Skool.',
+ soon:'próximamente',soonP:'El test de nivel de este idioma está en preparación. Mientras tanto, tu ruta empieza en <b>A1–A2</b>: puedes ir sellando tus STOPs desde ya.<br><span class="sub">Cuando abra el test, podrás hacerlo y tu visado se sellará solo.</span>',back:'VOLVER A MI PASAPORTE',
+ can:{0:'Estás empezando: el viaje empieza aquí, y es el mejor momento.',1:'Entiendes y usas frases muy básicas: presentarte, pedir algo, preguntar dónde está algo.',2:'Te defiendes en situaciones cotidianas: hablar de tu día, del pasado y de tus planes con frases sencillas.',3:'Te manejas viajando y puedes contar experiencias y dar tu opinión con razones simples.',4:'Hablas con soltura de muchos temas, defiendes un punto de vista y entiendes ideas complejas.',5:'Usas el idioma de forma flexible y precisa, también en contextos académicos o profesionales.'},
+ route:{0:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Ve paso a paso: cada STOP es un sello.',1:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Los primeros STOPs te irán rápido: aprovéchalos para ganar seguridad al hablar.',2:'Ruta <b>A1–A2</b>: repasa rápido los STOPs 0–4 y céntrate desde el <b>STOP 5</b>. Después, B1–B2.',3:'Ruta <b>B1–B2</b> y eventos en vivo de nivel intermedio. Si quieres sellos rápidos, la misión final de A1–A2 te sirve de repaso.',4:'Ruta <b>B1–B2</b> (parte alta) y eventos de conversación con nativos.',5:'Eventos de conversación avanzada <b>C1–C2</b>: debates, temas de actualidad y matices con nativos.'}},
+en:{title:'Border check · NativeTongues',h1:'BORDER CONTROL',stepL:['1 · Self-check','2 · Desk','3 · Visa','4 · Speaking (optional)'],
+ foot:'Placement test aligned with the Common European Framework (CEFR), with original NativeTongues questions. It guides your level and route; it is not an official certificate.<br><a href="./">← Back to my passport</a>',
+ nosave:'Your result could not be saved (private mode?). Take a screenshot.',welcome:'Welcome to the border',mins:'level test · 15–20 minutes',
+ introP:c=>`Before entering ${c}, stop at our desk. We’ll tell you <b>your level</b> (A1–C1, CEFR) and <b>where to start</b>. When you finish, your <b>entry visa</b> is stamped in your passport automatically and we unlock your level in the community.`,
+ steps4:['<b>Self-check</b> · 30 seconds: tell us how you see yourself.','<b>Desk</b> · ~25 grammar, vocabulary, reading and listening questions. They adapt to you: get them right and the level goes up.','<b>Visa</b> · your level and recommended route, stamped in your passport instantly.','<b>Speaking</b> (optional) · record 1–2 minutes and a native speaker gives you feedback.'],
+ honest:'No dictionary or translator: if you don’t know an answer, pick the one that seems right. That way the result is really useful. You need sound for the listening part 🔊.',
+ passNo:'Passport No.',newPass:'We’ve created a new passport for you with this number. Open it anytime from “Back to my passport”.',last:'Your last result',see:'view',retake:'If you retake it, your visa is updated with the new result.',start:'START',
+ selfT:'Self-check',selfS:l=>`Which sentence describes your ${l} best?`,moment:'One moment…',moreQ:'The officer wants to check a couple more things.',
+ kUse:'Grammar & vocabulary',kRead:'Reading',kListen:'Listening',bRead:'Reading',bListen:'Listening',qn:(n,b)=>`Question ${n} · desk ${b}`,
+ listenA:'Play the audio',listen2:'Listen to the audio · you can play it twice',noSound:'Can’t hear anything? Show the text',noAudio:'Your browser can’t play audio here.',heard2:'You’ve played it twice.',once:'You can play it once more',lastPlay:'Last play',
+ nextDesk:'Next desk',papers:'One moment… the officer is checking your papers.',lastDesk:'Last desk',visaReady:'Your visa is ready',
+ whoP:'What’s your name on <b>Skool</b>? We’ll send your result to the NativeTongues team so they can <b>unlock your level</b> in the community, without you having to message anyone.',
+ skLabel:'Your name on Skool',skPh:'First and last name, as shown on Skool',seeVisa:'SEE MY VISA',sent:'We send: your Skool name, passport number, language, level and score. Nothing else.',skErr:'Type your name exactly as it appears on Skool.',
+ granted:'Visa granted!',lvCefr:'LEVEL · CEFR',means:'What it means',yourRoute:'Your recommended route',stampedP:l=>`Your visa is already stamped on the <b>Entry visas</b> page of your passport, and your ${l} route starts at this level.`,
+ seePass:'SEE MY PASSPORT',speakBtn:'🎙 Talk to a native speaker (optional)',again:'Retake the test',stampedT:'Visa stamped in your passport No. ',
+ speakT:'Talk to a native speaker',speakS:l=>`Optional · speaking · 60–90 seconds · your level ${l}`,speakP:'Your visa is already stamped. If you like, record your answer: a native speaker will give you feedback and, if your speaking level is different, update your visa.',
+ rec:'RECORD',stop:'STOP',redo:'AGAIN',dl:'⬇ Download my audio',copy:'Copy text for Skool',toPass:'Go to my passport',level:'Level',question:'Question',copied:'Copied: paste it with your audio on Skool.',
+ speakSteps:(L,no,lv)=>['Record here (or send a voice note from Skool).',`Post it in <b>Wins &amp; Passport</b> titled <b>Border check · ${L}</b>, with your <b>No. ${no}</b> and your level <b>${lv}</b>.`,'A native speaker listens and replies with feedback (and a new code if your level changes).'],
+ noMic:'Couldn’t use the microphone. Allow access or record a voice note directly on Skool.',noRec:'Your browser can’t record audio here. Record a voice note on Skool.',
+ soon:'coming soon',soonP:'The level test for this language is in preparation. Meanwhile, your route starts at <b>A1–A2</b>.',back:'BACK TO MY PASSPORT',
+ can:{0:'You’re just starting: the journey begins here, and it’s the best moment.',1:'You understand and use very basic phrases: introducing yourself, ordering, asking where things are.',2:'You get by in everyday situations: talking about your day, the past and your plans in simple sentences.',3:'You can handle travel, tell stories about your experiences and give opinions with simple reasons.',4:'You speak fluently on many topics, argue a point of view and understand complex ideas.',5:'You use the language flexibly and precisely, including in academic or professional settings.'},
+ route:{0:'<b>A1–A2</b> route from <b>STOP 0</b>. Step by step: every STOP is a stamp.',1:'<b>A1–A2</b> route from <b>STOP 0</b>. The first STOPs will go fast: use them to gain confidence speaking.',2:'<b>A1–A2</b> route: review STOPs 0–4 quickly and focus from <b>STOP 5</b>. Then B1–B2.',3:'<b>B1–B2</b> route and live intermediate events. For quick stamps, the A1–A2 final mission is a good review.',4:'<b>B1–B2</b> route (upper part) and conversation events with native speakers.',5:'Advanced <b>C1–C2</b> conversation events: debates, current affairs and nuance with native speakers.'}}};
+</script>
 <script>// NativeTongues · Border check · English item bank (original items, CEFR-aligned A1–C1)
 // lv: 1=A1 2=A2 3=B1 4=B2 5=C1 · sk: use (grammar/vocabulary) | read | listen · option 0 is the key (shuffled on screen)
-window.NTBank={lang:'EN',voice:'en-GB',items:[
+(window.NTBanks=window.NTBanks||{}).EN={lang:'EN',inName:'inglés',country:'inglés',voice:'en-GB',voices:['en-GB'],items:[
 // ---------- A1 ----------
 {lv:1,sk:'use',q:'Hi, I ___ Anna. I’m from Spain.',o:['am','is','are','be']},
 {lv:1,sk:'use',q:'This is my brother. ___ name is Tom.',o:['His','Her','He','Him']},
@@ -852,16 +899,184 @@ speak:{1:'Introduce yourself: your name, where you’re from, what you do, and w
 4:'Some people say you can only really learn a language by living abroad. Do you agree? Give reasons and examples.',
 5:'How might AI change the way people learn languages in the next ten years? Weigh up the benefits and the risks.'}
 };
+
+// NativeTongues · Border check · Spanish item bank (original items, CEFR / PCIC-aligned A1–C1, neutral Spanish)
+// lv: 1=A1 2=A2 3=B1 4=B2 5=C1 · sk: use | read | listen · option 0 is the key (shuffled on screen)
+(window.NTBanks=window.NTBanks||{}).ES={lang:'ES',inName:'Spanish',country:'the Spanish-speaking world',voice:'es-ES',voices:['es-MX','es-US','es-419','es-ES'],items:[
+// ---------- A1 ----------
+{lv:1,sk:'use',q:'Yo ___ estudiante.',o:['soy','estoy','es','tengo']},
+{lv:1,sk:'use',q:'Mi casa ___ cerca del parque.',o:['está','es','hay','tiene']},
+{lv:1,sk:'use',q:'En mi calle ___ dos cafeterías.',o:['hay','están','son','tiene']},
+{lv:1,sk:'use',q:'¿Cómo te ___? — Me llamo Ana.',o:['llamas','llamo','llama','llaman']},
+{lv:1,sk:'use',q:'A mí me ___ el café.',o:['gusta','gustan','gusto','gustas']},
+{lv:1,sk:'use',q:'A Pedro le ___ los perros.',o:['gustan','gusta','gustas','gusto']},
+{lv:1,sk:'use',q:'Las chicas son muy ___.',o:['simpáticas','simpáticos','simpática','simpático']},
+{lv:1,sk:'use',q:'¿___ hora es? — Son las tres.',o:['Qué','Cuál','Cuánta','Cómo']},
+{lv:1,sk:'use',q:'¿___ vives? — En Lima.',o:['Dónde','Cuándo','Qué','Quién']},
+{lv:1,sk:'use',q:'Nosotros ___ en un restaurante los sábados.',o:['comemos','comen','como','comes']},
+{lv:1,sk:'use',q:'Ella ___ español y francés.',o:['habla','hablas','hablo','hablan']},
+{lv:1,sk:'use',q:'¿___ años tienes? — Veinte.',o:['Cuántos','Cuántas','Qué','Cuál']},
+{lv:1,sk:'use',q:'Mañana ___ a la playa con mis amigos.',o:['voy','soy','estoy','hago']},
+{lv:1,sk:'use',q:'Este es ___ libro: lo compré yo ayer.',o:['mi','mío','me','yo']},
+{lv:1,sk:'use',q:'¿Tienes ___ bolígrafo?',o:['un','una','unos','uno']},
+{lv:1,sk:'use',q:'Yo, por la mañana, ___ café con leche.',o:['tomo','tomas','toma','tomamos']},
+{lv:1,sk:'use',q:'La tienda abre ___ las nueve.',o:['a','en','de','por']},
+{lv:1,sk:'use',q:'Hace frío. ¿Puedes cerrar la ___?',o:['ventana','comida','playa','calle']},
+{lv:1,sk:'read',t:'AVISO\nDesayuno: de 7:00 a 10:00 en el comedor.\nToallas: 2 € en recepción.',q:'¿Dónde puedes comprar una toalla?',o:['En recepción','En el comedor','En la habitación','En la tienda']},
+{lv:1,sk:'read',t:'¡Hola, Sara! Estoy en el café al lado del mercado. Llevo una chaqueta roja. ¡Nos vemos a las cinco! — Lucía',q:'¿Dónde está Lucía?',o:['En un café cerca del mercado','En el mercado','En su casa','En la estación']},
+{lv:1,sk:'read',t:'CERRADO LOS DOMINGOS\nAbierto de lunes a sábado, de 9:00 a 18:00.',q:'¿Puedes ir el domingo a las 10:00?',o:['No','Sí','Solo por la mañana','Solo por la tarde']},
+{lv:1,sk:'read',t:'MENÚ\nSopa 4 € · Sándwich 6 € · Ensalada 5 € · Bebidas 2 €',q:'¿Cuánto cuestan un sándwich y una bebida?',o:['8 €','6 €','10 €','7 €']},
+{lv:1,sk:'read',t:'Nombre: Laura Gómez\nEdad: 31 años\nProfesión: enfermera\nCiudad: Valencia\nLe gusta: la música y cocinar',q:'¿En qué trabaja Laura?',o:['Es enfermera','Es cocinera','Es música','Es estudiante']},
+{lv:1,sk:'read',t:'Perdón, llego tarde. El autobús va muy lento. Ahora estoy en la estación. ¡Diez minutos! — Ben',q:'¿Por qué llega tarde Ben?',o:['Por el autobús','Porque está enfermo','Porque está en el trabajo','Por la lluvia']},
+{lv:1,sk:'listen',t:'Hola, me llamo David. Tengo veinticinco años y soy profesor.',q:'¿Cuál es la profesión de David?',o:['Profesor','Médico','Estudiante','Camarero']},
+{lv:1,sk:'listen',t:'Perdone, ¿dónde está la estación de autobuses? — Siga todo recto y gire a la izquierda. Está al lado del banco.',q:'¿Dónde está la estación?',o:['Al lado del banco','Al lado del parque','Enfrente del banco','Detrás del banco']},
+{lv:1,sk:'listen',t:'Son dos cafés y un agua mineral. Ocho euros con cincuenta, por favor.',q:'¿Cuánto es?',o:['8,50 €','2,50 €','18,50 €','8,15 €']},
+{lv:1,sk:'listen',t:'Mi cumpleaños es el catorce de mayo.',q:'¿Cuándo es el cumpleaños?',o:['El 14 de mayo','El 4 de mayo','El 14 de marzo','El 24 de mayo']},
+{lv:1,sk:'listen',t:'La tienda abre a las nueve y cierra a las cinco y media.',q:'¿A qué hora cierra la tienda?',o:['A las 5:30','A las 9:00','A las 5:00','A las 9:30']},
+{lv:1,sk:'listen',t:'Tengo un hermano y dos hermanas. Mi hermano es médico.',q:'¿Cuántas hermanas tiene?',o:['Dos','Una','Tres','Ninguna']},
+// ---------- A2 ----------
+{lv:2,sk:'use',q:'Ayer ___ al cine con mis amigos.',o:['fui','iba','voy','iré']},
+{lv:2,sk:'use',q:'Cuando era niño, normalmente ___ al fútbol los domingos.',o:['jugaba','jugué','juego','jugaré']},
+{lv:2,sk:'use',q:'Mientras yo ___, sonó el teléfono.',o:['cocinaba','cociné','cocino','cocinaré']},
+{lv:2,sk:'use',q:'El próximo verano ___ visitar a mis abuelos.',o:['vamos a','vamos','iremos a','vamos de']},
+{lv:2,sk:'use',q:'Mi hermano es ___ alto que yo.',o:['más','tan','muy','mucho']},
+{lv:2,sk:'use',q:'Este restaurante es ___ caro como el otro.',o:['tan','más','tanto','muy']},
+{lv:2,sk:'use',q:'¿Qué estás ___? — Estoy leyendo un libro.',o:['haciendo','hacer','hecho','hace']},
+{lv:2,sk:'use',q:'¿Has visto mis llaves? — No, no ___ he visto.',o:['las','los','les','la']},
+{lv:2,sk:'use',q:'Es el cumpleaños de María. ___ voy a regalar un libro.',o:['Le','La','Lo','Les']},
+{lv:2,sk:'use',q:'Este regalo es ___ ti.',o:['para','por','de','a']},
+{lv:2,sk:'use',q:'Hoy hace ___ calor.',o:['mucho','muy','mucha','muchos']},
+{lv:2,sk:'use',q:'Mi madre es ___ simpática.',o:['muy','mucho','mucha','más mucho']},
+{lv:2,sk:'use',q:'(Tú) ___ la puerta, por favor.',o:['Cierra','Cierras','Cerrar','Cerrado']},
+{lv:2,sk:'use',q:'Llevo dos años ___ español.',o:['estudiando','estudiar','estudio','estudiado']},
+{lv:2,sk:'use',q:'¿___ viajado alguna vez a México?',o:['Has','Hay','Eres','Estás']},
+{lv:2,sk:'use',q:'No hay ___ en el refrigerador. Tenemos que ir al súper.',o:['nada','nadie','ningún','algo']},
+{lv:2,sk:'use',q:'Me duele ___ cabeza.',o:['la','mi','una','el']},
+{lv:2,sk:'use',q:'Antes de salir, ___ que terminar mis tareas.',o:['tengo','debo','necesito','quiero']},
+{lv:2,sk:'read',t:'Estimado cliente: su habitación estará lista a las 14:00. Si llega antes, puede dejar su equipaje en recepción y tomar un café gratis en la cafetería.',q:'¿Qué puede hacer el cliente antes de las 14:00?',o:['Dejar las maletas y tomar un café','Entrar en su habitación','Pagar un café en la cafetería','Irse del hotel con la llave']},
+{lv:2,sk:'read',t:'SE BUSCA CAMARERO/A para el verano. Solo fines de semana. Es necesario hablar algo de inglés. No hace falta experiencia: te formamos.',q:'¿Qué es verdad?',o:['No necesitas experiencia','Trabajas todos los días','Tienes que hablar inglés perfecto','Es un trabajo para todo el año']},
+{lv:2,sk:'read',t:'El tren de las 10:15 a Sevilla sale con 20 minutos de retraso y desde el andén 4, no desde el andén 2.',q:'¿Cuándo y desde dónde sale el tren?',o:['A las 10:35, andén 4','A las 10:15, andén 2','A las 10:35, andén 2','A las 10:15, andén 4']},
+{lv:2,sk:'read',t:'NORMAS DE LA PISCINA\nLos niños menores de 8 años deben venir con un adulto.\nProhibido comer en la zona de la piscina.\nEs obligatorio ducharse antes de bañarse.',q:'¿Qué tienen que hacer todos?',o:['Ducharse antes de bañarse','Venir con un adulto','Comer en la zona de la piscina','Bañarse con niños']},
+{lv:2,sk:'read',t:'Hola, Ana: ¡gracias por la invitación! Me encantaría ir a tu fiesta, pero llegaré un poco tarde porque mi tren llega a las 8. ¿Llevo algo? — Marco',q:'¿Qué va a hacer Marco?',o:['Ir a la fiesta, pero llegar tarde','No ir a la fiesta','Llegar pronto e irse a las 8','Recoger a Ana en la estación']},
+{lv:2,sk:'read',t:'SE ALQUILA APARTAMENTO. Dos dormitorios, cerca de la universidad. 750 € al mes, gastos incluidos. No se admiten mascotas.',q:'¿Qué es verdad?',o:['La luz y el agua están incluidas en el precio','Puedes vivir con un perro','Está lejos de la universidad','Tiene un dormitorio']},
+{lv:2,sk:'listen',t:'Lo siento, el viernes no puedo porque trabajo hasta tarde. ¿Nos vemos el sábado por la mañana?',q:'¿Cuándo quiere verse?',o:['El sábado por la mañana','El viernes por la tarde','El sábado por la noche','El domingo']},
+{lv:2,sk:'listen',t:'El museo es gratis los miércoles. Los demás días la entrada cuesta doce euros, u ocho para estudiantes.',q:'¿Cuánto paga un estudiante un lunes?',o:['8 €','12 €','Nada','4 €']},
+{lv:2,sk:'listen',t:'Antes odiaba correr, pero el año pasado un amigo me llevó a una carrera en el parque y ahora voy todos los sábados.',q:'¿Qué hace ahora?',o:['Corre todos los sábados','Todavía odia correr','Corre con un amigo todos los días','Va al parque a caminar']},
+{lv:2,sk:'listen',t:'Hola, ¿puedo cambiar mi reserva? Reservé dos noches, pero ahora necesito quedarme hasta el domingo, así que son tres.',q:'¿Cuántas noches necesita ahora?',o:['Tres','Dos','Una','Cuatro']},
+{lv:2,sk:'listen',t:'Gire a la derecha después del supermercado y luego tome la segunda calle a la izquierda. El hostal está al final de esa calle.',q:'¿Qué hay que hacer después del supermercado?',o:['Girar a la derecha','Girar a la izquierda','Seguir recto','Tomar la primera calle a la izquierda']},
+{lv:2,sk:'listen',t:'Normalmente voy al trabajo en bici, pero hoy llueve tanto que voy a tomar el autobús.',q:'¿Cómo va hoy al trabajo?',o:['En autobús','En bici','A pie','En coche']},
+// ---------- B1 ----------
+{lv:3,sk:'use',q:'Quiero que ___ a mi fiesta.',o:['vengas','vienes','venir','vendrás']},
+{lv:3,sk:'use',q:'Cuando ___ a casa, te llamo.',o:['llegue','llego','llegaré','llegara']},
+{lv:3,sk:'use',q:'Si tengo tiempo, ___ al gimnasio.',o:['iré','iría','fuera','haya ido']},
+{lv:3,sk:'use',q:'Yo, en tu lugar, ___ con ella.',o:['hablaría','hablaré','hable','hablo']},
+{lv:3,sk:'use',q:'(Tú) No ___ eso, por favor.',o:['digas','dices','di','decir']},
+{lv:3,sk:'use',q:'Cuando llegamos al cine, la película ya ___.',o:['había empezado','ha empezado','empezaba','empiece']},
+{lv:3,sk:'use',q:'Ese es el chico ___ te hablé ayer.',o:['del que','que','quien','cual']},
+{lv:3,sk:'use',q:'Ayer Marta me dijo que ___ muy cansada.',o:['estaba','está','estará','esté']},
+{lv:3,sk:'use',q:'Acabo ___ llegar de Madrid.',o:['de','a','que','en']},
+{lv:3,sk:'use',q:'Ojalá ___ buen tiempo mañana.',o:['haga','hace','hará','hacía']},
+{lv:3,sk:'use',q:'Es importante que ___ a tiempo.',o:['lleguemos','llegamos','llegaremos','llegábamos']},
+{lv:3,sk:'use',q:'Dejé ___ fumar hace dos años.',o:['de','a','que','por']},
+{lv:3,sk:'use',q:'En este restaurante ___ muy bien.',o:['se come','se comen','come se','comemos se']},
+{lv:3,sk:'use',q:'Muchas gracias ___ tu ayuda.',o:['por','para','de','con']},
+{lv:3,sk:'use',q:'Estudio mucho ___ aprobar el examen.',o:['para','por','a','de']},
+{lv:3,sk:'use',q:'No creo que Juan ___ razón.',o:['tenga','tiene','tendrá','tenía']},
+{lv:3,sk:'use',q:'¿Te importa si ___ la ventana?',o:['abro','abra','abriré','abriera']},
+{lv:3,sk:'use',q:'Necesitamos a alguien que ___ hablar chino.',o:['sepa','sabe','sabrá','supo']},
+{lv:3,sk:'read',t:'Mucha gente piensa que trabajar desde casa nos hace menos productivos. Sin embargo, un estudio reciente descubrió lo contrario: quienes teletrabajan hacen menos pausas y se enferman con menos frecuencia. Eso sí, los investigadores advierten que trabajar solo puede producir aislamiento.',q:'¿Sobre qué advierten los investigadores?',o:['Sobre sentirse solo','Sobre hacer demasiadas pausas','Sobre enfermarse más','Sobre trabajar menos horas']},
+{lv:3,sk:'read',t:'El hostal estaba limpísimo y el personal no podía ser más amable. Mi única queja es la ubicación: está a treinta minutos del centro en autobús, y el último autobús sale a las once.',q:'¿Qué NO le gustó al cliente?',o:['Dónde está el hostal','El personal','La limpieza','Nada en absoluto']},
+{lv:3,sk:'read',t:'¡Buscamos voluntarios! Necesitamos personas que ayuden en nuestro café de idiomas los jueves por la tarde. No hace falta ser profesor: solo ser paciente, simpático y tener ganas de conversar.',q:'¿A quién buscan?',o:['A personas amables a las que les guste conversar','A profesores titulados','A personas que sepan cocinar','A estudiantes de idiomas']},
+{lv:3,sk:'read',t:'Nuestras clases de cocina son para principiantes. Cada clase dura dos horas y termina con una comida compartida. Los grupos son de ocho personas como máximo, así que recomendamos reservar pronto. Los ingredientes están incluidos, pero cada alumno debe traer su propio delantal.',q:'¿Qué tienen que llevar los alumnos?',o:['Un delantal','Los ingredientes','Un plato para compartir','A un amigo']},
+{lv:3,sk:'read',t:'Cuando María se mudó a Berlín, no hablaba ni una palabra de alemán. En lugar de ir a clases, se apuntó a un equipo de fútbol del barrio. «Aprendí más en el vestuario que con cualquier libro», dice riéndose.',q:'¿Cómo aprendió María alemán, sobre todo?',o:['Jugando en un equipo','En clases de idiomas','Con libros de texto','En el trabajo']},
+{lv:3,sk:'read',t:'Estimado cliente: lamentamos que su pedido llegara dañado. Puede devolverlo y le reembolsaremos el importe completo, o quedárselo con un descuento del 30 %. Por favor, díganos qué prefiere en un plazo de 14 días.',q:'¿Qué ofrece la empresa?',o:['Un reembolso o un descuento','Un producto nuevo gratis','Envío gratis la próxima vez','Una prueba de 14 días']},
+{lv:3,sk:'listen',t:'La verdad es que no esperaba mucho de la película, pero los actores eran tan buenos que la vería otra vez.',q:'¿Qué opina de la película?',o:['Fue mejor de lo que esperaba','Fue peor de lo que esperaba','Fue demasiado larga','No la entendió']},
+{lv:3,sk:'listen',t:'Señores pasajeros del vuelo 274 con destino a Madrid: debido a un problema técnico, el embarque se realizará por la puerta 32. Disculpen las molestias.',q:'¿Por qué cambia la puerta de embarque?',o:['Por un problema técnico','Por el mal tiempo','Porque el vuelo está lleno','Porque hay una huelga']},
+{lv:3,sk:'listen',t:'Te recomiendo reservar la excursión con antelación. En verano se agota a menudo y, además, las entradas en la puerta son más caras.',q:'¿Por qué conviene reservar antes?',o:['Puede agotarse y en la puerta cuesta más','Solo hay excursiones en verano','En la puerta no venden entradas','Si reservas, es gratis']},
+{lv:3,sk:'listen',t:'Iba a aceptar el trabajo, pero cuando supe que tendría que mudarme a otra ciudad, cambié de opinión.',q:'¿Por qué no aceptó el trabajo?',o:['Porque tendría que mudarse','Porque pagaban poco','Porque el horario era muy largo','Porque se lo dieron a otra persona']},
+{lv:3,sk:'listen',t:'La charla iba a empezar a las siete, pero cancelaron el tren del conferenciante, así que la han pasado al jueves que viene.',q:'¿Qué pasó con la charla?',o:['La aplazaron','Empezó tarde','La cancelaron para siempre','La cambiaron de lugar']},
+{lv:3,sk:'listen',t:'Si vienes en coche, no busques estacionamiento cerca del estadio, porque es imposible. Deja el coche en el centro comercial y ve caminando: son solo diez minutos.',q:'¿Qué recomienda?',o:['Estacionar en el centro comercial','Ir en tren','Estacionar cerca del estadio','Llegar diez minutos antes']},
+// ---------- B2 ----------
+{lv:4,sk:'use',q:'Si hubiera sabido lo de la huelga, ___ otro vuelo.',o:['habría reservado','reservaría','había reservado','reservaré']},
+{lv:4,sk:'use',q:'Si tuviera más dinero, ___ por todo el mundo.',o:['viajaría','viajaré','viajara','viajo']},
+{lv:4,sk:'use',q:'La semana pasada me pidió que la ___ al aeropuerto.',o:['llevara','llevo','llevaré','llevaba']},
+{lv:4,sk:'use',q:'No sabemos si lloverá, pero aunque ___, iremos a la playa.',o:['llueva','llueve','lloverá','llovía']},
+{lv:4,sk:'use',q:'Habla como si lo ___ todo.',o:['supiera','sabe','sepa','sabría']},
+{lv:4,sk:'use',q:'En cuanto ___ los resultados, te avisaré.',o:['tenga','tengo','tendré','tuviera']},
+{lv:4,sk:'use',q:'Cuando le dieron la noticia, se ___ muy nervioso.',o:['puso','volvió','hizo','convirtió']},
+{lv:4,sk:'use',q:'El puente ___ construido en 1890.',o:['fue','estuvo','era','ha']},
+{lv:4,sk:'use',q:'No te lo daré a no ser que me lo ___ por favor.',o:['pidas','pides','pedirás','pedías']},
+{lv:4,sk:'use',q:'Le molesta que la gente ___ tarde.',o:['llegue','llega','llegará','llegó']},
+{lv:4,sk:'use',q:'Deberías ___ dicho la verdad desde el principio.',o:['haber','ha','a ver','habiendo']},
+{lv:4,sk:'use',q:'No es que no ___ ir; es que no puedo.',o:['quiera','quiero','querré','quería']},
+{lv:4,sk:'use',q:'Llevamos tres horas ___ en el aeropuerto.',o:['esperando','esperado','esperar','espera']},
+{lv:4,sk:'use',q:'Te lo explico ___ que lo entiendas.',o:['para','por','porque','así']},
+{lv:4,sk:'use',q:'Cancelaron la reunión; ___, tendremos que vernos la semana que viene.',o:['por lo tanto','sin embargo','aunque','en cambio']},
+{lv:4,sk:'use',q:'Me arrepiento de no ___ estudiado más.',o:['haber','había','habría','hubiera']},
+{lv:4,sk:'use',q:'___ llegues, avísame.',o:['En cuanto','Ya que','Puesto que','Porque']},
+{lv:4,sk:'use',q:'Lo hizo sin que nadie se ___ cuenta.',o:['diera','dio','da','daría']},
+{lv:4,sk:'read',t:'Varios pueblos de España ofrecen casas gratis a familias con hijos para frenar la despoblación. Los críticos sostienen que, sin empleo ni una buena conexión a internet, estas iniciativas no son más que campañas publicitarias.',q:'¿Qué opinan los críticos?',o:['Que no funcionarán sin trabajo ni internet','Que las casas son demasiado caras','Que las familias no quieren tener hijos','Que los pueblos están superpoblados']},
+{lv:4,sk:'read',t:'Aunque los precios del restaurante han ido subiendo, la calidad no ha seguido el mismo camino: las raciones son más pequeñas y el servicio, que antes era su punto fuerte, se ha vuelto descuidado.',q:'Según el autor, el restaurante…',o:['ahora vale menos la pena por lo que cuesta','ha mejorado su servicio','ha bajado sus precios','mantiene la misma calidad']},
+{lv:4,sk:'read',t:'Los especialistas en sueño creen ahora que una mala noche de vez en cuando es mucho menos dañina que preocuparse por ella. Quedarse despierto angustiado por el sueño perdido es, según dicen, lo que a menudo convierte una mala noche en insomnio crónico.',q:'Según los especialistas, ¿qué suele provocar el insomnio crónico?',o:['Preocuparse por no dormir','Una sola mala noche','Dormir demasiado','Acostarse tarde']},
+{lv:4,sk:'read',t:'La decisión del ayuntamiento de peatonalizar la calle principal provocó al principio una fuerte oposición de los comerciantes, que temían perder clientes. Dos años después, el número de visitantes ha aumentado un 20 % y varios de los críticos han reconocido públicamente que se equivocaron.',q:'¿Qué pasó después del cambio?',o:['Llegó más gente y algunos críticos cambiaron de opinión','Las tiendas perdieron clientes','El ayuntamiento dio marcha atrás','Cerraron la calle a los peatones']},
+{lv:4,sk:'read',t:'Aunque la aplicación promete fluidez en tres meses, la letra pequeña revela que eso supone practicar dos horas al día, un compromiso que pocos adultos con trabajo pueden asumir de verdad.',q:'¿Qué actitud tiene el autor ante la promesa de la aplicación?',o:['Escéptica','Entusiasta','Neutral','Indiferente']},
+{lv:4,sk:'read',t:'Contrariamente a lo que se cree, los niños bilingües no tardan más en empezar a hablar. Puede que conozcan temporalmente menos palabras en cada idioma, pero su vocabulario total suele ser comparable al de los niños que hablan una sola lengua.',q:'Según el texto, los niños bilingües…',o:['tienen un vocabulario total parecido','empiezan a hablar más tarde','tienen menos vocabulario en total','solo aprenden bien un idioma']},
+{lv:4,sk:'listen',t:'Hay que reconocer que el hotel hizo todo lo posible: nos cambiaron a una habitación mejor y nos descontaron un veinte por ciento. Pero eso no cambia que la piscina estuvo cerrada toda la semana.',q:'¿Cómo se siente el hablante, en general?',o:['Sigue decepcionado','Totalmente satisfecho','Enfadado con el personal','Indiferente']},
+{lv:4,sk:'listen',t:'Lo que más me llamó la atención de Lisboa no fueron tanto los monumentos como el ritmo de vida. Nadie parecía tener prisa, y a los pocos días yo también iba más despacio.',q:'¿Qué le impresionó más?',o:['El ritmo de vida tranquilo','Los monumentos','La comida','El clima']},
+{lv:4,sk:'listen',t:'Han retrasado la fecha de entrega hasta final de mes, lo que nos da un respiro, pero yo no lo tomaría como excusa para relajarnos.',q:'¿Qué quiere decir el hablante?',o:['Hay más tiempo, pero hay que seguir trabajando','La entrega es antes','Han cancelado el proyecto','Pueden relajarse hasta final de mes']},
+{lv:4,sk:'listen',t:'Reconozco que la oficina nueva es preciosa, pero entre la planta abierta y el ruido constante, rindo mucho menos que antes.',q:'¿Cuál es su queja principal?',o:['Le cuesta concentrarse','La oficina es fea','El trayecto es largo','La oficina es pequeña']},
+{lv:4,sk:'listen',t:'Pensábamos subir hasta la cumbre, pero el guía vio llegar las nubes y nos hizo volver. Visto ahora, fue la decisión correcta.',q:'¿Qué piensa ahora de la decisión?',o:['Que fue acertada','Que fue demasiado prudente','Que arruinó el viaje','Que no debieron hacer caso al guía']},
+{lv:4,sk:'listen',t:'No me malinterpretes, estoy a favor de ahorrar, pero si compras el vuelo más barato y luego pagas aparte la maleta, el asiento y la comida, muchas veces termina saliendo más caro.',q:'¿Cuál es la idea principal?',o:['Los vuelos baratos pueden salir caros','Nunca hay que llevar maleta','La comida del avión es barata','Ahorrar no sirve de nada']},
+// ---------- C1 ----------
+{lv:5,sk:'use',q:'El ministro intentó ___ la atención del escándalo.',o:['desviar','desvelar','desvanecer','desatar']},
+{lv:5,sk:'use',q:'De haberlo sabido, ___ antes.',o:['habría venido','vendría','había venido','vendré']},
+{lv:5,sk:'use',q:'Desde que vivo en el extranjero, echo mucho de ___ a mi familia.',o:['menos','más','falta','poco']},
+{lv:5,sk:'use',q:'Con ese comentario diste en el ___: ese es justo el problema.',o:['clavo','punto','martillo','centro']},
+{lv:5,sk:'use',q:'No me tomes el ___: sé que eso no es verdad.',o:['pelo','brazo','cabello','dedo']},
+{lv:5,sk:'use',q:'El documento carece ___ validez legal.',o:['de','a','en','con']},
+{lv:5,sk:'use',q:'¿Qué hora es? — No tengo reloj, pero ___ las nueve.',o:['serán','eran','fueron','sean']},
+{lv:5,sk:'use',q:'Quienquiera que ___ el responsable, tendrá que dar explicaciones.',o:['sea','es','será','fue']},
+{lv:5,sk:'use',q:'Lejos de ___, la situación empeoró.',o:['mejorar','mejora','mejorando','mejorado']},
+{lv:5,sk:'use',q:'Si firmas, tendrás que atenerte ___ las consecuencias.',o:['a','de','con','en']},
+{lv:5,sk:'use',q:'Ese examen fue pan ___: lo terminé en veinte minutos.',o:['comido','caliente','duro','tierno']},
+{lv:5,sk:'use',q:'Fue una decisión ___: no había otra opción.',o:['ineludible','ilegible','indeleble','inefable']},
+{lv:5,sk:'use',q:'El gobierno hizo caso ___ de las críticas.',o:['omiso','oneroso','obvio','omitido']},
+{lv:5,sk:'use',q:'¡Ni que ___ millonario! No puede gastar tanto.',o:['fuera','es','sea','será']},
+{lv:5,sk:'use',q:'Se fue sin despedirse, ___ nos sorprendió a todos.',o:['lo que','que','cuyo','el que']},
+{lv:5,sk:'use',q:'La empresa, ___ beneficios cayeron un 20 %, anunció despidos.',o:['cuyos','cuyas','que sus','de la que']},
+{lv:5,sk:'use',q:'No hay mal que por bien no ___.',o:['venga','viene','vendrá','vino']},
+{lv:5,sk:'use',q:'Cuanto más lo pienso, ___ entiendo su decisión.',o:['menos','más poco','tanto menos','lo menos']},
+{lv:5,sk:'read',t:'Lo que hace tan convincente el documental es que se niega a moralizar: el director simplemente deja hablar a los pescadores y confía en que el público saque sus propias conclusiones sobre el hundimiento del sector.',q:'¿Qué elogia el autor?',o:['Que el director no le dice al público qué pensar','Su fuerte mensaje moral','Las críticas de los pescadores al público','Su final feliz']},
+{lv:5,sk:'read',t:'La medida, aclamada como un gran avance cuando se aprobó, se ha ido descafeinando poco a poco hasta el punto de que sus propios autores apenas la reconocen.',q:'¿Qué le ha pasado a la medida?',o:['Se ha debilitado poco a poco','Se ha endurecido','Se eliminó de un día para otro','Se ha copiado en muchos países']},
+{lv:5,sk:'read',t:'Pese a su brillantez técnica, el disco suena extrañamente hueco, como si la banda hubiera perfeccionado todos los sonidos menos el que un día la hizo importante.',q:'El crítico sugiere que el disco…',o:['está bien hecho, pero ha perdido el espíritu de la banda','es técnicamente pobre','es lo mejor de la banda','suena igual que sus primeros discos']},
+{lv:5,sk:'read',t:'Los resultados del estudio, aunque sugerentes, se basan en una muestra demasiado pequeña para justificar las conclusiones tan rotundas que algunos comentaristas han sacado de ellos.',q:'¿Qué opina el autor?',o:['Las conclusiones van más allá de lo que permiten los datos','El estudio no vale nada','Los comentaristas tienen razón','La muestra era demasiado grande']},
+{lv:5,sk:'read',t:'Quienes despachan la novela como pura nostalgia pasan por alto su callada subversión: bajo la apacible superficie de la vida en el pueblo late una crítica sostenida del mismo conformismo que el escenario parece celebrar.',q:'Según el autor, la novela…',o:['cuestiona los valores que parece celebrar','es simplemente nostálgica','celebra el conformismo','critica la vida en la ciudad']},
+{lv:5,sk:'read',t:'Presentada como una medida de ahorro, la fusión ha generado en la práctica más niveles de gestión de los que eliminó.',q:'¿Qué da a entender el texto?',o:['El objetivo declarado no coincide con el resultado','La fusión ahorró mucho dinero','La fusión fue secreta','Se eliminaron todos los niveles de gestión']},
+{lv:5,sk:'listen',t:'Yo me tomaría esas cifras con pinzas: las encargó precisamente la empresa que sale beneficiada.',q:'¿Por qué duda de las cifras?',o:['La fuente tiene un conflicto de intereses','Los datos son antiguos','La muestra era mínima','La empresa quebró']},
+{lv:5,sk:'listen',t:'No es que al plan le falte ambición; al contrario, pretende abarcar demasiado a la vez, y ahí es donde creo que va a fallar.',q:'¿Qué cree que causará problemas?',o:['Querer hacer demasiado a la vez','La falta de ambición','La falta de dinero','La mala comunicación']},
+{lv:5,sk:'listen',t:'Tiene la costumbre de prometer mucho y luego echarse atrás cuando llega la hora de la verdad.',q:'¿Qué dice de él?',o:['Promete mucho y luego no cumple','Siempre cumple sus promesas','Es muy modesto','Es decidido en los momentos difíciles']},
+{lv:5,sk:'listen',t:'No digo que la idea sea mala en sí; solo creo que nos estamos adelantando. Veamos los resultados de la prueba piloto antes de aplicarla en todo el país.',q:'¿Cuál es su postura?',o:['Esperar resultados antes de ampliarla','Rechazar la idea por completo','Aplicarla ya en todo el país','Repetir la prueba piloto']},
+{lv:5,sk:'listen',t:'Siendo sincero, la segunda parte se me hizo larguísima, y eso que el primer libro me encantó.',q:'¿Qué da a entender?',o:['Aunque le gustó el primer libro, la segunda parte le aburrió','La segunda parte fue la mejor','Nunca le gustaron los libros','La segunda parte era muy corta']},
+{lv:5,sk:'listen',t:'Se han desvivido por ayudarnos, así que lo mínimo que podemos hacer es llegar puntuales.',q:'¿Qué quiere decir?',o:['Nos han ayudado mucho; debemos ser puntuales','No nos han ayudado nada','Deberíamos llegar antes para ayudarles','Ellos siempre llegan tarde']}
+],
+self:['I’m starting from zero.','I can introduce myself and ask simple questions.','I can talk about my day, my past and my plans in simple sentences.','I can handle travel situations and explain my opinion.','I can follow fast conversations and argue a point.','I can express myself fluently and precisely on almost any topic.'],
+speak:{1:'Preséntate: cómo te llamas, de dónde eres, a qué te dedicas y por qué aprendes español.',
+2:'Cuéntame tu último viaje o un día especial. ¿Adónde fuiste y qué hiciste?',
+3:'Describe un reto que tuviste al aprender algo nuevo. ¿Cómo lo superaste?',
+4:'Hay quien dice que solo se aprende de verdad un idioma viviendo en el extranjero. ¿Estás de acuerdo? Da razones y ejemplos.',
+5:'¿Cómo podría cambiar la inteligencia artificial la manera de aprender idiomas en los próximos diez años? Valora las ventajas y los riesgos.'}
+};
 </script>
 <script>
 (function(){
-const S=window.NTStamps,B=window.NTBank,QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||B.lang).toUpperCase(),HAS=LANG===B.lang,$=id=>document.getElementById(id),V=$('v');
+const S=window.NTStamps,BK=window.NTBanks||{},QL=(location.search.match(/[?&]lang=([A-Z]{2})/i)||[])[1],LANG=(QL||'EN').toUpperCase(),B=BK[LANG],HAS=!!B,UI=LANG==='ES'?'en':'es',U=window.NTUI[UI],$=id=>document.getElementById(id),V=$('v');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'];
+const KEY='nt-passport',LV=['Pre-A1','A1','A2','B1','B2','C1'],LN=S.LANGS[LANG].name,IN=(B&&B.inName)||LN;
+document.documentElement.lang=UI;
 let me={found:{},codes:[],name:'',country:'',native:'',route:[],sig:'',photo:'',no:'',issued:'',lv:{},log:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.codes))me=Object.assign(me,s)}catch(e){}
 const fresh=!me.no;if(!me.no){me.no='NT'+String(Math.floor(100000+Math.random()*899999));me.issued=new Date().toISOString().slice(0,10)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){toast('No se pudo guardar el resultado (¿modo privado?). Haz una captura de pantalla.')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){toast(U.nosave)}};
 save();
 // same per-passport guilloche as the passport
 (function(){const seed=[...me.no].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);let a=seed||1;const r=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};const f1=2+Math.floor(r()*3),f2=1+Math.floor(r()*2),ph=r()*6,amp=18+r()*16;let d='';
@@ -885,19 +1100,19 @@ window.addEventListener('online',flush);
 
 // ---------- 0 · intro ----------
 function intro(){step(-1);const prev=(me.placement||{})[LANG];
- V.innerHTML=`<h2>Bienvenido a la frontera</h2><div class="sub">English · test de nivel · 15–20 minutos</div>
- <p>Antes de entrar en el país del inglés, pasa por nuestra ventanilla. Te diremos <b>tu nivel</b> (A1–C1, según el MCER) y <b>por dónde empezar</b>. Al terminar, tu <b>visado de entrada</b> se sella solo en tu pasaporte y te abrimos tu nivel en la comunidad.</p>
- <ol class="list"><li><b>Autoevaluación</b> · 30 segundos: dinos cómo te ves.</li><li><b>Ventanilla</b> · ~25 preguntas de gramática, vocabulario, lectura y escucha. Se adaptan a ti: si aciertas, suben de nivel.</li><li><b>Visado</b> · tu nivel y tu ruta recomendada, sellados al instante en tu pasaporte.</li><li><b>Habla</b> (opcional) · grabas 1–2 minutos y un nativo te da feedback.</li></ol>
- <p class="sub">Sin diccionario ni traductor: si no sabes una respuesta, elige la que te parezca. Así el resultado te sirve de verdad. Necesitas sonido para la parte de escucha 🔊.</p>
- <div class="myno"><span class="lbl">Pasaporte Nº</span><b>${esc(me.no)}</b></div>${fresh?'<p class="sub">Te hemos creado un pasaporte nuevo con este número. Ábrelo cuando quieras desde «Volver a mi pasaporte».</p>':''}
- ${prev?`<div class="card"><h3>Tu último resultado</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">ver</button><br><span class="sub">Si lo repites, tu visado se actualiza con el nuevo resultado.</span></div>`:''}
- <button class="go" id="start">EMPEZAR</button>`;
+ V.innerHTML=`<h2>${U.welcome}</h2><div class="sub">${esc(LN)} · ${U.mins}</div>
+ <p>${U.introP(B.country)}</p>
+ <ol class="list">${U.steps4.map(x=>`<li>${x}</li>`).join('')}</ol>
+ <p class="sub">${U.honest}</p>
+ <div class="myno"><span class="lbl">${U.passNo}</span><b>${esc(me.no)}</b></div>${fresh?`<p class="sub">${U.newPass}</p>`:''}
+ ${prev?`<div class="card"><h3>${U.last}</h3>${esc(LANG)} · <b>${LV[prev.n]}</b> · ${esc(prev.d)} <button class="tx" id="seeprev">${U.see}</button><br><span class="sub">${U.retake}</span></div>`:''}
+ <button class="go" id="start">${U.start}</button>`;
  $('start').onclick=self;if(prev)$('seeprev').onclick=()=>result(prev,true)}
 
 // ---------- 1 · self-check ----------
 let selfN=1;
 function self(){step(0);
- V.innerHTML=`<h2>Autoevaluación</h2><div class="sub">¿Qué frase te describe mejor en inglés? · Which sentence describes you best?</div>
+ V.innerHTML=`<h2>${U.selfT}</h2><div class="sub">${U.selfS(IN)}</div>
  <div class="opts">${B.self.map((s,i)=>`<button class="opt" data-i="${i}"><i>${i+1}</i><span>${esc(s)}</span></button>`).join('')}</div>`;
  V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{selfN=+b.dataset.i;desk()})}
 
@@ -908,28 +1123,28 @@ function desk(){const start=Math.max(1,Math.min(4,selfN||1));
  T={lv:start,res:{},sk:{use:[0,0],read:[0,0],listen:[0,0]},used:new Set(),n:0,path:[]};block()}
 function pick(lv,sk,k){const p=shuffle(B.items.filter(x=>x.lv===lv&&x.sk===sk&&!T.used.has(x)));const r=p.slice(0,k);r.forEach(x=>T.used.add(x));return r}
 function extra(){const u=pick(T.lv,'use',2),o=pick(T.lv,Math.random()<.5?'read':'listen',1);T.q=[u[0],o[0],u[1]].filter(Boolean);T.i=0;T.prev=T.score;T.score=0;T.isX=1;
- V.innerHTML=`<h2>Un momento…</h2><p class="sub">El agente quiere comprobar un par de cosas más.</p>`;setTimeout(ask,900)}
+ V.innerHTML=`<h2>${U.moment}</h2><p class="sub">${U.moreQ}</p>`;setTimeout(ask,900)}
 function block(){T.isX=0;const u=pick(T.lv,'use',3),r=pick(T.lv,'read',1),l=pick(T.lv,'listen',1);T.q=[u[0],u[1],r[0],u[2],l[0]].filter(Boolean);T.i=0;T.score=0;ask()}
-const KIND={use:['Gramática y vocabulario','#0f3d3e'],read:['Lectura · Reading','#7c5a12'],listen:['Escucha · Listening','#1d4ed8']};
+const KIND={use:[U.kUse,'#0f3d3e'],read:[U.kRead,'#7c5a12'],listen:[U.kListen,'#1d4ed8']};
 function ask(){step(1);const it=T.q[T.i],k=KIND[it.sk],opts=shuffle(it.o.map((t,j)=>({t,ok:j===0}))),blocks=Object.keys(T.res).length;
  const qhtml=esc(it.q).replace('___','<u></u>');
- V.innerHTML=`<div class="meta"><span class="kind" style="--k:${k[1]}">${k[0]}</span><span class="sub">Pregunta ${T.n+1} · ventanilla ${blocks+1}</span></div>
+ V.innerHTML=`<div class="meta"><span class="kind" style="--k:${k[1]}">${k[0]}</span><span class="sub">${U.qn(T.n+1,blocks+1)}</span></div>
  <div class="pips" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<T.i?'d':''}"></i>`).join('')}</div>
  ${it.sk==='read'?`<div class="doc" style="margin-top:14px">${esc(it.t)}</div>`:''}
- ${it.sk==='listen'?`<div class="play" style="margin-top:14px"><button class="pbtn" id="pl" aria-label="Escuchar el audio">▶</button><div><div class="sub" id="plc">Escucha el audio · puedes oírlo 2 veces</div><button class="tx" id="trn" hidden>¿No se oye nada? Ver el texto</button></div></div><div class="doc" id="tdoc" hidden>${esc(it.t)}</div>`:''}
+ ${it.sk==='listen'?`<div class="play" style="margin-top:14px"><button class="pbtn" id="pl" aria-label="${U.listenA}">▶</button><div><div class="sub" id="plc">${U.listen2}</div><button class="tx" id="trn" hidden>${U.noSound}</button></div></div><div class="doc" id="tdoc" hidden>${esc(it.t)}</div>`:''}
  <p class="q">${qhtml}</p>
  <div class="opts">${opts.map((o,j)=>`<button class="opt" data-ok="${o.ok?1:0}"><i>${'ABCD'[j]}</i><span>${esc(o.t)}</span></button>`).join('')}</div>`;
  if(it.sk==='listen')bindPlay(it);
  V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{V.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('sel');const ok=b.dataset.ok==='1';
   T.score+=ok;T.sk[it.sk][0]+=ok;T.sk[it.sk][1]++;T.n++;setTimeout(next,260)})}
 function bindPlay(it){let plays=0;const pl=$('pl');
- const voice=()=>{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang==='en-GB'&&/female|libby|sonia|serena|kate|google uk/i.test(v.name))||vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en/i.test(v.lang))};
- if(!('speechSynthesis' in window)){$('plc').textContent='Tu navegador no reproduce audio aquí.';$('trn').hidden=false}
+ const voice=()=>{const vs=speechSynthesis.getVoices(),pre=B.voice.slice(0,2);for(const L of B.voices||[B.voice]){const v=vs.find(v=>v.lang.replace('_','-')===L);if(v)return v}return vs.find(v=>v.lang.toLowerCase().startsWith(pre))};
+ if(!('speechSynthesis' in window)){$('plc').textContent=U.noAudio;$('trn').hidden=false}
  setTimeout(()=>{const t=$('trn');if(plays===0&&t&&document.body.contains(pl))t.hidden=false},9000);
  $('trn').onclick=()=>{$('tdoc').hidden=false;$('trn').hidden=true};
  pl.onclick=()=>{if(plays>=2||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(it.t.replace(/—/g,', '));u.lang=B.voice;const v=voice();if(v)u.voice=v;u.rate=.92;
-  u.onstart=()=>pl.classList.add('on');u.onend=u.onerror=()=>{pl.classList.remove('on');if(plays>=2&&$('plc')){pl.disabled=true;$('plc').textContent='Ya lo has escuchado 2 veces.'}};
-  plays++;$('plc').textContent=plays<2?'Puedes escucharlo una vez más':'Última escucha';speechSynthesis.speak(u)}}
+  u.onstart=()=>pl.classList.add('on');u.onend=u.onerror=()=>{pl.classList.remove('on');if(plays>=2&&$('plc')){pl.disabled=true;$('plc').textContent=U.heard2}};
+  plays++;$('plc').textContent=plays<2?U.once:U.lastPlay;speechSynthesis.speak(u)}}
 function next(){if(window.speechSynthesis)speechSynthesis.cancel();T.i++;if(T.i<T.q.length)return ask();
  const lv=T.lv;if(!T.isX&&T.score===3&&T.q.length===5)return extra();
  const got=T.isX?T.prev+T.score:T.score,of=T.isX?5+T.q.length:T.q.length,pass=got/of>=.6;T.res[lv]=pass;T.path.push([lv,got,of]);let place=null;
@@ -937,62 +1152,62 @@ function next(){if(window.speechSynthesis)speechSynthesis.cancel();T.i++;if(T.i<
  else{if(lv===1)place=0;else if(T.res[lv-1]===true)place=lv-1;else T.lv=lv-1}
  if(place===null&&T.path.length>=5)place=Math.max(0,...Object.keys(T.res).filter(k=>T.res[k]).map(Number));
  if(place!==null)return finish(place);
- V.innerHTML=`<h2>Siguiente ventanilla</h2><p class="sub">Un momento… el agente revisa tus papeles.</p>`;setTimeout(block,900)}
+ V.innerHTML=`<h2>${U.nextDesk}</h2><p class="sub">${U.papers}</p>`;setTimeout(block,900)}
 function finish(n){const r={n,lv:LV[n],d:new Date().toISOString().slice(0,10),sk:T.sk,path:T.path,self:selfN};
  me.placement=me.placement||{};me.placement[LANG]=r;
  const vl=['A0','A1','A2','B1','B2','C1'][n],code=S.makeCode({visa:vl,lang:LANG,no:me.no});
  me.codes=me.codes.filter(c=>{const o=S.readCode(c,me.no);return !(o&&o.visa&&o.lang===LANG)});me.codes.push(code);me.log[code]=r.d;
  me.lv[LANG]=vl[0];if(!me.route.includes(LANG))me.route.push(LANG);me.newVisa=code;r.code=code;save();who(r)}
 function who(r){step(2);
- V.innerHTML=`<h2>Última ventanilla</h2><div class="sub">Tu visado está listo · Your visa is ready</div>
- <p>¿Cómo te llamas en <b>Skool</b>? Enviaremos tu resultado al equipo de NativeTongues para <b>abrirte tu nivel</b> en la comunidad, sin que tengas que escribir a nadie.</p>
- <label class="lbl" for="sk">Tu nombre en Skool</label><input id="sk" class="inp" maxlength="60" autocomplete="name" value="${esc(me.skool||me.name||'')}" placeholder="Nombre y apellido, como aparece en Skool">
+ V.innerHTML=`<h2>${U.lastDesk}</h2><div class="sub">${U.visaReady}</div>
+ <p>${U.whoP}</p>
+ <label class="lbl" for="sk">${U.skLabel}</label><input id="sk" class="inp" maxlength="60" autocomplete="name" value="${esc(me.skool||me.name||'')}" placeholder="${U.skPh}">
  <p class="err" id="ske"></p>
- <button class="go" id="okv">VER MI VISADO</button>
- <p class="sub">Se envía: tu nombre en Skool, tu Nº de pasaporte, el idioma, tu nivel y tus aciertos. Nada más.</p>`;
- const go=()=>{const v=$('sk').value.trim();if(v.length<2){$('ske').textContent='Escribe tu nombre tal como aparece en Skool.';$('sk').focus();return}me.skool=v;save();report(r);result(r)};
+ <button class="go" id="okv">${U.seeVisa}</button>
+ <p class="sub">${U.sent}</p>`;
+ const go=()=>{const v=$('sk').value.trim();if(v.length<2){$('ske').textContent=U.skErr;$('sk').focus();return}me.skool=v;save();report(r);result(r)};
  $('okv').onclick=go;$('sk').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('sk').focus(),50)}
 
 // ---------- 3 · result ----------
-const CAN={0:'Estás empezando: el viaje empieza aquí, y es el mejor momento.',1:'Entiendes y usas frases muy básicas: presentarte, pedir algo, preguntar dónde está algo.',2:'Te defiendes en situaciones cotidianas: hablar de tu día, del pasado y de tus planes con frases sencillas.',3:'Te manejas viajando y puedes contar experiencias y dar tu opinión con razones simples.',4:'Hablas con soltura de muchos temas, defiendes un punto de vista y entiendes ideas complejas.',5:'Usas el idioma de forma flexible y precisa, también en contextos académicos o profesionales.'};
-const ROUTE={0:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Ve paso a paso: cada STOP es un sello.',1:'Ruta <b>A1–A2</b> desde el <b>STOP 0</b>. Los primeros STOPs te irán rápido: aprovéchalos para ganar seguridad al hablar.',2:'Ruta <b>A1–A2</b>: repasa rápido los STOPs 0–4 y céntrate desde el <b>STOP 5</b>. Después, B1–B2.',3:'Ruta <b>B1–B2</b> y eventos en vivo de nivel intermedio. Si quieres sellos rápidos, la misión final de A1–A2 te sirve de repaso.',4:'Ruta <b>B1–B2</b> (parte alta) y eventos de conversación con nativos.',5:'Eventos de conversación avanzada <b>C1–C2</b>: debates, temas de actualidad y matices con nativos.'};
+const CAN=U.can,ROUTE=U.route;
 function pct(a){return a[1]?Math.round(a[0]/a[1]*100):0}
 function result(r,old){step(2);const vl=['A0','A1','A2','B1','B2','C1'][r.n];
- V.innerHTML=`<h2>¡Visado concedido!</h2><div class="sub">${esc(S.LANGS[LANG].name)} · ${esc(r.d)} · Pasaporte Nº ${esc(me.no)}</div>
+ V.innerHTML=`<h2>${U.granted}</h2><div class="sub">${esc(LN)} · ${esc(r.d)} · ${U.passNo} ${esc(me.no)}</div>
  <div class="vgrant">${S.visa(LANG,vl,600,{no:me.no,date:r.d,rotate:-1.5})}</div>
- <div class="slip"><div class="lvst"><span>NIVEL · CEFR</span><b>${LV[r.n]}</b><span>NATIVETONGUES</span></div>
- <div class="bars">${[['use','Gramática y vocabulario'],['read','Lectura'],['listen','Escucha']].map(([k,t])=>`<div><span>${t}</span><em><i style="width:${pct(r.sk[k])}%"></i></em><span>${r.sk[k][0]}/${r.sk[k][1]}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Qué significa</h3>${CAN[r.n]}</div>
- <div class="card"><h3>Tu ruta recomendada</h3>${ROUTE[r.n]}</div>
- <p class="sub">Tu visado ya está sellado en la página <b>Visados de entrada</b> de tu pasaporte, y tu ruta de ${esc(S.LANGS[LANG].name)} empieza en este nivel.</p>
- <a class="go" href="./">VER MI PASAPORTE</a> <button class="ghost" id="tospeak">🎙 Habla con un nativo (opcional)</button> <button class="ghost" id="again">Repetir el test</button>`;
- $('tospeak').onclick=()=>speak(r);$('again').onclick=self;if(!old)toast('Visado sellado en tu pasaporte Nº '+me.no)}
+ <div class="slip"><div class="lvst"><span>${U.lvCefr}</span><b>${LV[r.n]}</b><span>NATIVETONGUES</span></div>
+ <div class="bars">${[['use',U.kUse],['read',U.bRead],['listen',U.bListen]].map(([k,t])=>`<div><span>${t}</span><em><i style="width:${pct(r.sk[k])}%"></i></em><span>${r.sk[k][0]}/${r.sk[k][1]}</span></div>`).join('')}</div></div>
+ <div class="card"><h3>${U.means}</h3>${CAN[r.n]}</div>
+ <div class="card"><h3>${U.yourRoute}</h3>${ROUTE[r.n]}</div>
+ <p class="sub">${U.stampedP(IN)}</p>
+ <a class="go" href="./">${U.seePass}</a> <button class="ghost" id="tospeak">${U.speakBtn}</button> <button class="ghost" id="again">${U.again}</button>`;
+ $('tospeak').onclick=()=>speak(r);$('again').onclick=self;if(!old)toast(U.stampedT+me.no)}
 
 // ---------- 4 · speaking interview ----------
 let mr,chunks=[],tick,url;
 function speak(r){step(3);const lv=Math.max(1,r.n),pr=B.speak[Math.min(5,lv)];
- V.innerHTML=`<h2>Habla con un nativo</h2><div class="sub">Opcional · speaking · 60–90 segundos · tu nivel ${LV[r.n]}</div>
- <p>Tu visado ya está sellado. Si quieres, graba tu respuesta: un nativo te dará feedback y, si tu nivel al hablar es distinto, te actualizará el visado.</p>
+ V.innerHTML=`<h2>${U.speakT}</h2><div class="sub">${U.speakS(LV[r.n])}</div>
+ <p>${U.speakP}</p>
  <div class="prompt">${esc(pr)}</div>
- <div class="rec"><button class="rbtn" id="rb">GRABAR</button><span class="clock" id="ck">0:00</span><audio id="au" controls hidden></audio></div>
+ <div class="rec"><button class="rbtn" id="rb">${U.rec}</button><span class="clock" id="ck">0:00</span><audio id="au" controls hidden></audio></div>
  <p class="err" id="er"></p>
- <div id="after" hidden><a class="ghost" id="dl" download>⬇ Descargar mi audio</a></div>
- <ol class="list"><li>Graba aquí (o envía una nota de voz desde Skool).</li><li>Publícala en <b>Wins &amp; Passport</b> con el título <b>Border check · ${esc(LANG)}</b>, tu <b>Nº ${esc(me.no)}</b> y tu nivel <b>${LV[r.n]}</b>.</li><li>Un nativo la escucha y te responde con feedback (y un código nuevo si ajusta tu nivel).</li></ol>
- <button class="ghost" id="cpy">Copiar texto para Skool</button> <a class="ghost" href="./">Ir a mi pasaporte</a>`;
- $('cpy').onclick=async()=>{const t=`🛂 Border check · ${LANG}\nPasaporte Nº ${me.no}\nNivel: ${LV[r.n]}\nPregunta: ${pr}`;try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo junto a tu audio en Skool.')}catch(e){toast(t)}};
+ <div id="after" hidden><a class="ghost" id="dl" download>${U.dl}</a></div>
+ <ol class="list">${U.speakSteps(LANG,me.no,LV[r.n]).map(x=>`<li>${x}</li>`).join('')}</ol>
+ <button class="ghost" id="cpy">${U.copy}</button> <a class="ghost" href="./">${U.toPass}</a>`;
+ $('cpy').onclick=async()=>{const t=`🛂 Border check · ${LANG}\n${U.passNo} ${me.no}\n${U.level}: ${LV[r.n]}\n${U.question}: ${pr}`;try{await navigator.clipboard.writeText(t);toast(U.copied)}catch(e){toast(t)}};
  $('rb').onclick=()=>mr&&mr.state==='recording'?stop():rec()}
-async function rec(){$('er').textContent='';let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('er').textContent='No pude usar el micrófono. Permite el acceso o graba una nota de voz directamente en Skool.';return}
+async function rec(){$('er').textContent='';let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('er').textContent=U.noMic;return}
  const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
- try{mr=new MediaRecorder(st,type?{mimeType:type}:undefined)}catch(e){$('er').textContent='Tu navegador no graba audio aquí. Graba una nota de voz en Skool.';return}
+ try{mr=new MediaRecorder(st,type?{mimeType:type}:undefined)}catch(e){$('er').textContent=U.noRec;return}
  chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);
-  const au=$('au');au.src=url;au.hidden=false;const ext=/mp4/.test(bl.type)?'m4a':'webm';$('dl').href=url;$('dl').download=`BorderCheck_${LANG}_${me.no}.${ext}`;$('after').hidden=false;$('rb').textContent='REPETIR'};
- mr.start();const t0=Date.now();$('rb').classList.add('on');$('rb').textContent='PARAR';
+  const au=$('au');au.src=url;au.hidden=false;const ext=/mp4/.test(bl.type)?'m4a':'webm';$('dl').href=url;$('dl').download=`BorderCheck_${LANG}_${me.no}.${ext}`;$('after').hidden=false;$('rb').textContent=U.redo};
+ mr.start();const t0=Date.now();$('rb').classList.add('on');$('rb').textContent=U.stop;
  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('ck').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120)stop()},250)}
 function stop(){clearInterval(tick);$('rb').classList.remove('on');if(mr&&mr.state==='recording')mr.stop()}
 
-$('sgl').textContent='BORDER CHECK · '+S.LANGS[LANG].name+' · NATIVETONGUES';
-if(!HAS){step(-1);V.innerHTML=`<h2>${esc(S.LANGS[LANG].name)} · próximamente</h2><p>El test de nivel de este idioma está en preparación. Mientras tanto, tu ruta empieza en <b>A1–A2</b>: puedes ir sellando tus STOPs desde ya.</p><p class="sub">Cuando abra el test, podrás hacerlo y tu visado se sellará solo.</p><a class="go" href="./">VOLVER A MI PASAPORTE</a>`}
+document.title=U.title;$('h1t').textContent=U.h1;$('sgl').textContent='BORDER CHECK · '+S.LANGS[LANG].name+' · NATIVETONGUES';
+[...$('steps').children].forEach((e,i)=>e.textContent=U.stepL[i]);$('foot').innerHTML=U.foot;
+if(!HAS){step(-1);V.innerHTML=`<h2>${esc(S.LANGS[LANG].name)} · ${U.soon}</h2><p>${U.soonP}</p><a class="go" href="./">${U.back}</a>`}
 else if(/[?&]res=1/.test(location.search)&&(me.placement||{})[LANG])result(me.placement[LANG],true);else intro();
 if(window.speechSynthesis)speechSynthesis.getVoices();
 flush();
