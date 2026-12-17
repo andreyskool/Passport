@@ -238,7 +238,7 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .vstrip.no:hover{background:rgba(159,29,29,.12)}
 .vstrip.ok{border:1px solid rgba(15,61,62,.25);background:rgba(255,255,255,.35);cursor:zoom-in}.vstrip.ok .vs{width:96px;flex:none}.vstrip.ok .vs svg{width:100%;height:auto;display:block}
 .bm .bmi{font-size:40px}.bm h3{font:700 20px 'Cormorant SC',serif;letter-spacing:.1em;color:var(--green);margin:4px 0}.bm p{font-size:14px;line-height:1.5}.bm .bmb{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}.bm .rubber{text-decoration:none;display:inline-block}
-.zc{background:var(--paper);padding:18px 22px 16px;border-radius:6px;width:min(420px,94vw);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:fadein .25s}
+.zc{background:var(--paper);padding:18px 22px 16px;max-height:94vh;overflow:auto;border-radius:6px;width:min(420px,94vw);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:fadein .25s}
 .tilt{position:relative;width:min(300px,72vw);margin:0 auto;transition:transform .12s ease-out;transform-style:preserve-3d}
 .tilt svg{width:100%;height:auto;display:block}
 #zsvg.gh{opacity:.45;filter:grayscale(1) contrast(.5) brightness(1.25) drop-shadow(1px 1px 0 #fff) drop-shadow(-1px -1px 0 rgba(90,60,20,.4))}
@@ -267,6 +267,11 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
 .myno{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--green);padding:8px 12px;margin:4px 0 10px;background:rgba(255,255,255,.35)}.myno b{font:700 22px 'Courier New',monospace;letter-spacing:.14em;color:var(--red)}
 .bigno{font:700 34px 'Courier New',monospace;letter-spacing:.16em;color:var(--red)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tier{margin-top:14px;cursor:zoom-in}.trow{display:flex;gap:14px;align-items:center}.tcard{flex:0 0 200px;max-width:48%}.tinfo{flex:1;min-width:0}.tinfo .tbar{margin-top:0}.tier .tlbl{font:600 10px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:7px}
+.tbar{height:7px;border-radius:9px;background:rgba(0,0,0,.12);margin:10px 0 5px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#b48a3c,#f5dd95)}
+.tnx{font-size:12px}.tlad{display:flex;gap:3px;margin:8px 0 4px;flex-wrap:wrap}.tlad span{font-size:15px;filter:grayscale(1);opacity:.35}.tlad span.on{filter:none;opacity:1}
+.zpts{font:700 15px/1.2 Oswald,sans-serif;letter-spacing:.06em;color:#0f6b3a}.zpts.off{color:#7a6a4a;font-weight:500}
+.ptt{width:100%;border-collapse:collapse;font-size:12px;text-align:left;margin-top:6px}.ptt th{padding:7px 0 3px;font:600 11px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,.2)}.ptt td{padding:2px 0}.ptt td:last-child{text-align:right;font-weight:700}
 .uisw{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,14,8,.55);backdrop-filter:blur(4px)}
 .uisw button{font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;color:#e9dcb8;background:transparent;border:0;border-radius:999px;padding:6px 9px;cursor:pointer}
 .uisw button.on{background:#e9dcb8;color:#1e1610}
@@ -688,14 +693,14 @@ details textarea{width:100%;height:60px;font:11px 'Courier New',monospace;backgr
     {"id":"POET","r":"E","col":"R","en":"THE POET","es":"El poeta","how":"Escribes y recitas un poema o rap tuyo.","f":"flag","i":"quill"},
     {"id":"UNI","r":"L","col":"R","en":"UNICORN","es":"Unicornio: todo en oro","how":"Todos los sellos de un nivel con 10/10."},
     {"id":"BOSS","r":"L","col":"R","en":"BOSS DEFEATED","es":"Venciste al jefe","how":"Le ganas al anfitrión en el quiz en directo."},
-    {"id":"WORM","r":"S","col":"S","en":"WORMHOLE","es":"Agujero de gusano","how":"Encuentras la palabra secreta escondida en una lámina."},
-    {"id":"GHOST","r":"S","col":"S","en":"GHOST","es":"Fantasma","how":"Te conectas a un directo exactamente a las 3:33.","f":"arch","i":"ghost"},
-    {"id":"ERROR","r":"S","col":"S","en":"ERROR 404","es":"Error 404","how":"Encuentras el error escondido a propósito en un vídeo.","f":"tick","n":"404"},
-    {"id":"ECLIPSE","r":"S","col":"S","en":"ECLIPSE","es":"Eclipse","how":"Practicas el día de un eclipse.","f":"burst","i":"eclipse"},
-    {"id":"MIRROR","r":"S","col":"S","en":"MIRROR","es":"Espejo","how":"Dices un palíndromo largo en un audio.","f":"hex","n":"RADAR"},
-    {"id":"CAPSULE","r":"S","col":"S","en":"TIME CAPSULE","es":"Cápsula del tiempo","how":"Al cumplir un año, escuchas tu primer audio y grabas otro.","f":"oval","i":"hourglass"},
-    {"id":"LUCKY","r":"S","col":"S","en":"LUCKY CLOVER","es":"Trébol","how":"7 sellos de oro seguidos.","f":"scal","i":"clover"},
-    {"id":"COMET","r":"S","col":"S","en":"COMET","es":"Cometa","how":"Entras al directo número 100 de la comunidad.","f":"flag","i":"comet"},
+    {"id":"WORM","r":"S","col":"S","en":"WORMHOLE","es":"Agujero de gusano","how":""},
+    {"id":"GHOST","r":"S","col":"S","en":"GHOST","es":"Fantasma","how":"","f":"arch","i":"ghost"},
+    {"id":"ERROR","r":"S","col":"S","en":"ERROR 404","es":"Error 404","how":"","f":"tick","n":"404"},
+    {"id":"ECLIPSE","r":"S","col":"S","en":"ECLIPSE","es":"Eclipse","how":"","f":"burst","i":"eclipse"},
+    {"id":"MIRROR","r":"S","col":"S","en":"MIRROR","es":"Espejo","how":"","f":"hex","n":"RADAR"},
+    {"id":"CAPSULE","r":"S","col":"S","en":"TIME CAPSULE","es":"Cápsula del tiempo","how":"","f":"oval","i":"hourglass"},
+    {"id":"LUCKY","r":"S","col":"S","en":"LUCKY CLOVER","es":"Trébol","how":"","f":"scal","i":"clover"},
+    {"id":"COMET","r":"S","col":"S","en":"COMET","es":"Cometa","how":"","f":"flag","i":"comet"},
   ];
   const HOLO = u => `<linearGradient id="ho${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".25" stop-color="#0891b2"/><stop offset=".5" stop-color="#16a34a"/><stop offset=".72" stop-color="#ca8a04"/><stop offset="1" stop-color="#db2777"/></linearGradient>`;
   const GLOW = u => `<filter id="gl${u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
@@ -1070,6 +1075,10 @@ const D={
 'Ese código no es válido.':'That code isn’t valid.','Ese sello ya está en tu pasaporte.':'That stamp is already in your passport.',
 'No encontré sellos válidos en ese código.':'No valid stamps found in that code.','Número copiado: pégalo en tu publicación de Skool.':'Number copied: paste it in your Skool post.',
 'Tienes un sello esperando · ábrelo':'You have a stamp waiting · open it','Tienes un visado nuevo · ábrelo':'You have a new visa · open it',
+'Viajero frecuente · Frequent flyer':'Frequent flyer','Nivel máximo alcanzado 🌍':'Top level reached 🌍','Toca la tarjeta para ver cómo se ganan puntos.':'Tap the card to see how to earn points.',
+'Cómo se ganan puntos':'How to earn points','Sello de STOP (cualquier nivel)':'STOP stamp (any level)','Menos de 5':'Below 5','Aprobado (5–6)':'Pass (5–6)','Notable (7–8)':'Good (7–8)','Sobresaliente (9)':'Excellent (9)','10/10 · Oro':'10/10 · Gold',
+'Aprobado':'Pass','Notable':'Good','Sobresaliente':'Excellent','Oro':'Gold','Sellos especiales':'Special stamps','Visado de entrada (por idioma)':'Entry visa (per language)','Niveles de viajero':'Traveller levels',
+'Nota:':'Score:','10/10 · ORO':'10/10 · GOLD',
 'Instrucciones · Instructions':'Instructions · Instrucciones'
 };
 const HOW={NIGHT:'Send a Mission between 00:00 and 05:00.',DAWN:'Send a Mission before 7:00.',WEEKEND:'Practise on Saturday and Sunday of the same weekend.',FIRE:'7 days in a row practising (audio or comment).',BLITZ:'3 Missions passed in 24 hours.',THIRTY:'30 days in a row practising.',HUNDRED:'100 days in a row practising.',YEAR:'365 days of membership without ever leaving.',
@@ -1077,7 +1086,7 @@ HELLO:'Introduce yourself to the community in the language you study.',VOICE:'Yo
 GLOBE:'Speak in a live session with someone from another continent.',JETLAG:'Join a live session from another time zone.',PENPAL:'Exchange 3 audios with a member from another country.',MENU:'Order food in the language at a real place (photo or audio).',REAL:'Use the language with a native speaker in real life and tell us.',CALL:'Phone a real business in the language.',CONTI:'You’ve talked to members from all 5 continents.',BRIDGE:'Interpret live to help another member.',NATIVE:'In a live session, nobody guesses you’re not a native.',
 NEWYEAR:'A New Year audio in the language (31 Dec – 1 Jan).',PUMPKIN:'Tell a scary story in English (31 Oct).',MUSIQUE:'Sing or recommend a song in French (21 Jun).',MUERTOS:'Present your ofrenda or a memory in Spanish (1–2 Nov).',SANTJORDI:'Recommend a book in Catalan (23 Apr).',BLINI:'Share your recipe in Russian (Maslenitsa week).',VYSHY:'Talk in Ukrainian about your garment or tradition (May).',
 IDIOM:'Use an idiom of the language correctly in an audio.',FALSE:'Spot 5 false friends and explain them.',SONG:'Sing part of a song in the language.',STORY:'Tell a 2-minute story without stopping.',TWIST:'Record the tongue twister of the month without a slip.',OCTO:'One audio mixing 3 languages.',ACCENT:'Imitate 3 different accents of the same language.',JOKE:'Tell a joke in the language and someone laughs live.',DREAM:'Tell (in the language) a dream you had in that language.',RAPID:'Say 60 words of the language in 60 seconds.',POET:'Write and recite your own poem or rap.',UNI:'Every stamp of a level with 10/10.',BOSS:'Beat the host at the live quiz.',
-WORM:'Find the secret word hidden in a poster.',GHOST:'Join a live session at exactly 3:33.',ERROR:'Find the error hidden on purpose in a video.',ECLIPSE:'Practise on the day of an eclipse.',MIRROR:'Say a long palindrome in an audio.',CAPSULE:'After one year, listen to your first audio and record another.',LUCKY:'7 gold stamps in a row.',COMET:'Join the community’s 100th live session.'};
+};
 const tc=s=>s.toLowerCase().replace(/(^|[\s-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/^60 In 60$/,'60 in 60').replace(/Of The/,'of the').replace(/ De La /,' de la ');
 const LN={inglés:'English',francés:'French',español:'Spanish',ruso:'Russian',catalán:'Catalan',ucraniano:'Ukrainian'};
 const R=[
@@ -1100,6 +1109,8 @@ const R=[
 [/^Completa A1–A2 en (\d+) idiomas\.$/,'Complete A1–A2 in $1 languages.'],
 [/^Nivel (.*) \(MCER \/ CEFR\) · test de nivel(.*)$/,'Level $1 (CEFR) · level test$2'],
 [/^(.*) · (.*) provisional$/,'$1 · $2 provisional'],
+[/^\+([\d.,]+) puntos$/,'+$1 points'],[/^Hasta ([\d.,]+) puntos$/,'Up to $1 points'],[/^Vale ([\d.,]+) puntos$/,'Worth $1 points'],
+[/^Faltan ([\d.,]+) puntos para (.*)$/,'$1 points to $2'],[/^Visado políglota · (\d) idiomas$/,'Polyglot visa · $1 languages'],[/^(.*) ¡Nuevo nivel de viajero: (.*)!$/,'$1 New traveller level: $2!'],
 [/^¡Conseguido! · (.*)$/,'Earned! · $1'],
 [/^(Raro|Épico|Legendario|Secreto) · (.*)$/,(m,a,b)=>({Raro:'Rare','Épico':'Epic',Legendario:'Legendary',Secreto:'Secret'}[a])+' · '+(D[b]||b)],
 [/^ · sellado el (.*)$/,' · stamped on $1'],
@@ -1159,6 +1170,41 @@ function earned(){const st={},sp={},done={},vi={};
   if(o.special)sp[o.special]=o;else if(o.poly)continue;else if(o.visa)vi[o.lang]=o;else if(o.kind==='done')done[o.lang+'-'+o.level]=o;else if(o.lang)(st[o.lang+'-'+o.level]=st[o.lang+'-'+o.level]||{})[o.stop]=o;}
  const ndone=new Set(Object.keys(done).filter(k=>k.endsWith('-A')).map(k=>k.slice(0,2))).size;
  return {st,sp,done,ndone,vi}}
+// ---------- points & frequent-flyer tiers ----------
+const PT={stop:x=>x>=10?300:x>=9?200:x>=7?150:x>=5?100:50,done:x=>x>=10?1500:x>=9?1000:x>=7?750:500,sp:{R:150,E:300,L:750,S:1000},vi:50,poly:{2:3000,3:5000,4:8000,5:12000,6:20000}};
+const TIERS=[['Pasajero','🎫',0,['#5b6573','#98a2ae'],'#fff'],['Mochilero','🎒',500,['#4f6b2a','#8fae4e'],'#fff'],['Explorador','🧭',1500,['#155e57','#3fa192'],'#fff'],['Bronce','🥉',3000,['#6e3f17','#c9894a'],'#fff'],['Plata','🥈',5000,['#7d8792','#eef1f4'],'#1d232b'],['Oro','🥇',8000,['#8a6414','#f6dc8c'],'#2a1c04'],['Platino','💠',12000,['#46546a','#dfe7f1'],'#18202c'],['Diamante','💎',18000,['#0a2a5c','#2f86c9'],'#fff'],['Capitán','👨‍✈️',27000,['#071833','#1f3d6e'],'#f3d27a'],['Leyenda','🌍',40000,['#2a0845','#b8860b'],'#fff6d8']];
+const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,UI==='en'?',':'.');
+const TEN=['Passenger','Backpacker','Explorer','Bronze','Silver','Gold','Platinum','Diamond','Captain','Legend'],tn=i=>UI==='en'?TEN[i]:TIERS[i][0];
+function points(E){let t=0;
+ for(const k in E.st)for(const i in E.st[k])t+=PT.stop(E.st[k][i].score);
+ for(const k in E.done)t+=PT.done(E.done[k].score);
+ for(const k in E.sp){const sp=S.SPECIALS.find(x=>x.id===k);if(sp)t+=PT.sp[sp.r]||0}
+ t+=Object.keys(E.vi).length*PT.vi;
+ for(let n=2;n<=6;n++)if(E.ndone>=n)t+=PT.poly[n];
+ return t}
+const tierOf=p=>{let i=0;TIERS.forEach((x,j)=>{if(p>=x[2])i=j});return i};
+function tierSVG(i,p,w){const [nm,ic,,g,ink]=TIERS[i],id='tg'+i+'_'+w,nm2=(me.name||'').toUpperCase().slice(0,26);
+ return `<svg viewBox="0 0 340 214" width="${w}" style="max-width:100%;height:auto;display:block;border-radius:${w>300?16:12}px;box-shadow:0 8px 22px rgba(0,0,0,.35)"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[0]}"/></linearGradient><pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 7h14" stroke="${ink}" stroke-opacity=".07"/></pattern></defs>
+ <rect width="340" height="214" rx="16" fill="url(#${id})"/><rect width="340" height="214" rx="16" fill="url(#${id}p)"/>
+ <path d="M-20 170 C 80 120, 200 230, 360 150" stroke="${ink}" stroke-opacity=".12" stroke-width="22" fill="none"/>
+ <text x="22" y="34" fill="${ink}" font-family="Oswald,sans-serif" font-size="12" letter-spacing="3" opacity=".85">NATIVETONGUES · FREQUENT FLYER</text>
+ <rect x="22" y="56" width="40" height="30" rx="5" fill="#e8c766" stroke="#8a6a1e"/><path d="M22 71h40M42 56v30M32 56v30M52 56v30" stroke="#8a6a1e" stroke-width=".8"/>
+ <text x="318" y="82" text-anchor="end" font-size="34">${ic}</text>
+ <text x="22" y="128" fill="${ink}" font-family="'Cormorant SC',serif" font-size="38" font-weight="700" letter-spacing="2">${esc(tn(i).toUpperCase())}</text>
+ <text x="22" y="152" fill="${ink}" font-family="Oswald,sans-serif" font-size="15" letter-spacing="2">${nf(p)} PTS · ${UI==='en'?'LEVEL':'NIVEL'} ${i+1}/10</text>
+ <text x="22" y="190" fill="${ink}" font-family="'Special Elite',monospace" font-size="12" opacity=".9">${esc(nm2||'NATIVETONGUES')}</text>
+ <text x="318" y="190" text-anchor="end" fill="${ink}" font-family="'Special Elite',monospace" font-size="12" opacity=".9">${esc(me.no)}</text></svg>`}
+window.NTTiers={TIERS,svg:tierSVG};
+function tierCard(E){const p=points(E),i=tierOf(p),nx=TIERS[i+1];const pc=nx?Math.round((p-TIERS[i][2])/(nx[2]-TIERS[i][2])*100):100;
+ return `<div class="tier" data-z="pts"><div class="tlbl">Viajero frecuente · Frequent flyer</div><div class="trow"><div class="tcard">${tierSVG(i,p,200)}</div><div class="tinfo">
+ <div class="tbar"><i style="width:${pc}%"></i></div><div class="tnx">${nx?`Faltan ${nf(nx[2]-p)} puntos para ${nx[1]} ${tn(i+1)}`:'Nivel máximo alcanzado 🌍'}</div>
+ <div class="tlad">${TIERS.map((x,j)=>`<span class="${j<=i?'on':''}" title="${tn(j)} · ${nf(x[2])}">${x[1]}</span>`).join('')}</div><div class="tnx sub">Toca la tarjeta para ver cómo se ganan puntos.</div></div></div></div>`}
+function ptsTable(){const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+ return `<h3>Cómo se ganan puntos</h3><table class="ptt"><tr><th colspan="2">Sello de STOP (cualquier nivel)</th></tr>${row('Menos de 5','50')}${row('Aprobado (5–6)','100')}${row('Notable (7–8)','150')}${row('Sobresaliente (9)','200')}${row('10/10 · Oro','300')}
+ <tr><th colspan="2">Nivel completado</th></tr>${row('Aprobado','500')}${row('Notable','750')}${row('Sobresaliente',nf(1000))}${row('Oro',nf(1500))}
+ <tr><th colspan="2">Sellos especiales</th></tr>${row('Raro','150')}${row('Épico','300')}${row('Legendario','750')}${row('Secreto',nf(1000))}
+ <tr><th colspan="2">Visados</th></tr>${row('Visado de entrada (por idioma)','50')}${S.POLY.map(([n,t])=>row(`Visado políglota · ${n} idiomas`,nf(PT.poly[n]))).join('')}
+ <tr><th colspan="2">Niveles de viajero</th></tr>${TIERS.map((x,j)=>row(`${j+1}. ${x[1]} ${tn(j)}`,nf(x[2]))).join('')}</table>`}
 const nStops=(l,lv)=>lv==='A'?L[l].words.length:12;
 const hash=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const jit=(code,k)=>((hash(code+k)%100)/100-.5);
@@ -1225,7 +1271,7 @@ function routePage(){const E=earned();return `<div class="pin"><div class="ph"><
  return `<tr data-goto="L-${c}"><td style="color:${L[c].ink}">${c} · ${esc(L[c].name)}</td><td>${S.LEVELS[lv]}</td><td><span class="bar"><i style="width:${Math.round(g/n*100)}%;background:${L[c].ink}"></i></span> ${g}/${n}</td><td>${st}</td></tr>`}).join('')}</tbody></table>
  <p class="sub" style="margin-top:14px">Especiales: ${Object.keys(E.sp).length}/${S.SPECIALS.length} · Visados políglota: ${Math.max(0,E.ndone-1)}/5</p>
  <p class="sub">Toca un destino para ir a su página.</p>
- ${(()=>{const bc=me.route.find(c=>TESTS.includes(c)&&!E.vi[c])||me.route.find(c=>TESTS.includes(c))||'EN';return `<a class="bcheck" href="border.html?lang=${bc}"><b>🛂 Control de fronteras</b><span>${esc(L[bc].name)} · test de nivel (MCER) · 15–20 min · gana tu visado de entrada</span></a>`})()}</div>`}
+ ${(()=>{const bc=me.route.find(c=>TESTS.includes(c)&&!E.vi[c])||me.route.find(c=>TESTS.includes(c))||'EN';return `<a class="bcheck" href="border.html?lang=${bc}"><b>🛂 Control de fronteras</b><span>${esc(L[bc].name)} · test de nivel (MCER) · 15–20 min · gana tu visado de entrada</span></a>`})()}${tierCard(E)}</div>`}
 function vstrip(c,E){if(!TESTS.includes(c))return '';const v=E.vi[c];
  if(v)return `<div class="vstrip ok" data-z="vi:${c}"><div class="vs">${S.visa(c,v.visa,150,{no:me.no,date:me.log[v.code]||''})}</div><div><b>Visado de entrada · ${S.vName(v.visa)}</b><span>Tu ruta empieza en tu nivel. Toca para verlo.</span></div></div>`;
  return `<a class="vstrip no" href="border.html?lang=${c}"><span class="vsi">🛂</span><div><b>Sin visado de entrada</b><span>Pasa el control de fronteras (15 min): tu nivel queda sellado aquí.</span></div><span class="vgo">EMPEZAR →</span></a>`}
@@ -1270,13 +1316,15 @@ function uvFor(id){const ros='',mic=`<div class="umic">${(('NATIVETONGUES · '+m
  return mic}
 $('uvb').onclick=()=>{const on=$('spread').classList.toggle('uv');$('uvb').setAttribute('aria-pressed',on);if(on)toast('Luz UV encendida: busca lo que no se ve a simple vista…')};
 function openZoom(z){const [k,a,b,c2]=z.split(':'),E=earned();let svg,t,got;
- if(k==='st'){const s=(E.st[a+'-'+b]||{})[+c2],o={lang:a,level:b,stop:+c2,size:400};if(b!=='A'){o.word=S.LEVELS[b];o.icon='globe'}if(s)Object.assign(o,{score:s.score,gold:s.score>=10});svg=S.stamp(o);got=s;
+ if(k==='pts'){const p=points(E);svg=tierSVG(tierOf(p),p,520);got=1;t=ptsTable()}else if(k==='st'){const s=(E.st[a+'-'+b]||{})[+c2],o={lang:a,level:b,stop:+c2,size:400};if(b!=='A'){o.word=S.LEVELS[b];o.icon='globe'}if(s)Object.assign(o,{score:s.score,gold:s.score>=10});svg=S.stamp(o);got=s;
   t=`<h3>${esc(L[a].name)} · ${esc(L[a].stop)} ${c2}</h3><p>${b==='A'?esc(L[a].words[+c2])+' · ':''}${S.LEVELS[b]}</p>`+(s?`<p>Nota: <b>${s.score>=10?'10/10 · ORO':s.score+'/10'}</b>${me.log[s.code]?' · sellado el '+esc(me.log[s.code]):''}</p>`:`<p>Aún sin sellar. Termina la Misión de este STOP en Skool, publica tu audio y te daremos tu código.</p>`)}
  else if(k==='dn'){const d=E.done[a+'-'+b];svg=S.stamp({lang:a,level:b,kind:'done',size:400,gold:d&&d.score>=10});got=d;t=`<h3>${esc(L[a].name)} · Nivel completado</h3><p>${S.LEVELS[b]} · ${esc(L[a].done)}</p><p>${d?'¡Conseguido!'+(me.log[d.code]?' · '+esc(me.log[d.code]):''):'Se gana al terminar todos los STOP del nivel.'}</p>`}
  else if(k==='sp'){const sp=S.SPECIALS.find(x=>x.id===a),s=E.sp[a],sec=sp.r==='S';svg=S.special(a,{size:400});got=s;t=`<h3>${sec&&!s?'???':esc(sp.es)}</h3><p>${S.RAR[sp.r][1]} · ${esc(S.COLS[sp.col][1])}</p><p>${s?'¡Conseguido!'+(me.log[s.code]?' · '+esc(me.log[s.code]):''):sec?'Sello secreto. Prueba con la luz UV… 🔦':esc(sp.how)}</p>`}
  else if(k==='vi'){const v=E.vi[a];svg=S.visa(a,v.visa,560,{no:me.no,date:me.log[v.code]||''});got=v;t=`<h3>Visado de entrada · ${esc(L[a].name)}</h3><p>Nivel ${S.vName(v.visa)} (MCER / CEFR) · test de nivel${me.log[v.code]?' · '+esc(me.log[v.code]):''}</p>`}
  else {const n=+a;svg=S.polyglot(n,400);got=E.ndone>=n;t=`<h3>Visado políglota ${n}/6</h3><p>${got?'¡Conseguido!':'Completa A1–A2 en '+n+' idiomas.'}</p>`}
- $('zsvg').innerHTML=svg;$('zsvg').className=got?'':'gh';$('zt').innerHTML=t;$('tilt').classList.toggle('holo',!!got);$('zoom').hidden=false;$('zx').focus()}
+ {let pv=null;if(k==='st'){const s=(E.st[a+'-'+b]||{})[+c2];pv=s?[PT.stop(s.score),1]:[300,0,1]}else if(k==='dn'){const d=E.done[a+'-'+b];pv=d?[PT.done(d.score),1]:[1500,0,1]}else if(k==='sp'){const sp=S.SPECIALS.find(x=>x.id===a);pv=[PT.sp[sp.r],!!E.sp[a]]}else if(k==='vi')pv=[PT.vi,1];else if(k!=='pts')pv=[PT.poly[+a],E.ndone>=+a];
+  if(pv)t+=pv[1]?`<p class="zpts">+${nf(pv[0])} puntos</p>`:`<p class="zpts off">${pv[2]?'Hasta':'Vale'} ${nf(pv[0])} puntos</p>`}
+ $('zsvg').innerHTML=svg;$('zsvg').className=got?'':'gh';$('zt').innerHTML=t;$('tilt').classList.toggle('holo',!!got);$('zoom').hidden=false;$('zx').focus({preventScroll:true});$('zoom').querySelector('.zc').scrollTop=0}
 const closeZoom=()=>{$('zoom').hidden=true;$('tilt').style.transform=''};
 $('zx').onclick=closeZoom;$('zoom').onclick=e=>{if(e.target.id==='zoom')closeZoom()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)closeZoom()});
@@ -1368,6 +1416,7 @@ if(!me.newVisa&&!/sello=/.test(location.hash)&&pendingBorder())$('cover').queryS
 if(/sello=/.test(location.hash))$('cover').querySelector('.cv').insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;right:0;bottom:-46px;color:#f3e5bd;font-size:14px">Tienes un sello esperando · ábrelo</div>');
 document.querySelectorAll('#uisw [data-ui]').forEach(b=>{b.classList.toggle('on',b.dataset.ui===UI);b.onclick=()=>{try{localStorage.setItem('nt-ui',b.dataset.ui)}catch(e){}location.reload()}});
 if(UI==='en'&&window.NTI18N)NTI18N.start(S);
+{const p=points(earned()),i=tierOf(p);if(me.tierSeen==null){me.tierSeen=i;save()}else if(i>me.tierSeen){me.tierSeen=i;save();setTimeout(()=>toast(`${TIERS[i][1]} ¡Nuevo nivel de viajero: ${tn(i)}!`),2600)}}
 })();
 </script>
 </body>
