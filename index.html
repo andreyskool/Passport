@@ -1172,7 +1172,7 @@ function earned(){const st={},sp={},done={},vi={};
  return {st,sp,done,ndone,vi}}
 // ---------- points & frequent-flyer tiers ----------
 const PT={stop:x=>x>=10?300:x>=9?200:x>=7?150:x>=5?100:50,done:x=>x>=10?1500:x>=9?1000:x>=7?750:500,sp:{R:150,E:300,L:750,S:1000},vi:50,poly:{2:3000,3:5000,4:8000,5:12000,6:20000}};
-const TIERS=[['Pasajero','🎫',0,['#5b6573','#98a2ae'],'#fff'],['Mochilero','🎒',1000,['#4f6b2a','#8fae4e'],'#fff'],['Explorador','🧭',2500,['#155e57','#3fa192'],'#fff'],['Bronce','🥉',5000,['#6e3f17','#c9894a'],'#fff'],['Plata','🥈',8000,['#7d8792','#eef1f4'],'#1d232b'],['Oro','🥇',12000,['#8a6414','#f6dc8c'],'#2a1c04'],['Platino','💠',18000,['#46546a','#dfe7f1'],'#18202c'],['Diamante','💎',26000,['#0a2a5c','#2f86c9'],'#fff'],['Capitán','👨‍✈️',36000,['#071833','#1f3d6e'],'#f3d27a'],['Leyenda','🌍',50000,['#2a0845','#b8860b'],'#fff6d8']];
+const TIERS=[['Pasajero','🎫',0,['#5b6573','#98a2ae'],'#fff'],['Mochilero','🎒',150,['#4f6b2a','#8fae4e'],'#fff'],['Explorador','🧭',500,['#155e57','#3fa192'],'#fff'],['Bronce','🥉',1000,['#6e3f17','#c9894a'],'#fff'],['Plata','🥈',2000,['#7d8792','#eef1f4'],'#1d232b'],['Oro','🥇',3000,['#8a6414','#f6dc8c'],'#2a1c04'],['Platino','💠',5000,['#46546a','#dfe7f1'],'#18202c'],['Diamante','💎',8000,['#0a2a5c','#2f86c9'],'#fff'],['Capitán','👨‍✈️',12000,['#071833','#1f3d6e'],'#f3d27a'],['Leyenda','🌍',20000,['#2a0845','#b8860b'],'#fff6d8']];
 const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,UI==='en'?',':'.');
 const TEN=['Passenger','Backpacker','Explorer','Bronze','Silver','Gold','Platinum','Diamond','Captain','Legend'],tn=i=>UI==='en'?TEN[i]:TIERS[i][0];
 function points(E){let t=0;
